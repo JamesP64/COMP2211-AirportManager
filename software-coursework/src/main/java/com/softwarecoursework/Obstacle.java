@@ -7,7 +7,7 @@ public class Obstacle
     private int height;
 
     // Distance from the threshold
-    private int distanceFromThresh
+    private int distanceFromThresh;
 
     // The height multiplied by ratio
     private int slopeCalc;
