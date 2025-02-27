@@ -21,6 +21,7 @@ public class Runway
     // Threshold on point of runway, displaced portion can be used for take-off but not landing
     private int displaceThresh;
 
+    // Constructor for the runway class
     public Runway(int runwayNum, String runwayLet, int tora, int toda, int asda, int lda, int displaceThresh)
     {
         runwayDes = String.valueOf(runwayNum) + runwayLet; // Create runway designator
@@ -31,5 +32,20 @@ public class Runway
         this.asda = asda;
         this.lda = lda;
     }
+
+    // Get the runway designator
+    public String getRunwayDesignator() { return runwayDes; }
+
+    // Get the TORA
+    public int getTORA() { return tora; }
+
+    // Get the TODA
+    public int getTODA() { return toda; }
+
+    // Get the ASDA
+    public int getASDA() { return asda; }
+
+    // Get the LDA
+    public int getLDA() { return lda; }
     
 }
