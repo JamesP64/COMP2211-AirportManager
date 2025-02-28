@@ -18,6 +18,15 @@ public class Obstacle
     // Constructor for the obstacle class
     public Obstacle(int height, int distanceFromThresh)
     {
+      if (height < 0) {
+        throw new IllegalArgumentException("height is invalid as it is " + height + " and should be greater than 0");
+    } else if (distanceFromThresh < 0) {
+      throw new IllegalArgumentException(
+          "distanceFromThresh is invalid as it is "
+              + distanceFromThresh
+              + " and should be greater than 0");
+      }
+
         this.height = height;
         this.distanceFromThresh = distanceFromThresh;
         slopeCalc = height * ratio;
