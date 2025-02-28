@@ -24,9 +24,24 @@ public class Runway
     // Constructor for the runway class
     public Runway(int runwayNum, String runwayLet, int tora, int toda, int asda, int lda, int displaceThresh)
     {
+        if (runwayNum < 0 || runwayNum > 36) {
+      throw new IllegalArgumentException("runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
+        } else if (!runwayLet.equals("L") && !runwayLet.equals("C") && !runwayLet.equals("R")) {
+          throw new IllegalArgumentException("runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
+        } else if (tora <0){
+          throw new IllegalArgumentException("tora is negative");
+        } else if (toda <0){
+          throw new IllegalArgumentException("toda is negative");
+        } else if (asda <0){
+          throw new IllegalArgumentException("asda is negative");
+        }else if (lda <0){
+          throw new IllegalArgumentException("lda is negative");
+        }else if (displaceThresh <0){
+          throw new IllegalArgumentException("displaceThresh is negative");
+        }
         runwayDes = String.valueOf(runwayNum) + runwayLet; // Create runway designator
-        
-        // Just set the values for now 
+
+        // Just set the values for now
         this.tora = tora;
         this.toda = toda;
         this.asda = asda;

@@ -8,8 +8,7 @@ public class Main
     {
         System.out.println("Hello world!");
 
-        Runway heathrow = new Runway(9, "L", 3902, 3902, 3902, 3595, 306);
-
+        Runway heathrow = new Runway(9, "C", 123, 3902, 3902, 3595, 306);
 
     }
 }
