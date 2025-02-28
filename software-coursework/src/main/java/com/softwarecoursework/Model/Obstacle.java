@@ -1,4 +1,4 @@
-package com.softwarecoursework;
+package com.softwarecoursework.Model;
 
 public class Obstacle 
 {
@@ -22,5 +22,14 @@ public class Obstacle
         this.distanceFromThresh = distanceFromThresh;
         slopeCalc = height * ratio;
     }
+
+    // Get the height
+    public int getHeight() { return height; }
+
+    // Get the distance from threshold
+    public int getDistanceFromThreshold() { return distanceFromThresh; }
+
+    // Get the slope calculation
+    public int getSlopCalc() { return slopeCalc; }
 
 }

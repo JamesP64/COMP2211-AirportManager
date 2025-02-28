@@ -1,4 +1,4 @@
-package com.softwarecoursework;
+package com.softwarecoursework.Model;
 
 // This class holds the information for a given runway so that it can be used in calculations
 public class Runway 
