@@ -11,7 +11,7 @@ public class Runway
     private int toda; // The length of runway plus any clearway, total distance aircraft can safely use for take-off and initial ascent
     private int asda; // The length of runway plus any stopway, total distance in case of aborted take-off
     private int lda; // The length of runway available for landing
-    
+
     private int displaceThresh; // Threshold on point of runway, displaced portion can be used for take-off but not landing
     private int stopway; // The area beyond end of TORA, may be used in case of abandoned take-off so aircraft can stop safely
     private int clearway; // The area beyond end of TORA, may be used during aircraft's initial climb to specified height
@@ -19,7 +19,23 @@ public class Runway
     // Constructor for the runway class
     public Runway(int runwayNum, String runwayLet, int tora, int toda, int asda, int lda, int displaceThresh, int stopway, int clearway)
     {
-        // Just set the values for now 
+        if (runwayNum < 0 || runwayNum > 36) {
+      throw new IllegalArgumentException("runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
+        } else if (!runwayLet.equals("L") && !runwayLet.equals("C") && !runwayLet.equals("R")) {
+          throw new IllegalArgumentException("runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
+        } else if (tora <0){
+          throw new IllegalArgumentException("tora is negative");
+        } else if (toda <0){
+          throw new IllegalArgumentException("toda is negative");
+        } else if (asda <0){
+          throw new IllegalArgumentException("asda is negative");
+        }else if (lda <0){
+          throw new IllegalArgumentException("lda is negative");
+        }else if (displaceThresh <0){
+          throw new IllegalArgumentException("displaceThresh is negative");
+        }
+
+        // Just set the values for now
         this.runwayNum = runwayNum;
         this.runwayLet = runwayLet;
         this.tora = tora;
