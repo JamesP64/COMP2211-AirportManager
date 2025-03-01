@@ -24,16 +24,15 @@ public class Main
 
         Runway heathrow1 = new Runway(27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
 
-        Obstacle aircraft1 = new Obstacle(25, 500);
+        Obstacle aircraft1 = new Obstacle("Test", 25, 500);
 
-        Runway recalcHeathrow1 = runwayCalculator.calcLandingOver(heathrow1, aircraft1);
+        Runway recalcHeathrow1 = null;
 
-        System.out.println("New TORA is: " + recalcHeathrow1.getTORA());
-        System.out.println("New ASDA is: " + recalcHeathrow1.getASDA());
-        System.out.println("New TODA is: " + recalcHeathrow1.getTODA());
-        System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
+        //System.out.println("New TORA is: " + recalcHeathrow1.getTORA());
+        //System.out.println("New ASDA is: " + recalcHeathrow1.getASDA());
+        //System.out.println("New TODA is: " + recalcHeathrow1.getTODA());
+        //System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
 
-      Runway recalcHeathrow1 = null;
       try {
         recalcHeathrow1 = runwayCalculator.calcLandingOver(heathrow1, aircraft1);
       } catch (Exception e) {
