@@ -1,6 +1,4 @@
-package com.softwarecoursework;
-
-import com.softwarecoursework.View.MainView;
+package com.softwarecoursework.View;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

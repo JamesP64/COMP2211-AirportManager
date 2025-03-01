@@ -4,6 +4,7 @@ import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
+import com.softwarecoursework.View.App;
 import com.softwarecoursework.View.MainView;
 
 import javafx.application.Application;
