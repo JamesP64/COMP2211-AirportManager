@@ -1,5 +1,6 @@
 package com.softwarecoursework.Model;
 
+// This class holds information about an obstacle
 public class Obstacle 
 {
 
@@ -41,7 +42,8 @@ public class Obstacle
 
     }
 
-    public String getName() {return name;}
+    // Get the name of the obstacle
+    public String getName() { return name; }
 
     // Get the height
     public int getHeight() { return height; }
