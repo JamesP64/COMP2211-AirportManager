@@ -1,4 +1,4 @@
-package com.softwarecoursework.view;
+package com.softwarecoursework.View;
 
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
