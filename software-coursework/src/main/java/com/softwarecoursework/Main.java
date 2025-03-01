@@ -4,10 +4,13 @@ import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.View.MainView;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 
 public class Main extends Application
 {
-    @Override
     public void start(Stage primaryStage)
     {
         primaryStage.setTitle("Airport Runway Redeclaration");
@@ -20,6 +23,7 @@ public class Main extends Application
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
     public static void main(String[] args) 
     {
 
