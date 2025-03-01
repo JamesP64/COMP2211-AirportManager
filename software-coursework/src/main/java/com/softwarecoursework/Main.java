@@ -22,7 +22,7 @@ public class Main
         //System.out.println("New TODA is: " + recalcHeathrow.getTODA());
         //System.out.println("New LDA is: " + recalcHeathrow.getLDA());
 
-        Runway heathrow1 = new Runway(27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
+        //Runway heathrow1 = new Runway(27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
 
         Obstacle aircraft1 = new Obstacle("Test", 25, 500);
 
@@ -34,15 +34,15 @@ public class Main
         //System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
 
       try {
-        recalcHeathrow1 = runwayCalculator.calcLandingOver(heathrow1, aircraft1);
+        //recalcHeathrow1 = runwayCalculator.calcLandingOver(heathrow1, aircraft1);
       } catch (Exception e) {
         throw new RuntimeException(e);
       }
 
-      System.out.println("New TORA is: " + recalcHeathrow1.getTORA());
-            System.out.println("New ASDA is: " + recalcHeathrow1.getASDA());
-            System.out.println("New TODA is: " + recalcHeathrow1.getTODA());
-            System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
+      //System.out.println("New TORA is: " + recalcHeathrow1.getTORA());
+      //System.out.println("New ASDA is: " + recalcHeathrow1.getASDA());
+      //System.out.println("New TODA is: " + recalcHeathrow1.getTODA());
+      //System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
 
   }
 }
