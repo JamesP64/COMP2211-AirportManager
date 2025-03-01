@@ -3,38 +3,39 @@ package com.softwarecoursework.Model;
 // This class holds the information for a given runway so that it can be used in calculations
 public class Runway 
 {
-    // Named with a number from 01 to 36 based on degree of heading direction from north as well as L, C or R if there are parellel runways
-    private String runwayDes;
+    
+    private int runwayNum; // Number which indicates the degree of heading direction from north for the runway
+    private String runwayLet; // A letter which indicates position in case of parallel runways
 
-    // The length of runway available for take-off
-    private int tora;
-
-    // The length of runway plus any clearway, total distance aircraft can safely use for take-off and initial ascent
-    private int toda;
-
-    // The length of runway plus any stopway, total distance in case of aborted take-off
-    private int asda;
-
-    // The length of runway available for landing
-    private int lda;
-
-    // Threshold on point of runway, displaced portion can be used for take-off but not landing
-    private int displaceThresh;
+    private int tora; // The length of runway available for take-off
+    private int toda; // The length of runway plus any clearway, total distance aircraft can safely use for take-off and initial ascent
+    private int asda; // The length of runway plus any stopway, total distance in case of aborted take-off
+    private int lda; // The length of runway available for landing
+    
+    private int displaceThresh; // Threshold on point of runway, displaced portion can be used for take-off but not landing
+    private int stopway; // The area beyond end of TORA, may be used in case of abandoned take-off so aircraft can stop safely
+    private int clearway; // The area beyond end of TORA, may be used during aircraft's initial climb to specified height
 
     // Constructor for the runway class
-    public Runway(int runwayNum, String runwayLet, int tora, int toda, int asda, int lda, int displaceThresh)
+    public Runway(int runwayNum, String runwayLet, int tora, int toda, int asda, int lda, int displaceThresh, int stopway, int clearway)
     {
-        runwayDes = String.valueOf(runwayNum) + runwayLet; // Create runway designator
-        
         // Just set the values for now 
+        this.runwayNum = runwayNum;
+        this.runwayLet = runwayLet;
         this.tora = tora;
         this.toda = toda;
         this.asda = asda;
         this.lda = lda;
+        this.displaceThresh = displaceThresh;
+        this.stopway = stopway;
+        this.clearway = clearway;
     }
 
-    // Get the runway designator
-    public String getRunwayDesignator() { return runwayDes; }
+    // Get the runway number
+    public int getRunwayNum() { return runwayNum; }
+    
+    // Get the runway letter
+    public String getRunwayLet() { return runwayLet; }
 
     // Get the TORA
     public int getTORA() { return tora; }
@@ -47,5 +48,14 @@ public class Runway
 
     // Get the LDA
     public int getLDA() { return lda; }
+
+    // Get the displaced threshold
+    public int getDisplacedThreshold() { return displaceThresh; }
+
+    // Get the stopway
+    public int getStopway() { return stopway; }
+
+    // Get the clearway
+    public int getClearway() { return clearway; }
     
 }
