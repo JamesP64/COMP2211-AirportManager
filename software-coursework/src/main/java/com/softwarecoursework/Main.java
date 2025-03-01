@@ -33,5 +33,17 @@ public class Main
         System.out.println("New TODA is: " + recalcHeathrow1.getTODA());
         System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
 
-    }
+      Runway recalcHeathrow1 = null;
+      try {
+        recalcHeathrow1 = runwayCalculator.calcLandingOver(heathrow1, aircraft1);
+      } catch (Exception e) {
+        throw new RuntimeException(e);
+      }
+
+      System.out.println("New TORA is: " + recalcHeathrow1.getTORA());
+            System.out.println("New ASDA is: " + recalcHeathrow1.getASDA());
+            System.out.println("New TODA is: " + recalcHeathrow1.getTODA());
+            System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
+
+  }
 }

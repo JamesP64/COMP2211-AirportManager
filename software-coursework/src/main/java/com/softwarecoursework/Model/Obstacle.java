@@ -3,6 +3,9 @@ package com.softwarecoursework.Model;
 public class Obstacle 
 {
 
+    //Name of obstacle
+    private String name;
+
     // Height of the obstacle
     private int height;
 
@@ -16,21 +19,29 @@ public class Obstacle
     private final int ratio = 50;
 
     // Constructor for the obstacle class
-    public Obstacle(int height, int distanceFromThresh)
+    public Obstacle(String name, int height, int distanceFromThresh)
     {
+
+      //Error Messages for invalid inputs for Runway
       if (height < 0) {
         throw new IllegalArgumentException("height is invalid as it is " + height + " and should be greater than 0");
-    } else if (distanceFromThresh < 0) {
-      throw new IllegalArgumentException(
+      } else if (distanceFromThresh < 0) {
+        throw new IllegalArgumentException(
           "distanceFromThresh is invalid as it is "
               + distanceFromThresh
               + " and should be greater than 0");
+      } else if (name == null || name.isEmpty()){
+        throw new IllegalArgumentException("name is invalid as it is null or empty");
       }
 
+        this.name = name;
         this.height = height;
         this.distanceFromThresh = distanceFromThresh;
         slopeCalc = height * ratio;
+
     }
+
+    public String getName() {return name;}
 
     // Get the height
     public int getHeight() { return height; }

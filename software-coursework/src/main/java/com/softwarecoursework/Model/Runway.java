@@ -19,9 +19,11 @@ public class Runway
     // Constructor for the runway class
     public Runway(int runwayNum, String runwayLet, int tora, int toda, int asda, int lda, int displaceThresh, int stopway, int clearway)
     {
+
+      //Error Messages for invalid inputs for Runway
         if (runwayNum < 0 || runwayNum > 36) {
-      throw new IllegalArgumentException("runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
-        } else if (!runwayLet.equals("L") && !runwayLet.equals("C") && !runwayLet.equals("R")) {
+          throw new IllegalArgumentException("runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
+        } else if (runwayLet == null || runwayLet.isEmpty() || !runwayLet.matches("[LCR]")) {
           throw new IllegalArgumentException("runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
         } else if (tora <0){
           throw new IllegalArgumentException("tora is negative");
@@ -33,6 +35,10 @@ public class Runway
           throw new IllegalArgumentException("lda is negative");
         }else if (displaceThresh <0){
           throw new IllegalArgumentException("displaceThresh is negative");
+        }else if (stopway <0){
+          throw new IllegalArgumentException("stopway is negative");
+        }else if (clearway <0){
+          throw new IllegalArgumentException("clearway is negative");
         }
 
         // Just set the values for now
