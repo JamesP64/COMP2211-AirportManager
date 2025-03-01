@@ -3,9 +3,23 @@ package com.softwarecoursework;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
+import com.softwarecoursework.View.MainView;
 
-public class Main 
+public class Main extends Application
 {
+    @Override
+    public void start(Stage primaryStage)
+    {
+        primaryStage.setTitle("Airport Runway Redeclaration");
+
+        BorderPane root = new BorderPane();
+        root.setCenter(new MainView());
+
+        Scene scene = new Scene(root,800,600);
+
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
     public static void main(String[] args) 
     {
 
@@ -43,6 +57,8 @@ public class Main
             System.out.println("New ASDA is: " + recalcHeathrow1.getASDA());
             System.out.println("New TODA is: " + recalcHeathrow1.getTODA());
             System.out.println("New LDA is: " + recalcHeathrow1.getLDA());
+
+      launch(args);
 
   }
 }
