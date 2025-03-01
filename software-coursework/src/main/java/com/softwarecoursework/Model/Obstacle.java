@@ -10,8 +10,8 @@ public class Obstacle
     // Height of the obstacle
     private int height;
 
-    // Distance from the threshold
-    private int distanceFromThresh;
+    // Distance from the left and right threshold
+    private int leftThresholdDist, rightThresholdDist;
 
     // The height multiplied by ratio
     private int slopeCalc;
@@ -20,16 +20,21 @@ public class Obstacle
     private final int ratio = 50;
 
     // Constructor for the obstacle class
-    public Obstacle(String name, int height, int distanceFromThresh)
+    public Obstacle(String name, int height, int leftThresholdDist, int rightThresholdDist)
     {
 
       //Error Messages for invalid inputs for Runway
       if (height < 0) {
         throw new IllegalArgumentException("height is invalid as it is " + height + " and should be greater than 0");
-      } else if (distanceFromThresh < 0) {
+      } else if (leftThresholdDist < 0) {
         throw new IllegalArgumentException(
-          "distanceFromThresh is invalid as it is "
-              + distanceFromThresh
+          "leftThresholdDist is invalid as it is "
+              + leftThresholdDist
+              + " and should be greater than 0");
+      } else if (rightThresholdDist < 0) {
+        throw new IllegalArgumentException(
+          "rightThresholdDist is invalid as it is "
+              + rightThresholdDist
               + " and should be greater than 0");
       } else if (name == null || name.isEmpty()){
         throw new IllegalArgumentException("name is invalid as it is null or empty");
@@ -37,7 +42,8 @@ public class Obstacle
 
         this.name = name;
         this.height = height;
-        this.distanceFromThresh = distanceFromThresh;
+        this.leftThresholdDist = leftThresholdDist;
+        this.rightThresholdDist = rightThresholdDist;
         slopeCalc = height * ratio;
 
     }
@@ -48,8 +54,11 @@ public class Obstacle
     // Get the height
     public int getHeight() { return height; }
 
-    // Get the distance from threshold
-    public int getDistanceFromThreshold() { return distanceFromThresh; }
+    // Get the distance from the left threshold
+    public int getLeftThresholdDistance() { return leftThresholdDist; }
+
+    // Get the distance from the right threshold
+    public int getRightThresholdDistance() { return rightThresholdDist; }
 
     // Get the slope calculation
     public int getSlopCalc() { return slopeCalc; }

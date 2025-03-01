@@ -10,6 +10,23 @@ public class RunwayCalculator
 
 
 
+    // Upon re-declaration, recalculate TODA, TORA, ASDA and LDA in both direction of the runway
+    public void recalculateValues(Runway runway, Obstacle obstacle)
+    {
+      // Determine which situation we're in by threshold distances
+      if (obstacle.getLeftThresholdDistance() > obstacle.getRightThresholdDistance())
+      {
+        calcTOALO(runway.getRightRunway(), obstacle);
+        calcTOTLT(runway.getLeftRunway(), obstacle);
+      }
+      else
+      {
+        calcTOALO(runway.getLeftRunway(), obstacle);
+        calcTOTLT(runway.getRightRunway(), obstacle);
+      }
+    }
+
+
     // Calculates reduced values for Take-Off Away and Landing Over for a directed runway
     public void calcTOALO(DirectedRunway runway, Obstacle obstacle)
     {
