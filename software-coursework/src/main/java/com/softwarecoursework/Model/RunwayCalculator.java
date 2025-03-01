@@ -8,6 +8,8 @@ public class RunwayCalculator
     private final int resa = 240; // The runway end safety area, to reduce risk of damage to an aircraft undershooting or overrunning runway
     private final int stripEnd = 60; // Area between end of runway and end of runway strip
 
+    private CalculationBreakdown breakdownTowards, breakdownAway; // Handles the calculation breakdown for the two set of values for each direction of runway
+
 
 
     // Upon re-declaration, recalculate TODA, TORA, ASDA and LDA in both direction of the runway
@@ -16,13 +18,23 @@ public class RunwayCalculator
       // Determine which situation we're in by threshold distances
       if (obstacle.getLeftThresholdDistance() > obstacle.getRightThresholdDistance())
       {
+        // Calculate TOALO and TOTLT for right and left runway respectively
         calcTOALO(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
         calcTOTLT(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
+
+        // Instantiate calculation breakdowns
+        breakdownTowards = new CalculationBreakdown(runway.getLeftRunway());
+        breakdownAway = new CalculationBreakdown(runway.getRightRunway());
       }
       else
       {
+        // Calculate TOALO and TOTLT for left and right runway respectively
         calcTOALO(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
         calcTOTLT(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
+
+        // Instantiate calculation breakdowns
+        breakdownTowards = new CalculationBreakdown(runway.getRightRunway());
+        breakdownAway = new CalculationBreakdown(runway.getLeftRunway());
       }
     }
 

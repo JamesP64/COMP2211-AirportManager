@@ -3,21 +3,11 @@ package com.softwarecoursework.Model;
 // This class holds information about an obstacle
 public class Obstacle 
 {
-
-    //Name of obstacle
-    private String name;
-
-    // Height of the obstacle
-    private int height;
-
-    // Distance from the left and right threshold
-    private int leftThresholdDist, rightThresholdDist;
-
-    // The height multiplied by ratio
-    private int slopeCalc;
-
-    // The slope ratio
-    private final int ratio = 50;
+    private String name; //Name of obstacle
+    private int height; // Height of the obstacle
+    private int leftThresholdDist, rightThresholdDist; // Distance from the left and right threshold
+    private int slopeCalc; // The height multiplied by ratio
+    private final int ratio = 50; // The slope ratio
 
     // Constructor for the obstacle class
     public Obstacle(String name, int height, int leftThresholdDist, int rightThresholdDist)
