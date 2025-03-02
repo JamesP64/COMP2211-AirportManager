@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Text layoutX="88.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Airport Configuration Settings" textAlignment="CENTER">
+            <font>
+                <Font name="Inter Regular" size="30.0" />
+            </font>
+            <stroke>
+                <LinearGradient endX="1.0" endY="1.0">
+                    <stops>
+                        <Stop>
+                            <color>
+                                <Color />
+                            </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                            <color>
+                                <Color red="1.0" green="1.0" blue="1.0" />
+                            </color>
+                        </Stop>
+                    </stops>
+                </LinearGradient>
+            </stroke>
+        </Text>
+      <ImageView fitHeight="40.0" fitWidth="71.0" layoutX="14.0" layoutY="346.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@Back%20Button.png" />
+         </image>
+      </ImageView>
+      <TextField layoutX="300.0" layoutY="88.0" promptText="Heathrow Airport" />
+      <Text layoutX="171.0" layoutY="107.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Airport Name:  ">
+         <font>
+            <Font name="Inter Regular" size="18.0" />
+         </font>
+      </Text>
+      <Accordion layoutX="54.0" layoutY="161.0">
+        <panes>
+          <TitledPane animated="false" maxHeight="125.0" maxWidth="200.0" minHeight="125.0" minWidth="200.0" prefHeight="125.0" prefWidth="200.0" text="Runway 09L">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="200.0" prefHeight="125.0" prefWidth="200.0">
+                     <children>
+                        <VBox prefHeight="99.0" prefWidth="100.0" spacing="2.5">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TORA (m):" textAlignment="CENTER" wrappingWidth="98.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TODA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="49.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ASDA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LDA (m):" textAlignment="CENTER" wrappingWidth="104.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="100.0" layoutY="-3.0" prefHeight="105.0" prefWidth="101.0">
+                           <children>
+                              <TextField />
+                              <TextField layoutX="10.0" layoutY="10.0" />
+                              <TextField layoutX="10.0" layoutY="35.0" />
+                              <TextField layoutX="10.0" layoutY="61.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+            </content>
+          </TitledPane>
+          <TitledPane animated="false" minHeight="125.0" minWidth="200.0" prefHeight="125.0" prefWidth="200.0" text="Runway 27R">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <VBox prefHeight="99.0" prefWidth="100.0" spacing="2.5">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TORA (m):" textAlignment="CENTER" wrappingWidth="98.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TODA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="49.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ASDA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LDA (m):" textAlignment="CENTER" wrappingWidth="104.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="100.0" layoutY="-4.0" prefHeight="105.0" prefWidth="101.0">
+                           <children>
+                              <TextField />
+                              <TextField layoutX="10.0" layoutY="10.0" />
+                              <TextField layoutX="10.0" layoutY="35.0" />
+                              <TextField layoutX="10.0" layoutY="61.0" />
+                           </children>
+                        </VBox>
+                     </children></AnchorPane>
+            </content>
+          </TitledPane>
+          <TitledPane animated="false" minHeight="125.0" minWidth="200.0" prefHeight="125.0" prefWidth="200.0" text="Runway 09R">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <VBox prefHeight="99.0" prefWidth="100.0" spacing="2.5">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TORA (m):" textAlignment="CENTER" wrappingWidth="98.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TODA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="49.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ASDA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LDA (m):" textAlignment="CENTER" wrappingWidth="104.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="100.0" prefHeight="181.0" prefWidth="101.0">
+                           <children>
+                              <TextField />
+                              <TextField layoutX="10.0" layoutY="10.0" />
+                              <TextField layoutX="10.0" layoutY="35.0" />
+                              <TextField layoutX="10.0" layoutY="61.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+               </content>
+          </TitledPane>
+            <TitledPane animated="false" layoutX="10.0" layoutY="61.0" minHeight="125.0" minWidth="200.0" prefHeight="125.0" prefWidth="200.0" text="Runway 27L">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <VBox prefHeight="99.0" prefWidth="100.0" spacing="2.5">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TORA (m):" textAlignment="CENTER" wrappingWidth="98.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TODA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="49.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ASDA (m):" textAlignment="CENTER" wrappingWidth="103.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                              <Text layoutX="10.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LDA (m):" textAlignment="CENTER" wrappingWidth="104.95831298828125">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Text>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="100.0" layoutY="-1.0" prefHeight="181.0" prefWidth="101.0">
+                           <children>
+                              <TextField />
+                              <TextField layoutX="10.0" layoutY="10.0" />
+                              <TextField layoutX="10.0" layoutY="35.0" />
+                              <TextField layoutX="10.0" layoutY="61.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+               </content>
+            </TitledPane>
+        </panes>
+      </Accordion>
+      <Button layoutX="61.0" layoutY="129.0" mnemonicParsing="false" onAction="#addNewTiltedPane" prefHeight="25.0" prefWidth="186.0" text="Add Runway" />
+    </children>
+</AnchorPane>
