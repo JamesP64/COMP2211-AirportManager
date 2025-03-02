@@ -23,8 +23,8 @@ public class RunwayCalculator
         calcTOTLT(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
 
         // Instantiate calculation breakdowns
-        breakdownTowards = new CalculationBreakdown(runway.getLeftRunway());
-        breakdownAway = new CalculationBreakdown(runway.getRightRunway());
+        breakdownTowards = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), false);
+        breakdownAway = new CalculationBreakdown(this, runway.getRightRunway(), obstacle.getRightThresholdDistance(), true);
       }
       else
       {
@@ -33,8 +33,8 @@ public class RunwayCalculator
         calcTOTLT(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
 
         // Instantiate calculation breakdowns
-        breakdownTowards = new CalculationBreakdown(runway.getRightRunway());
-        breakdownAway = new CalculationBreakdown(runway.getLeftRunway());
+        breakdownTowards = new CalculationBreakdown(this, runway.getRightRunway(), obstacle.getRightThresholdDistance(), false);
+        breakdownAway = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), true);
       }
     }
 
@@ -140,10 +140,14 @@ public class RunwayCalculator
       //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
     }
 
-    public void test()
-    {
-      
-    }
+    // Get the blast protection
+    public int getBlastProtection() { return blastProt; }
+
+    // Get the RESA
+    public int getRESA() { return resa; }
+
+    // Get the strip end
+    public int getStripEnd() { return stripEnd; }
 
 
 
