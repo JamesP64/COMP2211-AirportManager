@@ -72,11 +72,11 @@ public class RunwayCalculator
     // Calculate the reduced LDA for Landing Over an obstacle
     public void calcLandingOver(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) throws Exception 
     {
-      // Determine the safety margin by taking the max of slop calc, RESA and blast protection
-      int safetyMargin = Math.max(obstacle.getSlopCalc(), Math.max(resa, blastProt));
+      // Determine the safety margin by taking the max of (50 * height) and the RESA
+      int als = Math.max(obstacle.getSlopCalc(), resa);
 
       // New LDA with the obstacle taken account for
-      int newLDA = runway.getLDA() - distFromThreshold - safetyMargin - stripEnd;
+      int newLDA = runway.getLDA() - distFromThreshold - stripEnd - als;
 
       if (newLDA < 0) throw new Exception ("LDA can't be negative therefore not necessary to do runway calculation");
 
