@@ -8,6 +8,8 @@ public class RunwayCalculator
     private final int resa = 240; // The runway end safety area, to reduce risk of damage to an aircraft undershooting or overrunning runway
     private final int stripEnd = 60; // Area between end of runway and end of runway strip
 
+    private CalculationBreakdown breakdownTowards, breakdownAway; // Handles the calculation breakdown for the two set of values for each direction of runway
+
 
 
     // Upon re-declaration, recalculate TODA, TORA, ASDA and LDA in both direction of the runway
@@ -16,13 +18,23 @@ public class RunwayCalculator
       // Determine which situation we're in by threshold distances
       if (obstacle.getLeftThresholdDistance() > obstacle.getRightThresholdDistance())
       {
+        // Calculate TOALO and TOTLT for right and left runway respectively
         calcTOALO(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
         calcTOTLT(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
+
+        // Instantiate calculation breakdowns
+        breakdownTowards = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), false);
+        breakdownAway = new CalculationBreakdown(this, runway.getRightRunway(), obstacle.getRightThresholdDistance(), true);
       }
       else
       {
+        // Calculate TOALO and TOTLT for left and right runway respectively
         calcTOALO(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
         calcTOTLT(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
+
+        // Instantiate calculation breakdowns
+        breakdownTowards = new CalculationBreakdown(this, runway.getRightRunway(), obstacle.getRightThresholdDistance(), false);
+        breakdownAway = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), true);
       }
     }
 
@@ -128,10 +140,14 @@ public class RunwayCalculator
       //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
     }
 
-    public void test()
-    {
-      
-    }
+    // Get the blast protection
+    public int getBlastProtection() { return blastProt; }
+
+    // Get the RESA
+    public int getRESA() { return resa; }
+
+    // Get the strip end
+    public int getStripEnd() { return stripEnd; }
 
 
 
