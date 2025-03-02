@@ -23,8 +23,8 @@ public class RunwayCalculator
         calcTOTLT(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
 
         // Instantiate calculation breakdowns
-        breakdownTowards = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), false);
-        breakdownAway = new CalculationBreakdown(this, runway.getRightRunway(), obstacle.getRightThresholdDistance(), true);
+        breakdownTowards = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle, obstacle.getLeftThresholdDistance(), false);
+        breakdownAway = new CalculationBreakdown(this, runway.getRightRunway(), obstacle, obstacle.getRightThresholdDistance(), true);
       }
       else
       {
@@ -33,8 +33,8 @@ public class RunwayCalculator
         calcTOTLT(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
 
         // Instantiate calculation breakdowns
-        breakdownTowards = new CalculationBreakdown(this, runway.getRightRunway(), obstacle.getRightThresholdDistance(), false);
-        breakdownAway = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), true);
+        breakdownTowards = new CalculationBreakdown(this, runway.getRightRunway(), obstacle, obstacle.getRightThresholdDistance(), false);
+        breakdownAway = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle, obstacle.getLeftThresholdDistance(), true);
       }
     }
 
@@ -149,6 +149,11 @@ public class RunwayCalculator
     // Get the strip end
     public int getStripEnd() { return stripEnd; }
 
+    // Get the towards breakdown calculation
+    public CalculationBreakdown getTowardsBreakdown() { return breakdownTowards; }
+
+    // Get the away breakdown calculation
+    public CalculationBreakdown getAwayBreakdown() { return breakdownAway; }
 
 
 

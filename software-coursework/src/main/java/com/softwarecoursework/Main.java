@@ -1,5 +1,6 @@
 package com.softwarecoursework;
 
+import com.softwarecoursework.Model.CalculationBreakdown;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
@@ -17,8 +18,6 @@ public class Main
 
     public static void main(String[] args) 
     {
-      App.launch(App.class, args);
-
       RunwayCalculator runwayCalculator = new RunwayCalculator();
 
       // Directed runways based on example calculations at heathrow
@@ -32,7 +31,17 @@ public class Main
       Obstacle obstacle1 = new Obstacle("plane", 12, -50, 3646);
       runwayCalculator.recalculateValues(scenario1, obstacle1);
 
+      CalculationBreakdown awayBreakdown = runwayCalculator.getAwayBreakdown();
+      CalculationBreakdown towardsBreakdown = runwayCalculator.getTowardsBreakdown();
+
+      System.out.println(awayBreakdown.getTORACalculation().get() + "\n" + awayBreakdown.getASDACalculation().get() + "\n" + awayBreakdown.getTODACalculation().get() + "\n" + awayBreakdown.getLDACalculation().get());
+      System.out.println("\n\n\n");
+      System.out.println(towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getASDACalculation().get() + "\n" + towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getLDACalculation().get());
+
+      App.launch(App.class, args);
+
       // Scenario 1 Display Values
+      /*
       System.out.println("\n\n\n Scenario 1:");
       System.out.println("09L (Take Off Away, Landing Over)");
       System.out.println("Reduced TORA is: " + L09.getReducedTora());
@@ -102,6 +111,7 @@ public class Main
       System.out.println("Reduced ASDA is: " + R27.getReducedAsda());
       System.out.println("Reduced TODA is: " + R27.getReducedToda());
       System.out.println("Reduced LDA is: " + R27.getReducedLda());
+      */
 
       //launch(args);
     }
