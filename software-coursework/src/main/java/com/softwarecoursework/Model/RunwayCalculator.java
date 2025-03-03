@@ -82,10 +82,6 @@ public class RunwayCalculator
 
       // Set the reduced LDA in the directed runway
       runway.setReducedLda(newLDA);
-
-
-      // Return new runway object to hold the details
-      //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), runway.getTORA(), runway.getTODA(), runway.getASDA(), newLDA, runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
     }
 
     // Calculate the reduced LDA for Landing Towards an obstacle
@@ -93,28 +89,29 @@ public class RunwayCalculator
     {
       int newLDA = distFromThreshold - resa - stripEnd;
 
+      if (newLDA < 0) throw new Exception ("LDA can't be negative therefore not necessary to do runway calculation");
+      
       // Set the reduced LDA in the directed runway
       runway.setReducedLda(newLDA);
-
-        // Return new runway object to hold the details
-        //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), runway.getTORA(), runway.getTODA(), runway.getASDA(), newLDA, runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
     }
 
     // Calculate the reduced TORA, TODA and ASDA for Take-Off Towards the obstacle
     public void calcTakeOffTowards(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) throws Exception 
     {
+      // Calculate take-off climb surface, for safety margin
+      int tocs = Math.max(obstacle.getSlopCalc(), resa);
+
       // Calculate new values
-      int newTora = distFromThreshold - obstacle.getSlopCalc() - stripEnd;
+      int newTora = distFromThreshold + runway.getDisplacedThreshold() - tocs - stripEnd;
       int newToda = newTora;
       int newAsda = newTora;
 
+      if (newTora < 0) throw new Exception ("TORA can't be negative as runway must have a positive TORA");
+      
       // Set the reduced TORA, TODA and ASDA in the directed runway
       runway.setReducedTora(newTora);
       runway.setReducedToda(newToda);
       runway.setReducedAsda(newAsda);
-
-      // Return new runway object to hold the details
-      //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
     }
 
     // Calculate thre reduced TORA, TODA and ASDA for Take-Off Away from the obstacle
@@ -125,13 +122,12 @@ public class RunwayCalculator
       int newAsda = newTora + runway.getStopway();
       int newToda = newTora + runway.getClearway();
 
+      if (newTora < 0) throw new Exception ("TORA can't be negative as runway must have a positive TORA");
+      
       // Set the reduced TORA, TODA and ASDA in the directed runway
       runway.setReducedTora(newTora);
       runway.setReducedToda(newToda);
       runway.setReducedAsda(newAsda);
-
-      // Return new runway object to hold the details
-      //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
     }
 
     // Get the blast protection
