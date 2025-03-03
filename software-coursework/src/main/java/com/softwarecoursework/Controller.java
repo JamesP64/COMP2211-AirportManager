@@ -25,7 +25,7 @@ public class Controller {
 
       String[] parts = input.split(" ");
       if (parts.length < 2) {
-        System.out.println("Invalid command. Use: Calculate <obstacleName> <runwayName>");
+        System.out.println("Invalid command. Use: Calculate, Runway, Obstacle");
         continue;
       }
 
@@ -41,7 +41,7 @@ public class Controller {
             addRunway(parts);
             break;
         default:
-          System.out.println("Invalid command. Use: Calculate <obstacleName> <runwayName>");
+          System.out.println("Invalid command. Use: Calculate, Runway, Obstacle");
       }
     }
   }
