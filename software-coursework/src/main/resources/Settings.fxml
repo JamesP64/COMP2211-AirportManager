@@ -41,7 +41,7 @@
       </Button>
       <ImageView fitHeight="40.0" fitWidth="71.0" layoutX="427.0" layoutY="286.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@Togglable True.png" />
+            <Image url="@Images/Togglable True.png" />
          </image></ImageView>
       <Text layoutX="109.0" layoutY="313.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Compass Auto-Rotation">
          <font>

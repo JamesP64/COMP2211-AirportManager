@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Text layoutX="101.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
+            <font>
+                <Font name="Inter Regular" size="30.0" />
+            </font>
+            <stroke>
+                <LinearGradient endX="1.0" endY="1.0">
+                    <stops>
+                        <Stop>
+                            <color>
+                                <Color />
+                            </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                            <color>
+                                <Color red="1.0" green="1.0" blue="1.0" />
+                            </color>
+                        </Stop>
+                    </stops>
+                </LinearGradient>
+            </stroke>
+        </Text>
+      <VBox layoutX="14.0" layoutY="255.0" prefHeight="131.0" prefWidth="183.0">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select View">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Text>
+            <MenuButton mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Top-Down View">
+              <items>
+                <MenuItem mnemonicParsing="false" text="Action 1" />
+                <MenuItem mnemonicParsing="false" text="Action 2" />
+              </items>
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </MenuButton>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select Airport">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Text>
+            <MenuButton mnemonicParsing="false" prefHeight="23.0" prefWidth="135.0" text="Heathrow Airport">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="Action 1" />
+                  <MenuItem mnemonicParsing="false" text="Action 2" />
+               </items>
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </MenuButton>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select Runway">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Text>
+            <MenuButton mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="09L">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="Action 1" />
+                  <MenuItem mnemonicParsing="false" text="Action 2" />
+               </items>
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </MenuButton>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select Obstacle">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Text>
+            <MenuButton mnemonicParsing="false" prefHeight="13.0" prefWidth="135.0" text="Boeing 747">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="Action 1" />
+                  <MenuItem mnemonicParsing="false" text="Action 2" />
+               </items>
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </MenuButton>
+         </children>
+      </VBox>
+      <VBox layoutX="164.0" layoutY="252.0" prefHeight="131.0" prefWidth="211.0">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="View Breakdown">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Text>
+            <MenuButton mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="TORA">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="Action 1" />
+                  <MenuItem mnemonicParsing="false" text="Action 2" />
+               </items>
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </MenuButton>
+            <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" text="TORA = Original TORA - BP - DFT - DT&#10;&#10;TORA = 2500 + 306 – 25*50 – 60 = 1496m" wrapText="true">
+               <font>
+                  <Font name="Inter Regular" size="11.0" />
+               </font>
+            </TextArea>
+         </children>
+      </VBox>
+      <VBox layoutX="383.0" layoutY="242.0" prefHeight="152.0" prefWidth="205.0">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Distance Values" textAlignment="CENTER" translateX="50.0" underline="true" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Original Values" />
+            <TableView prefHeight="52.0" prefWidth="205.0">
+              <columns>
+                <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="Runway Designator" />
+                <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="TORA (m)" />
+                  <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="TODA (m)" />
+                  <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="ASDA (m)" />
+                  <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="LDA (m)" />
+                  <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="Displace Threshold (m)" />
+              </columns>
+            </TableView>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Recalculated Values" />
+         </children></VBox>
+    </children>
+</AnchorPane>
