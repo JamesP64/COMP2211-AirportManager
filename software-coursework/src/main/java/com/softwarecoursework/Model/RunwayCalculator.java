@@ -93,8 +93,6 @@ public class RunwayCalculator
     {
       int newLDA = distFromThreshold - resa - stripEnd;
 
-      if (newLDA < 0) throw new Exception ("LDA can't be negative therefore not necessary to do runway calculation");
-      
       // Set the reduced LDA in the directed runway
       runway.setReducedLda(newLDA);
 
@@ -110,8 +108,6 @@ public class RunwayCalculator
       int newToda = newTora;
       int newAsda = newTora;
 
-      if (newTora < 0) throw new Exception ("TORA can't be negative as runway must have a positive TORA");
-      
       // Set the reduced TORA, TODA and ASDA in the directed runway
       runway.setReducedTora(newTora);
       runway.setReducedToda(newToda);
@@ -129,8 +125,6 @@ public class RunwayCalculator
       int newAsda = newTora + runway.getStopway();
       int newToda = newTora + runway.getClearway();
 
-      if (newTora < 0) throw new Exception ("TORA can't be negative as runway must have a positive TORA");
-      
       // Set the reduced TORA, TODA and ASDA in the directed runway
       runway.setReducedTora(newTora);
       runway.setReducedToda(newToda);

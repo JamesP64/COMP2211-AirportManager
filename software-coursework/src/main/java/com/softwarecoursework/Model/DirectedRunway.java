@@ -100,16 +100,34 @@ public class DirectedRunway
     public int getReducedLda() { return redLda; }
 
     // Set the reduced TORA
-    public void setReducedTora(int redTora) { this.redTora = redTora; }
+    public void setReducedTora(int redTora) {
+      if (redTora < 0){throw new IllegalArgumentException("TORA can't be negative");
+      }
+      this.redTora = redTora;
+    }
 
     // Set the reduced TODA
-    public void setReducedToda(int redToda) { this.redToda = redToda; }
+    public void setReducedToda(int redToda) {
+      if (redToda < 0){
+        throw new IllegalArgumentException("TODA can't be negative");
+      }
+      this.redToda = redToda;
+    }
 
     // Set the reduced ASDA
-    public void setReducedAsda(int redAsda ) { this.redAsda = redAsda; }
+    public void setReducedAsda(int redAsda ) {
+      if (redAsda < 0){
+        throw new IllegalArgumentException("ASDA can't be negative");
+      }
+      this.redAsda = redAsda;
+    }
 
     // Set the reduced LDA
-    public void setReducedLda(int redLda ) { this.redLda = redLda; }
+    public void setReducedLda(int redLda ) {
+      if (redLda < 0){throw new IllegalArgumentException("LDA can't be negative");
+      }
+      this.redLda = redLda;
+    }
 
 
 
