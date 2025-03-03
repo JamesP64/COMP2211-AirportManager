@@ -14,26 +14,9 @@ public class Obstacle
     {
 
       //Error Messages for invalid inputs for Runway
-      if (height < 0) {
-        throw new IllegalArgumentException("height is invalid as it is " + height + " and should be greater than 0");
-
-
-      // Threshold distance can be negative so not an issue!
-      /*
-      } else if (leftThresholdDist < 0) {
-        throw new IllegalArgumentException(
-          "leftThresholdDist is invalid as it is "
-              + leftThresholdDist
-              + " and should be greater than 0");
-      } else if (rightThresholdDist < 0) {
-        throw new IllegalArgumentException(
-          "rightThresholdDist is invalid as it is "
-              + rightThresholdDist
-              + " and should be greater than 0");
-      */
-      } else if (name == null || name.isEmpty()){
-        throw new IllegalArgumentException("name is invalid as it is null or empty");
-      }
+      if (height < 0) throw new IllegalArgumentException("height is invalid as it is " + height + " and should be greater than 0");
+      else if (name == null || name.isEmpty()) throw new IllegalArgumentException("name is invalid as it is null or empty");
+      
 
         this.name = name;
         this.height = height;
