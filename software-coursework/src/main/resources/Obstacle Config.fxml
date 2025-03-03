@@ -38,7 +38,7 @@
         </Text>
         <ImageView fitHeight="40.0" fitWidth="71.0" layoutX="14.0" layoutY="346.0" pickOnBounds="true" preserveRatio="true">
             <image>
-                <Image url="@Back%20Button.png" />
+                <Image url="@Images/Back%20Button.png" />
             </image>
         </ImageView>
         <Button layoutX="71.0" layoutY="93.0" mnemonicParsing="false" onAction="#addNewTiltedPane" prefHeight="57.0" prefWidth="254.0" text="Add Obstacle">
