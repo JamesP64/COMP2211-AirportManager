@@ -1,154 +1,191 @@
 package com.softwarecoursework.Model;
 
+import java.util.Observable;
+
 // This class performs the calculations required in the runway re-declarations
-public class RunwayCalculator 
-{
-    
-    private final int blastProt = 300; // The blast protection, safety area behind aircraft to prevent engine blast affecting any obstacles behind it
-    private final int resa = 240; // The runway end safety area, to reduce risk of damage to an aircraft undershooting or overrunning runway
-    private final int stripEnd = 60; // Area between end of runway and end of runway strip
+public class RunwayCalculator extends Observable {
 
-    private CalculationBreakdown breakdownTowards, breakdownAway; // Handles the calculation breakdown for the two set of values for each direction of runway
+  private final int blastProt = 300; // The blast protection, safety area behind aircraft to prevent engine blast affecting any obstacles behind it
+  private final int resa = 240; // The runway end safety area, to reduce risk of damage to an aircraft undershooting or overrunning runway
+  private final int stripEnd = 60; // Area between end of runway and end of runway strip
+
+  private final RunwayList runways;
+  private final ObstacleList obstacles;
 
 
+  private CalculationBreakdown breakdownTowards, breakdownAway; // Handles the calculation breakdown for the two set of values for each direction of runway
 
-    // Upon re-declaration, recalculate TODA, TORA, ASDA and LDA in both direction of the runway
-    public void recalculateValues(Runway runway, Obstacle obstacle)
-    {
-      // Determine which situation we're in by threshold distances
-      if (obstacle.getLeftThresholdDistance() > obstacle.getRightThresholdDistance())
-      {
-        // Calculate TOALO and TOTLT for right and left runway respectively
-        calcTOALO(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
-        calcTOTLT(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
+  public RunwayCalculator(RunwayList runways, ObstacleList obstacles) {
+    this.runways = runways;
+    this.obstacles = obstacles;
+  }
 
-        // Instantiate calculation breakdowns
-        breakdownTowards = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle, obstacle.getLeftThresholdDistance(), false);
-        breakdownAway = new CalculationBreakdown(this, runway.getRightRunway(), obstacle, obstacle.getRightThresholdDistance(), true);
-      }
-      else
-      {
-        // Calculate TOALO and TOTLT for left and right runway respectively
-        calcTOALO(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
-        calcTOTLT(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
+  public RunwayList getRunways() {
+    return runways;
+  }
 
-        // Instantiate calculation breakdowns
-        breakdownTowards = new CalculationBreakdown(this, runway.getRightRunway(), obstacle, obstacle.getRightThresholdDistance(), false);
-        breakdownAway = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle, obstacle.getLeftThresholdDistance(), true);
-      }
+  public ObstacleList getObstacles() {
+    return obstacles;
+  }
+
+  // Upon re-declaration, recalculate TODA, TORA, ASDA and LDA in both direction of the runway
+  public void recalculateValues(Runway runway, Obstacle obstacle) {
+    // Determine which situation we're in by threshold distances
+    if (obstacle.getLeftThresholdDistance() > obstacle.getRightThresholdDistance()) {
+      // Calculate TOALO and TOTLT for right and left runway respectively
+      calcTOALO(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
+      calcTOTLT(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
+
+      // Instantiate calculation breakdowns
+      breakdownTowards = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle,
+          obstacle.getLeftThresholdDistance(), false);
+      breakdownAway = new CalculationBreakdown(this, runway.getRightRunway(), obstacle,
+          obstacle.getRightThresholdDistance(), true);
+
+      notifyObserver();
+    } else {
+      // Calculate TOALO and TOTLT for left and right runway respectively
+      calcTOALO(runway.getLeftRunway(), obstacle.getLeftThresholdDistance(), obstacle);
+      calcTOTLT(runway.getRightRunway(), obstacle.getRightThresholdDistance(), obstacle);
+
+      // Instantiate calculation breakdowns
+      breakdownTowards = new CalculationBreakdown(this, runway.getRightRunway(), obstacle,
+          obstacle.getRightThresholdDistance(), false);
+      breakdownAway = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle,
+          obstacle.getLeftThresholdDistance(), true);
+
+      notifyObserver();
+    }
+  }
+
+  public void notifyObserver() {
+    setChanged();
+    notifyObservers(
+        "Breakdown Towards: \n " + "\t" + breakdownTowards.getTORACalculation() + "\n"
+            + "\t" + breakdownTowards.getTODACalculation().get() + "\n"
+            + "\t" + breakdownTowards.getASDACalculation().get() + "\n"
+            + "\t" + breakdownTowards.getLDACalculation().get() +
+            "\n Breakdown Away: \n"
+            + "\t" + breakdownAway.getTORACalculation().get() + "\n"
+            + "\t" + breakdownAway.getTODACalculation().get() + "\n"
+            + "\t" + breakdownAway.getASDACalculation().get() + "\n"
+            + "\t" + breakdownAway.getLDACalculation().get());
+  }
+
+  // Calculates reduced values for Take-Off Away and Landing Over for a directed runway
+  public void calcTOALO(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) {
+
+    // Temporary try catch, someone replace this
+    try {
+      calcTakeOffAway(runway, distFromThreshold, obstacle);
+      calcLandingOver(runway, distFromThreshold, obstacle);
+    } catch (Exception e) {
     }
 
+  }
 
-    // Calculates reduced values for Take-Off Away and Landing Over for a directed runway
-    public void calcTOALO(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
-    {
+  // Calculates reduced values for Take-Off Towards and Landing Towards
+  public void calcTOTLT(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) {
+
+    // Temporary try catch, someone replace this
+    try {
+      calcTakeOffTowards(runway, distFromThreshold, obstacle);
+      calcLandingTowards(runway, distFromThreshold, obstacle);
+    } catch (Exception e) {
+    }
+  }
 
 
-      // Temporary try catch, someone replace this
-      try
-      {
-        calcTakeOffAway(runway, distFromThreshold, obstacle);
-        calcLandingOver(runway, distFromThreshold, obstacle);
-      }
-      catch (Exception e) {}
-      
+  // Calculate the reduced LDA for Landing Over an obstacle
+  public void calcLandingOver(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
+      throws Exception {
+    // Determine the safety margin by taking the max of (50 * height) and the RESA
+    int als = Math.max(obstacle.getSlopCalc(), resa);
+
+    // New LDA with the obstacle taken account for
+    int newLDA = runway.getLDA() - distFromThreshold - stripEnd - als;
+
+    if (newLDA < 0) {
+      throw new Exception("LDA can't be negative therefore not necessary to do runway calculation");
     }
 
-    // Calculates reduced values for Take-Off Towards and Landing Towards
-    public void calcTOTLT(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
-    {
+    // Set the reduced LDA in the directed runway
+    runway.setReducedLda(newLDA);
 
+    // Return new runway object to hold the details
+    //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), runway.getTORA(), runway.getTODA(), runway.getASDA(), newLDA, runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
+  }
 
-      // Temporary try catch, someone replace this
-      try
-      {
-        calcTakeOffTowards(runway, distFromThreshold, obstacle);
-        calcLandingTowards(runway, distFromThreshold, obstacle);
-      }
-      catch (Exception e) {}
-    }
+  // Calculate the reduced LDA for Landing Towards an obstacle
+  public void calcLandingTowards(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
+      throws Exception {
+    int newLDA = distFromThreshold - resa - stripEnd;
 
+    // Set the reduced LDA in the directed runway
+    runway.setReducedLda(newLDA);
 
-    // Calculate the reduced LDA for Landing Over an obstacle
-    public void calcLandingOver(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) throws Exception 
-    {
-      // Determine the safety margin by taking the max of (50 * height) and the RESA
-      int als = Math.max(obstacle.getSlopCalc(), resa);
+    // Return new runway object to hold the details
+    //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), runway.getTORA(), runway.getTODA(), runway.getASDA(), newLDA, runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
+  }
 
-      // New LDA with the obstacle taken account for
-      int newLDA = runway.getLDA() - distFromThreshold - stripEnd - als;
+  // Calculate the reduced TORA, TODA and ASDA for Take-Off Towards the obstacle
+  public void calcTakeOffTowards(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
+      throws Exception {
+    // Calculate new values
+    int newTora = distFromThreshold - obstacle.getSlopCalc() - stripEnd;
+    int newToda = newTora;
+    int newAsda = newTora;
 
-      if (newLDA < 0) throw new Exception ("LDA can't be negative therefore not necessary to do runway calculation");
+    // Set the reduced TORA, TODA and ASDA in the directed runway
+    runway.setReducedTora(newTora);
+    runway.setReducedToda(newToda);
+    runway.setReducedAsda(newAsda);
 
-      // Set the reduced LDA in the directed runway
-      runway.setReducedLda(newLDA);
+    // Return new runway object to hold the details
+    //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
+  }
 
+  // Calculate thre reduced TORA, TODA and ASDA for Take-Off Away from the obstacle
+  public void calcTakeOffAway(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
+      throws Exception {
+    // Calculate new values
+    int newTora = runway.getTORA() - blastProt - distFromThreshold - runway.getDisplacedThreshold();
+    int newAsda = newTora + runway.getStopway();
+    int newToda = newTora + runway.getClearway();
 
-      // Return new runway object to hold the details
-      //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), runway.getTORA(), runway.getTODA(), runway.getASDA(), newLDA, runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
-    }
+    // Set the reduced TORA, TODA and ASDA in the directed runway
+    runway.setReducedTora(newTora);
+    runway.setReducedToda(newToda);
+    runway.setReducedAsda(newAsda);
 
-    // Calculate the reduced LDA for Landing Towards an obstacle
-    public void calcLandingTowards(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) throws Exception 
-    {
-      int newLDA = distFromThreshold - resa - stripEnd;
+    // Return new runway object to hold the details
+    //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
+  }
 
-      // Set the reduced LDA in the directed runway
-      runway.setReducedLda(newLDA);
+  // Get the blast protection
+  public int getBlastProtection() {
+    return blastProt;
+  }
 
-        // Return new runway object to hold the details
-        //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), runway.getTORA(), runway.getTODA(), runway.getASDA(), newLDA, runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
-    }
+  // Get the RESA
+  public int getRESA() {
+    return resa;
+  }
 
-    // Calculate the reduced TORA, TODA and ASDA for Take-Off Towards the obstacle
-    public void calcTakeOffTowards(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) throws Exception 
-    {
-      // Calculate new values
-      int newTora = distFromThreshold - obstacle.getSlopCalc() - stripEnd;
-      int newToda = newTora;
-      int newAsda = newTora;
+  // Get the strip end
+  public int getStripEnd() {
+    return stripEnd;
+  }
 
-      // Set the reduced TORA, TODA and ASDA in the directed runway
-      runway.setReducedTora(newTora);
-      runway.setReducedToda(newToda);
-      runway.setReducedAsda(newAsda);
+  // Get the towards breakdown calculation
+  public CalculationBreakdown getTowardsBreakdown() {
+    return breakdownTowards;
+  }
 
-      // Return new runway object to hold the details
-      //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
-    }
-
-    // Calculate thre reduced TORA, TODA and ASDA for Take-Off Away from the obstacle
-    public void calcTakeOffAway(DirectedRunway runway, int distFromThreshold, Obstacle obstacle) throws Exception 
-    {
-      // Calculate new values
-      int newTora = runway.getTORA() - blastProt - distFromThreshold - runway.getDisplacedThreshold();
-      int newAsda = newTora + runway.getStopway();
-      int newToda = newTora + runway.getClearway();
-
-      // Set the reduced TORA, TODA and ASDA in the directed runway
-      runway.setReducedTora(newTora);
-      runway.setReducedToda(newToda);
-      runway.setReducedAsda(newAsda);
-
-      // Return new runway object to hold the details
-      //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
-    }
-
-    // Get the blast protection
-    public int getBlastProtection() { return blastProt; }
-
-    // Get the RESA
-    public int getRESA() { return resa; }
-
-    // Get the strip end
-    public int getStripEnd() { return stripEnd; }
-
-    // Get the towards breakdown calculation
-    public CalculationBreakdown getTowardsBreakdown() { return breakdownTowards; }
-
-    // Get the away breakdown calculation
-    public CalculationBreakdown getAwayBreakdown() { return breakdownAway; }
-
+  // Get the away breakdown calculation
+  public CalculationBreakdown getAwayBreakdown() {
+    return breakdownAway;
+  }
 
 
 }

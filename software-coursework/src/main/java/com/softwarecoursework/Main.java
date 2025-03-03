@@ -1,44 +1,66 @@
 package com.softwarecoursework;
 
-import com.softwarecoursework.Model.CalculationBreakdown;
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.Model.ObstacleList;
 import com.softwarecoursework.Model.RunwayCalculator;
-import com.softwarecoursework.View.App;
-import com.softwarecoursework.View.MainView;
-
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
+import com.softwarecoursework.Model.RunwayList;
+import java.io.InputStreamReader;
 
 public class Main
 {
 
-    public static void main(String[] args) 
-    {
-      RunwayCalculator runwayCalculator = new RunwayCalculator();
+    public static void main(String[] args) {
+      View1 view = new View1(new InputStreamReader(System.in));
+      RunwayCalculator model = new RunwayCalculator(new RunwayList(),new ObstacleList());
+      model.addObserver(view);
+      Controller controller = new Controller(model, view);
+      controller.run();
+    }
+}
 
-      // Directed runways based on example calculations at heathrow
-      DirectedRunway R09 = new DirectedRunway(9, "R", 3660, 3660, 3660, 3353, 307, 0, 0);
-      DirectedRunway L27 = new DirectedRunway(27, "L", 3660, 3660, 3660, 3660, 0, 0, 0);
-      DirectedRunway L09 = new DirectedRunway(9, "L", 3902, 3902, 3902, 3595, 306, 0, 0);
-      DirectedRunway R27 = new DirectedRunway(27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
 
-      // Scenario 1
-      Runway scenario1 = new Runway(L09, R27);
-      Obstacle obstacle1 = new Obstacle("plane", 12, -50, 3646);
-      runwayCalculator.recalculateValues(scenario1, obstacle1);
 
-      CalculationBreakdown awayBreakdown = runwayCalculator.getAwayBreakdown();
-      CalculationBreakdown towardsBreakdown = runwayCalculator.getTowardsBreakdown();
 
-      System.out.println(awayBreakdown.getTORACalculation().get() + "\n" + awayBreakdown.getASDACalculation().get() + "\n" + awayBreakdown.getTODACalculation().get() + "\n" + awayBreakdown.getLDACalculation().get());
-      System.out.println("\n\n\n");
-      System.out.println(towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getASDACalculation().get() + "\n" + towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getLDACalculation().get());
 
-      App.launch(App.class, args);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//      RunwayCalculator runwayCalculator = new RunwayCalculator();
+//
+//      // Directed runways based on example calculations at heathrow
+//      DirectedRunway R09 = new DirectedRunway(9, "R", 3660, 3660, 3660, 3353, 307, 0, 0);
+//      DirectedRunway L27 = new DirectedRunway(27, "L", 3660, 3660, 3660, 3660, 0, 0, 0);
+//      DirectedRunway L09 = new DirectedRunway(9, "L", 3902, 3902, 3902, 3595, 306, 0, 0);
+//      DirectedRunway R27 = new DirectedRunway(27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
+//
+//      // Scenario 1
+//      Runway scenario1 = new Runway(L09, R27);
+//      Obstacle obstacle1 = new Obstacle("plane", 12, -50, 3646);
+//      runwayCalculator.recalculateValues(scenario1, obstacle1);
+//
+//      CalculationBreakdown awayBreakdown = runwayCalculator.getAwayBreakdown();
+//      CalculationBreakdown towardsBreakdown = runwayCalculator.getTowardsBreakdown();
+//
+//      System.out.println(awayBreakdown.getTORACalculation().get() + "\n" + awayBreakdown.getASDACalculation().get() + "\n" + awayBreakdown.getTODACalculation().get() + "\n" + awayBreakdown.getLDACalculation().get());
+//      System.out.println("\n\n\n");
+//      System.out.println(towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getASDACalculation().get() + "\n" + towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getLDACalculation().get());
+//
+//      App.launch(App.class, args);
 
       // Scenario 1 Display Values
       /*
@@ -114,5 +136,3 @@ public class Main
       */
 
       //launch(args);
-    }
-}

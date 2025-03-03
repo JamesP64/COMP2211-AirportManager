@@ -1,6 +1,6 @@
 com\softwarecoursework\Model\DirectedRunway.class
 com\softwarecoursework\Model\Runway.class
-com\softwarecoursework\View\MainView.class
-com\softwarecoursework\Model\Obstacle.class
 com\softwarecoursework\Main.class
 com\softwarecoursework\Model\RunwayCalculator.class
+com\softwarecoursework\View\MainView.class
+com\softwarecoursework\Model\Obstacle.class
