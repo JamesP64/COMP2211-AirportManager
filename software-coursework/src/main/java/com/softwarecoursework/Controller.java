@@ -122,11 +122,26 @@ public class Controller {
       int stopwayNum2 = Integer.parseInt(parts[19]);
       int clearway2 = Integer.parseInt(parts[20]);
 
-      model.getRunways().addRunway(new Runway(runwayName,
+      
+
+      // Ensure left and right runway are in correct way
+      if (runwayLetter.equals("L"))
+      {
+        model.getRunways().addRunway(new Runway(runwayName,
           new DirectedRunway(runwayNum, runwayLetter, tora1, toda1, asda1, lda1, displaceThreshold1,
               stopwayNum1, clearway1),
           new DirectedRunway(runwayNum2, runwayLetter2, tora2, toda2, asda2, lda2,
               displaceThreshold2, stopwayNum2, clearway2)));
+      }
+      else
+      {
+        model.getRunways().addRunway(new Runway(runwayName,
+          new DirectedRunway(runwayNum2, runwayLetter2, tora2, toda2, asda2, lda2,
+              displaceThreshold2, stopwayNum2, clearway2),
+          new DirectedRunway(runwayNum, runwayLetter, tora1, toda1, asda1, lda1, displaceThreshold1,
+          stopwayNum1, clearway1)));
+      }
+
       System.out.println("Added runway " + runwayName);
     } catch (Exception e) { //If inputs are not correct
       System.out.println(e.getMessage());

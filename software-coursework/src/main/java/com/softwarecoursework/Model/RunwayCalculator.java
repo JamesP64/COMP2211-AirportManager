@@ -62,15 +62,19 @@ public class RunwayCalculator extends Observable {
   public void notifyObserver() {
     setChanged();
     notifyObservers(
-        "Breakdown Towards: \n " + "\t" + breakdownTowards.getTORACalculation() + "\n"
-            + "\t" + breakdownTowards.getTODACalculation().get() + "\n"
-            + "\t" + breakdownTowards.getASDACalculation().get() + "\n"
-            + "\t" + breakdownTowards.getLDACalculation().get() +
-            "\n Breakdown Away: \n"
-            + "\t" + breakdownAway.getTORACalculation().get() + "\n"
-            + "\t" + breakdownAway.getTODACalculation().get() + "\n"
-            + "\t" + breakdownAway.getASDACalculation().get() + "\n"
-            + "\t" + breakdownAway.getLDACalculation().get());
+        "Breakdown Away: \n" + breakdownAway.getTORACalculation().get() + "\n"
+            + breakdownAway.getASDACalculation().get() + "\n"
+            + breakdownAway.getTODACalculation().get() + "\n"
+            + breakdownAway.getLDACalculation().get() +
+            "\n\nBreakdown Towards: \n"
+            + breakdownTowards.getTORACalculation().get() + "\n"
+            + breakdownTowards.getASDACalculation().get() + "\n"
+            + breakdownTowards.getTODACalculation().get() + "\n"
+            + breakdownTowards.getLDACalculation().get());
+
+            //System.out.println( + "\n" +  + "\n" +  + "\n" + );
+            //      System.out.println("\n\n\n");
+            //      System.out.println(towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getASDACalculation().get() + "\n" + towardsBreakdown.getTODACalculation().get() + "\n" + towardsBreakdown.getLDACalculation().get());
   }
 
   // Calculates reduced values for Take-Off Away and Landing Over for a directed runway
@@ -133,7 +137,7 @@ public class RunwayCalculator extends Observable {
   public void calcTakeOffTowards(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
       throws Exception {
     // Calculate new values
-    int newTora = distFromThreshold - obstacle.getSlopCalc() - stripEnd;
+    int newTora = distFromThreshold + runway.getDisplacedThreshold() - obstacle.getSlopCalc() - stripEnd;
     int newToda = newTora;
     int newAsda = newTora;
 
