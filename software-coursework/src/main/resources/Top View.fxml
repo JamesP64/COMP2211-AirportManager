@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TableColumn?>
@@ -12,6 +13,7 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.paint.LinearGradient?>
 <?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
@@ -147,7 +149,7 @@
                </columns>
             </TableView>
          </children></VBox>
-      <AnchorPane layoutX="50.0" layoutY="49.0" prefHeight="187.0" prefWidth="505.0">
+      <AnchorPane layoutX="15.0" layoutY="50.0" prefHeight="187.0" prefWidth="505.0">
          <children>
             <ImageView fitHeight="187.0" fitWidth="507.0" layoutX="58.0" layoutY="10.0" pickOnBounds="true">
                 <Image url="@Images/Outer Area.png" />
@@ -166,7 +168,25 @@
                   <Image url="@Images/Runway.png" />
                </image>
             </ImageView>
+            <ImageView fitHeight="40.0" fitWidth="39.0" layoutX="467.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Images/Compass.png" />
+               </image>
+            </ImageView>
          </children>
       </AnchorPane>
+      <Button layoutX="529.0" layoutY="50.0" mnemonicParsing="false" text="Settings" />
+      <Button layoutX="528.0" layoutY="86.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="59.0" text="Help" />
+      <Text layoutX="534.0" layoutY="139.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Key:" underline="true">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Text>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8332d9" height="11.0" layoutX="528.0" layoutY="153.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="11.0" />
+      <Text layoutX="543.0" layoutY="164.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Runway Area">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Text>
     </children>
 </AnchorPane>
