@@ -11,6 +11,9 @@ public class CalculationBreakdown
     private StringProperty asdaCalculation;
     private StringProperty ldaCalculation;
 
+    private int runwayNum;
+    private String runwayName;
+
     // Constructor for calculation breakdown class
     public CalculationBreakdown(RunwayCalculator calculator, DirectedRunway runway, Obstacle obstacle, int distFromThreshold, Boolean isTOALO)
     {
@@ -18,6 +21,9 @@ public class CalculationBreakdown
         todaCalculation = new SimpleStringProperty();
         asdaCalculation = new SimpleStringProperty();
         ldaCalculation = new SimpleStringProperty();
+
+        runwayNum = runway.getRunwayNum();
+        runwayName = runwayNum + runway.getRunwayLet();
 
         // Is it a TOALO calculation breakdown or TOTLT
         if (isTOALO)
@@ -110,5 +116,11 @@ public class CalculationBreakdown
 
     // Get LDA Calculation
     public StringProperty getLDACalculation() { return ldaCalculation; }
+
+    // Get runway number for breakdown
+    public int getRunwayNum() { return runwayNum; }
+
+    // Get runway name for breakdown
+    public String getRunwayName() { return runwayName; }
 
 }

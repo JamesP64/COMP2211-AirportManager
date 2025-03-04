@@ -61,16 +61,39 @@ public class RunwayCalculator extends Observable {
   //Method to form the output message to be passed to view
   public void notifyObserver() {
     setChanged();
-    notifyObservers(
-        "Breakdown Away: \n" + breakdownAway.getTORACalculation().get() + "\n"
+
+    // Display the smaller number runway first
+    if (breakdownAway.getRunwayNum() < breakdownTowards.getRunwayNum())
+    {
+      notifyObservers(
+        breakdownAway.getRunwayName() + " (Take Off Away, Landing Over)\n" 
+            + breakdownAway.getTORACalculation().get() + "\n"
             + breakdownAway.getASDACalculation().get() + "\n"
             + breakdownAway.getTODACalculation().get() + "\n"
-            + breakdownAway.getLDACalculation().get() +
-            "\n\nBreakdown Towards: \n"
+            + breakdownAway.getLDACalculation().get() + "\n\n" +
+        breakdownTowards.getRunwayName() + " Take Off Towards, Landing Towards)\n"
             + breakdownTowards.getTORACalculation().get() + "\n"
             + breakdownTowards.getASDACalculation().get() + "\n"
             + breakdownTowards.getTODACalculation().get() + "\n"
             + breakdownTowards.getLDACalculation().get());
+    }
+    else 
+    {
+      notifyObservers(
+        
+        breakdownTowards.getRunwayName() + " Take Off Towards, Landing Towards)\n"
+            + breakdownTowards.getTORACalculation().get() + "\n"
+            + breakdownTowards.getASDACalculation().get() + "\n"
+            + breakdownTowards.getTODACalculation().get() + "\n"
+            + breakdownTowards.getLDACalculation().get() + "\n\n" +
+        breakdownAway.getRunwayName() + " (Take Off Away, Landing Over)\n" 
+            + breakdownAway.getTORACalculation().get() + "\n"
+            + breakdownAway.getASDACalculation().get() + "\n"
+            + breakdownAway.getTODACalculation().get() + "\n"
+            + breakdownAway.getLDACalculation().get());
+    }
+
+    
 
             //System.out.println( + "\n" +  + "\n" +  + "\n" + );
             //      System.out.println("\n\n\n");
