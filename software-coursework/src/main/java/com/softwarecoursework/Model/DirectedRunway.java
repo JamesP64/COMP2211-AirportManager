@@ -19,18 +19,18 @@ public class DirectedRunway
 
     // Constructor for the directed runway class
     public DirectedRunway(int runwayNum, String runwayLet, int tora, int toda, int asda, int lda, int displaceThresh, int stopway, int clearway)
-    {
+        throws Exception {
 
         //Error Messages for invalid inputs for Runway
         if (runwayNum < 0 || runwayNum > 36) throw new IllegalArgumentException("runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
         else if (runwayLet == null || runwayLet.isEmpty() || !runwayLet.matches("[LCR]")) throw new IllegalArgumentException("runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
-        else if (tora < 0) throw new IllegalArgumentException("tora is negative");
-        else if (toda < 0) throw new IllegalArgumentException("toda is negative");
-        else if (asda < 0) throw new IllegalArgumentException("asda is negative");
-        else if (lda < 0) throw new IllegalArgumentException("lda is negative");
-        else if (displaceThresh < 0) throw new IllegalArgumentException("displaceThresh is negative");
-        else if (stopway < 0) throw new IllegalArgumentException("stopway is negative");
-        else if (clearway < 0) throw new IllegalArgumentException("clearway is negative");
+        else if (tora < 0) throw new Exception("tora is negative");
+        else if (toda < 0) throw new Exception("toda is negative");
+        else if (asda < 0) throw new Exception("asda is negative");
+        else if (lda < 0) throw new Exception("lda is negative");
+        else if (displaceThresh < 0) throw new Exception("displaceThresh is negative");
+        else if (stopway < 0) throw new Exception("stopway is negative");
+        else if (clearway < 0) throw new Exception("clearway is negative");
 
 
         // Just set the values for now
@@ -91,30 +91,27 @@ public class DirectedRunway
     public int getReducedLda() { return redLda; }
 
     // Set the reduced TORA
-    public void setReducedTora(int redTora) 
+    public void setReducedTora(int redTora) throws Exception
     {
-      if (redTora < 0) throw new IllegalArgumentException("TORA can't be negative");
+      if (redTora < 0) throw new Exception("TORA can't be negative");
       this.redTora = redTora;
     }
 
     // Set the reduced TODA
-    public void setReducedToda(int redToda) 
-    {
-      if (redToda < 0) throw new IllegalArgumentException("TODA can't be negative");
+    public void setReducedToda(int redToda) throws Exception {
+      if (redToda < 0) throw new Exception("TODA can't be negative");
       this.redToda = redToda;
     }
 
     // Set the reduced ASDA
-    public void setReducedAsda(int redAsda ) 
-    {
-      if (redAsda < 0) throw new IllegalArgumentException("ASDA can't be negative");
+    public void setReducedAsda(int redAsda ) throws Exception {
+      if (redAsda < 0) throw new Exception("ASDA can't be negative");
       this.redAsda = redAsda;
     }
 
     // Set the reduced LDA
-    public void setReducedLda(int redLda ) 
-    {
-      if (redLda < 0) throw new IllegalArgumentException("LDA can't be negative");
+    public void setReducedLda(int redLda ) throws Exception {
+      if (redLda < 0) throw new Exception("LDA can't be negative");
       this.redLda = redLda;
     }
 

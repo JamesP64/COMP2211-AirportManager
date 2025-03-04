@@ -3,6 +3,7 @@ package com.softwarecoursework.Model;
 import java.util.ArrayList;
 import java.util.List;
 
+// This class stores the runways into a List so that users are able to select different runways
 public class RunwayList {
   private final List<Runway> runways;
 

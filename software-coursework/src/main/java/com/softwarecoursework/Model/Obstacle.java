@@ -1,5 +1,7 @@
 package com.softwarecoursework.Model;
 
+import java.io.IOException;
+
 // This class holds information about an obstacle
 public class Obstacle 
 {
@@ -11,11 +13,11 @@ public class Obstacle
 
     // Constructor for the obstacle class
     public Obstacle(String name, int height, int leftThresholdDist, int rightThresholdDist)
-    {
+        throws Exception {
 
       //Error Messages for invalid inputs for Runway
-      if (height < 0) throw new IllegalArgumentException("height is invalid as it is " + height + " and should be greater than 0");
-      else if (name == null || name.isEmpty()) throw new IllegalArgumentException("name is invalid as it is null or empty");
+      if (height < 0) throw new IOException("Negative Height");
+      else if (name == null || name.isEmpty()) throw new IOException("Empty Name or Null");
       
 
         this.name = name;

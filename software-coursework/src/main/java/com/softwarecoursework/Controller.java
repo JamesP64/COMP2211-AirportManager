@@ -4,6 +4,8 @@ import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
+import java.io.IOException;
+import java.util.Objects;
 
 public class Controller {
 
@@ -15,17 +17,19 @@ public class Controller {
     this.view = view;
   }
 
+  //Runs the program
   public void run() {
-    while (true) {
-      String input = view.prompt("\n Enter command or type 'exit' to quit: ");
-      if (input == null || input.equalsIgnoreCase("exit")) {
+    while (true) { //Continue looping until 'break' for while loop
+      String input = view.prompt("\n Enter command or type 'exit' to quit: "); //Sends prompt to view to print and expects result
+      if (input == null || input.equalsIgnoreCase("exit")) { //When user is terminating program when it recieves 'exit'
         System.out.println("Exiting...");
         break;
       }
 
-      String[] parts = input.split(" ");
-      if (parts.length < 2) {
-        System.out.println("Invalid command. Use: Calculate, Runway, Obstacle");
+      String[] parts = input.split(" "); //Splits the command
+      if (!Objects.equals(parts[0], "Calculate") && !Objects.equals(parts[0], "Runway")
+          && !Objects.equals(parts[0], "Obstacle")) { //Checks that it's one of 3 possible commands
+        System.out.println("Invalid command 1. Use: Calculate, Runway, Obstacle");
         continue;
       }
 
@@ -41,13 +45,14 @@ public class Controller {
             addRunway(parts);
             break;
         default:
-          System.out.println("Invalid command. Use: Calculate, Runway, Obstacle");
+          System.out.println("Invalid command 2. Use: Calculate, Runway, Obstacle");
       }
     }
   }
 
+  //Methods to handle each command
   private void handleCalculateCommand(String[] parts) {
-    if (parts.length != 3) {
+    if (parts.length != 3) { //When provided incorrect format
       System.out.println("Invalid command. Use: Calculate <obstacleName> <runwayName>");
       return;
     }
@@ -60,13 +65,13 @@ public class Controller {
 
       model.recalculateValues(runway, obstacle);
 
-    } catch (Exception e) {
+    } catch (Exception e) { //If inputs are not correct
       System.out.println(e.getMessage());
     }
   }
 
   private void addObstacle(String[] parts) {
-    if (parts.length != 5) {
+    if (parts.length != 5) { //When provided incorrect format
       System.out.println(
           "Invalid command. Use: Obstacle <obstacleName> <height> <leftThresholdDist> <rightThresholdDist>");
       return;
@@ -80,13 +85,15 @@ public class Controller {
       model.getObstacles()
           .addObstacle(new Obstacle(obstacleName, height, leftThresholdDist, rightThresholdDist));
       System.out.println("Added obstacle " + obstacleName);
+    } catch (IOException e) { //If inputs are not correct
+      System.out.println("Error 404 : " + e.getMessage());
     } catch (Exception e) {
-      System.out.println(e.getMessage());
+      throw new RuntimeException(e);
     }
   }
 
   private void addRunway(String[] parts) {
-    if (parts.length != 21) {
+    if (parts.length != 21) { //When provided incorrect format
       System.out.println(
           "Invalid command. Use: Runway <runwayName> <runwayNum> <runwayLetter> <TORA> <TODA> <ASDA> <LDA> <displaceThreshold> <Stopway> <Clearway> ; <runwayNum2> <runwayLetter2> <TORA2> <TODA2> <ASDA2> <LDA2> <displaceThreshold2> <Stopway2> <Clearway2>");
       return;
@@ -121,10 +128,11 @@ public class Controller {
           new DirectedRunway(runwayNum2, runwayLetter2, tora2, toda2, asda2, lda2,
               displaceThreshold2, stopwayNum2, clearway2)));
       System.out.println("Added runway " + runwayName);
-    } catch (Exception e) {
+    } catch (Exception e) { //If inputs are not correct
       System.out.println(e.getMessage());
     }
 
+    //NOTE: Must edit the catch
   }
 
 }

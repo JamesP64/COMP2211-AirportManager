@@ -9,10 +9,10 @@ public class Main
 {
 
     public static void main(String[] args) {
-      View1 view = new View1(new InputStreamReader(System.in));
-      RunwayCalculator model = new RunwayCalculator(new RunwayList(),new ObstacleList());
-      model.addObserver(view);
-      Controller controller = new Controller(model, view);
+      View1 view = new View1(new InputStreamReader(System.in)); //Create a new commandline view
+      RunwayCalculator model = new RunwayCalculator(new RunwayList(),new ObstacleList()); //Can have a predefined obstacle list. Will need to ask supervisor at meeting to get such list
+      model.addObserver(view); //So that model can notify view to update or print prompts
+      Controller controller = new Controller(model, view); //Binds the model and view with the controller as the mediator between the two
       controller.run();
     }
 }

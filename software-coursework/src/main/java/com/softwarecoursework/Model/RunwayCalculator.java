@@ -58,6 +58,7 @@ public class RunwayCalculator extends Observable {
     }
   }
 
+  //Method to form the output message to be passed to view
   public void notifyObserver() {
     setChanged();
     notifyObservers(

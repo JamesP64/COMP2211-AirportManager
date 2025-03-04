@@ -3,12 +3,19 @@ package com.softwarecoursework.Model;
 import java.util.ArrayList;
 import java.util.List;
 
+//Class to store a list of obstacles
 public class ObstacleList {
 
   private final List<Obstacle> obstacleList;
 
+  //If users want no obstacles at instantiation
   public ObstacleList() {
     this.obstacleList = new ArrayList<Obstacle>();
+  }
+
+  //If instantiated with a predefined list of obstacles
+  public ObstacleList(List<Obstacle> obstacleList) {
+    this.obstacleList = obstacleList;
   }
 
   public void addObstacle(Obstacle obstacle) {
