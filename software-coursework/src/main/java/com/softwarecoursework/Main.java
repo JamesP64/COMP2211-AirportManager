@@ -17,29 +17,6 @@ public class Main
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //      RunwayCalculator runwayCalculator = new RunwayCalculator();
 //
 //      // Directed runways based on example calculations at heathrow
