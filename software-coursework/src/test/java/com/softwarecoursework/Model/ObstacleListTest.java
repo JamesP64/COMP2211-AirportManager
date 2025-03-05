@@ -53,7 +53,7 @@ class ObstacleListTest {
     }
 
     @Test
-    //trying to get Obstacle in an empty list
+    //trying to get an Obstacle in an empty list
     void emptyObjectList() throws Exception {
         ObstacleList obstacleList = new ObstacleList();
 
