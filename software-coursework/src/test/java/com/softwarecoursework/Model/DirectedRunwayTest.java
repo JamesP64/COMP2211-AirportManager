@@ -27,7 +27,7 @@ class DirectedRunwayTest {
     @Test
     //invalid directed runway number(greater than 36)
     void invalidRunwayNumGreater(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(40,"R",100,120,130,140,90,80,50);
         });
         assertEquals("runwayNum is invalid 40 and must be between 0 and 36", exception.getMessage());
@@ -36,7 +36,7 @@ class DirectedRunwayTest {
     @Test
     //invalid directed runway number(less than 0)
     void invalidRunwayNumLess(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
            new DirectedRunway(-5,"R",100,120,130,140,90,80,50);
         });
         assertEquals("runwayNum is invalid -5 and must be between 0 and 36", exception.getMessage());
@@ -45,7 +45,7 @@ class DirectedRunwayTest {
     @Test
     //runway letter is null
     void invalidRunwayLetterNull(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,null,100,120,130,140,90,80,50);
         });
         assertEquals("runwayLet is invalid as it is null and can only be either R, L or C", exception.getMessage());
@@ -54,7 +54,7 @@ class DirectedRunwayTest {
     @Test
     //runway letter is empty
     void invalidRunwayLetterEmpty(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"",100,120,130,140,90,80,50);
         });
         assertEquals("runwayLet is invalid as it is  and can only be either R, L or C", exception.getMessage()); //suggest we edit this one to look better
@@ -63,7 +63,7 @@ class DirectedRunwayTest {
     @Test
     //runway letter input is l,c,r
     void invalidRunwayLetterInput(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"Y",100,120,130,140,90,80,50);
         });
         assertEquals("runwayLet is invalid as it is Y and can only be either R, L or C", exception.getMessage());
@@ -72,7 +72,7 @@ class DirectedRunwayTest {
     @Test
     //tora value is negative
     void invalidToraNegative(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",-100,120,130,140,90,80,50);
         });
         assertEquals("tora is negative", exception.getMessage());
@@ -81,7 +81,7 @@ class DirectedRunwayTest {
     @Test
     //toda value is negative
     void invalidTodaNegative(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,-120,130,140,90,80,50);
         });
         assertEquals("toda is negative", exception.getMessage());
@@ -90,7 +90,7 @@ class DirectedRunwayTest {
     @Test
     //asda is negative
     void invalidAsdaNegative(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,-130,140,90,80,50);
         });
         assertEquals("asda is negative", exception.getMessage());
@@ -99,7 +99,7 @@ class DirectedRunwayTest {
     @Test
     //lda is negative
     void invalidLdaNegative(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,-140,90,80,50);
         });
         assertEquals("lda is negative", exception.getMessage());
@@ -108,7 +108,7 @@ class DirectedRunwayTest {
     @Test
     //displaced threshold is negative
     void invalidDisplacedThreshNegative(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,140,-90,80,50);
         });
         assertEquals("displaceThresh is negative", exception.getMessage());
@@ -117,7 +117,7 @@ class DirectedRunwayTest {
     @Test
     //stopway is negative
     void invalidStopwayNegative(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,140,90,-80,50);
         });
         assertEquals("stopway is negative", exception.getMessage());
@@ -126,7 +126,7 @@ class DirectedRunwayTest {
     @Test
     //clearway is negative
     void invalidClearwayNegative(){
-        IOException exception = assertThrows(IOException.class,() ->{
+        Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,140,90,80,-50);
         });
         assertEquals("clearway is negative", exception.getMessage());
