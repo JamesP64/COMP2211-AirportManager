@@ -36,7 +36,7 @@ public class Controller {
           !Objects.equals(parts[0], "Import") &&
           !Objects.equals(parts[0], "Export") &&
       !Objects.equals(parts[0], "Comparison")) {
-        System.out.println("Invalid command 1. Use: Calculate, Runway, Obstacle, Import, Export");
+        System.out.println("Invalid command 1. Use: Calculate, Runway, Obstacle, Comparison");
         continue;
       }
 
@@ -61,7 +61,7 @@ public class Controller {
             handleComparisonCommand(parts);
             break;
         default:
-          System.out.println("Invalid command 2. Use: Calculate, Runway, Obstacle, Import, Export");
+          System.out.println("Invalid command 2. Use: Calculate, Runway, Obstacle, Comparison");
       }
     }
   }
@@ -167,14 +167,14 @@ model.printComparison(runway,obstacle);
     } catch (Exception e) { // If inputs are not correct
       System.err.println(e.getMessage());
 
-      //NOTE: Must edit the catch
     }
   }
 
   // New method for "Import" command
   private void handleImportCommand(String[] parts) {
-    if (parts.length != 2) {
-      System.out.println("Invalid command. Use: Import <filePath>");
+    if (true) { //parts.length != 2
+//      System.out.println("Invalid command. Use: Import <filePath>");
+      System.out.println("Feature is not available");
       return;
     }
     try {
@@ -190,8 +190,9 @@ model.printComparison(runway,obstacle);
 
   // New method for "Export" command
   private void handleExportCommand(String[] parts) {
-    if (parts.length != 2) {
-      System.out.println("Invalid command. Use: Export <filePath>");
+    if (true) { //parts.length != 2
+//      System.out.println("Invalid command. Use: Export <filePath>");
+      System.out.println("Feature is not available");
       return;
     }
     try {
