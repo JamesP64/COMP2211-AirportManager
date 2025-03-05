@@ -1,22 +1,37 @@
 package com.softwarecoursework;
 
+import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
 import java.io.InputStreamReader;
 
-public class Main
-{
+public class Main {
 
-    public static void main(String[] args) {
-      View1 view = new View1(new InputStreamReader(System.in)); //Create a new commandline view
-      RunwayCalculator model = new RunwayCalculator(new RunwayList(),new ObstacleList()); //Can have a predefined obstacle list. Will need to ask supervisor at meeting to get such list
-      model.addObserver(view); //So that model can notify view to update or print prompts
-      Controller controller = new Controller(model, view); //Binds the model and view with the controller as the mediator between the two
-      controller.run();
+  public static void main(String[] args) {
+    View1 view = new View1(new InputStreamReader(System.in)); //Create a new commandline view
+    ObstacleList predefinedobstacleList = null;
+    try {
+      predefinedobstacleList = new ObstacleList();
+      addpredefinedlist(predefinedobstacleList);
+    } catch (Exception e) {
+      e.printStackTrace();
     }
-}
+    RunwayCalculator model = new RunwayCalculator(new RunwayList(),
+        predefinedobstacleList); //Can have a predefined obstacle list. Will need to ask supervisor at meeting to get such list
+    model.addObserver(view); //So that model can notify view to update or print prompts
+    Controller controller = new Controller(model,
+        view); //Binds the model and view with the controller as the mediator between the two
+    controller.run();
+  }
 
+  private static void addpredefinedlist(ObstacleList predefinedobstacleList) throws Exception {
+    predefinedobstacleList.addObstacle(new Obstacle("o1", 12, -50, 3646));
+    predefinedobstacleList.addObstacle(new Obstacle("o2", 25, 500, 2853));
+    predefinedobstacleList.addObstacle(new Obstacle("o3", 15, 3203, 150));
+    predefinedobstacleList.addObstacle(new Obstacle("o4", 20, 3546, 50));
+  }
+}
 //      RunwayCalculator runwayCalculator = new RunwayCalculator();
 //
 //      // Directed runways based on example calculations at heathrow
@@ -39,7 +54,7 @@ public class Main
 //
 //      App.launch(App.class, args);
 
-      // Scenario 1 Display Values
+// Scenario 1 Display Values
       /*
       System.out.println("\n\n\n Scenario 1:");
       System.out.println("09L (Take Off Away, Landing Over)");
@@ -112,4 +127,4 @@ public class Main
       System.out.println("Reduced LDA is: " + R27.getReducedLda());
       */
 
-      //launch(args);
+//launch(args);

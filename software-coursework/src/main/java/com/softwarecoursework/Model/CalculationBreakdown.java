@@ -13,6 +13,7 @@ public class CalculationBreakdown
 
     private int runwayNum;
     private String runwayName;
+    private DirectedRunway runway;
 
     // Constructor for calculation breakdown class
     public CalculationBreakdown(RunwayCalculator calculator, DirectedRunway runway, Obstacle obstacle, int distFromThreshold, Boolean isTOALO)
@@ -24,6 +25,7 @@ public class CalculationBreakdown
 
         runwayNum = runway.getRunwayNum();
         runwayName = runwayNum + runway.getRunwayLet();
+        this.runway = runway;
 
         // Is it a TOALO calculation breakdown or TOTLT
         if (isTOALO)
@@ -123,4 +125,5 @@ public class CalculationBreakdown
     // Get runway name for breakdown
     public String getRunwayName() { return runwayName; }
 
+  public DirectedRunway getRunway() {return runway;}
 }
