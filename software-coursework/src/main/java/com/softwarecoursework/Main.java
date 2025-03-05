@@ -15,7 +15,7 @@ public class Main {
       predefinedobstacleList = new ObstacleList();
       addpredefinedlist(predefinedobstacleList);
     } catch (Exception e) {
-      e.printStackTrace();
+      System.err.println(e.getMessage());;
     }
     RunwayCalculator model = new RunwayCalculator(new RunwayList(),
         predefinedobstacleList); //Can have a predefined obstacle list. Will need to ask supervisor at meeting to get such list
