@@ -61,5 +61,4 @@ class RunwayListTest {
         Runway gotRunway = runwayList.getRunway("09L/27R");
         assertNull(gotRunway);
     }
-
 }

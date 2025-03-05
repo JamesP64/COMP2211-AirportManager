@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ObstacleTest {
     @Test
     //obstacle with valid input
-    void obstacleValid() throws Exception{
+    void obstacleValid() throws Exception {
         Obstacle obstacle = new Obstacle("aircraft",10000,-200,300);
 
         assertEquals("aircraft",obstacle.getName());

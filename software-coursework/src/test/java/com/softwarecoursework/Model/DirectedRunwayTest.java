@@ -22,7 +22,6 @@ class DirectedRunwayTest {
         assertEquals(90,directedRunway.getDisplacedThreshold());
         assertEquals(80,directedRunway.getStopway());
         assertEquals(50,directedRunway.getClearway());
-
     }
 
     @Test

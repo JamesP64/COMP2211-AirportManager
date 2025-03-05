@@ -41,9 +41,5 @@ class RunwayTest {
         assertEquals(60,rightRunRetrieve.getDisplacedThreshold());
         assertEquals(150,rightRunRetrieve.getStopway());
         assertEquals(250,rightRunRetrieve.getClearway());
-
-
-
-
     }
 }
