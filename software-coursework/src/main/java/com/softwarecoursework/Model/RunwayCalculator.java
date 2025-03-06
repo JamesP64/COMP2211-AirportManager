@@ -46,7 +46,6 @@ public class RunwayCalculator extends Observable {
       breakdownAway = new CalculationBreakdown(this, runway.getRightRunway(), obstacle,
           obstacle.getRightThresholdDistance(), true);
 
-      printBreakdown();
     } else {
       // Calculate TOALO and TOTLT for left and right runway respectively
       try{
@@ -62,12 +61,29 @@ public class RunwayCalculator extends Observable {
       breakdownAway = new CalculationBreakdown(this, runway.getLeftRunway(), obstacle,
           obstacle.getLeftThresholdDistance(), true);
 
-      printBreakdown();
     }
   }
 
+  public  void printComparison(Runway runway, Obstacle obstacle) {
+    recalculateValues(runway, obstacle);
+    setChanged();
+
+    notifyObservers(
+        breakdownAway.getRunwayName() + "\n" +
+            "Parameters\t\tTORA\t\tTODA\t\tLDA\t\tASDA\n" +
+            "Original:\t\t\t" + breakdownAway.getRunway().getTORA() + "\t\t" + breakdownAway.getRunway().getTODA() + "\t\t" + breakdownAway.getRunway().getLDA() + "\t" + breakdownAway.getRunway().getASDA() + "\n" +
+            "Recalculated:\t" + breakdownAway.getRunway().getReducedTora() + "\t\t" + breakdownAway.getRunway().getReducedToda() + "\t\t" + breakdownAway.getRunway().getReducedLda() + "\t" + breakdownAway.getRunway().getReducedAsda() + "\n\n" +
+
+            breakdownTowards.getRunwayName() + "\n" +
+            "Parameters\t\tTORA\t\tTODA\t\tLDA\t\tASDA\n" +
+            "Original:\t\t\t" + breakdownTowards.getRunway().getTORA() + "\t\t" + breakdownTowards.getRunway().getTODA() + "\t\t" + breakdownTowards.getRunway().getLDA() + "\t" + breakdownTowards.getRunway().getASDA() + "\n" +
+            "Recalculated:\t" + breakdownTowards.getRunway().getReducedTora() + "\t\t" + breakdownTowards.getRunway().getReducedToda() + "\t\t" + breakdownTowards.getRunway().getReducedLda() + "\t" + breakdownTowards.getRunway().getReducedAsda()
+    );
+  }
+
   //Method to form the output message to be passed to view
-  public void printBreakdown() {
+  public void printBreakdown(Runway runway, Obstacle obstacle) {
+    recalculateValues(runway,obstacle);
     setChanged();
 
     // Display the smaller number runway first
