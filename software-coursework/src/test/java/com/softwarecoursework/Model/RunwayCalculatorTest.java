@@ -8,7 +8,7 @@ class RunwayCalculatorTest {
 
     @Test
     // runway calculator constructor
-    void runwayCalcConst() throws Exception {
+    void runwayCalcConst()  {
         RunwayList runwayList = new RunwayList();
         ObstacleList obstacleList = new ObstacleList();
         RunwayCalculator runwayCalculator = new RunwayCalculator(runwayList,obstacleList);
@@ -127,7 +127,7 @@ class RunwayCalculatorTest {
         RunwayCalculator runwayCalculator = new RunwayCalculator(runwayList,obstacleList);
         runwayCalculator.recalculateValues(runway,obstacle);
 
-        // "09L"(take off towards, landing towards)
+        //"09L"(take off towards, landing towards)
         assertEquals(2792,runway09L.getReducedTora());
         assertEquals(2792,runway09L.getReducedAsda());
         assertEquals(2792,runway09L.getReducedToda());
