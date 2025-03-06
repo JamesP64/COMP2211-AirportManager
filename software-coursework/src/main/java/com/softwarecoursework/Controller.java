@@ -34,8 +34,9 @@ public class Controller {
           !Objects.equals(parts[0], "Runway") &&
           !Objects.equals(parts[0], "Obstacle") && //Checks that it's one of 3 possible commands
           !Objects.equals(parts[0], "Import") &&
-          !Objects.equals(parts[0], "Export")) {
-        System.out.println("Invalid command 1. Use: Calculate, Runway, Obstacle, Import, Export");
+          !Objects.equals(parts[0], "Export") &&
+      !Objects.equals(parts[0], "Comparison")) {
+        System.out.println("Invalid command 1. Use: Calculate, Runway, Obstacle, Comparison");
         continue;
       }
 
@@ -56,11 +57,32 @@ public class Controller {
         case "Export":      // New command branch for Export
           handleExportCommand(parts);
           break;
+          case "Comparison":
+            handleComparisonCommand(parts);
+            break;
         default:
-          System.out.println("Invalid command 2. Use: Calculate, Runway, Obstacle, Import, Export");
+          System.out.println("Invalid command 2. Use: Calculate, Runway, Obstacle, Comparison");
       }
     }
   }
+
+private void handleComparisonCommand(String[] parts) {
+    if (parts.length != 3) {
+      System.out.println("Invalid Command. Use: Comparison <obstacleName> <runwayName>");
+      return;
+    }
+
+    try{
+String runwayName = parts[2];
+String obstacleName = parts[1];
+Obstacle obstacle = model.getObstacles().getObstacle(obstacleName);
+Runway runway = model.getRunways().getRunway(runwayName);
+
+model.printComparison(runway,obstacle);
+    }catch (Exception e){
+      System.err.println(e.getMessage());
+    }
+}
 
   //Methods to handle each command
   private void handleCalculateCommand(String[] parts) {
@@ -75,9 +97,9 @@ public class Controller {
       Obstacle obstacle = model.getObstacles().getObstacle(obstacleName);
       Runway runway = model.getRunways().getRunway(runwayName);
 
-      model.recalculateValues(runway, obstacle);
+      model.printBreakdown(runway, obstacle);
     } catch (Exception e) { // If inputs are not correct
-      System.out.println(e.getMessage());
+      System.err.println(e.getMessage());
     }
   }
 
@@ -97,7 +119,7 @@ public class Controller {
     } catch (IOException e) { // If inputs are not correct
       System.out.println("Error 404 : " + e.getMessage());
     } catch (Exception e) {
-      throw new RuntimeException(e);
+      System.err.println(e.getMessage());
     }
   }
 
@@ -143,16 +165,16 @@ public class Controller {
 
       System.out.println("Added runway " + runwayName);
     } catch (Exception e) { // If inputs are not correct
-      System.out.println(e.getMessage());
+      System.err.println(e.getMessage());
 
-      //NOTE: Must edit the catch
     }
   }
 
   // New method for "Import" command
   private void handleImportCommand(String[] parts) {
-    if (parts.length != 2) {
-      System.out.println("Invalid command. Use: Import <filePath>");
+    if (true) { //parts.length != 2
+//      System.out.println("Invalid command. Use: Import <filePath>");
+      System.out.println("Feature is not available");
       return;
     }
     try {
@@ -162,14 +184,15 @@ public class Controller {
       ImportExportUtils.importObstaclesAndRunways(xmlFile, model.getObstacles().getObstacleList(), model.getRunways().getRunways());
       System.out.println("Imported data from " + filePath);
     } catch (Exception e) {
-      System.out.println("Import failed: " + e.getMessage());
+      System.err.println("Import failed: " + e.getMessage());
     }
   }
 
   // New method for "Export" command
   private void handleExportCommand(String[] parts) {
-    if (parts.length != 2) {
-      System.out.println("Invalid command. Use: Export <filePath>");
+    if (true) { //parts.length != 2
+//      System.out.println("Invalid command. Use: Export <filePath>");
+      System.out.println("Feature is not available");
       return;
     }
     try {
@@ -179,7 +202,7 @@ public class Controller {
       ImportExportUtils.exportObstaclesAndRunways(outputFile, model.getObstacles().getObstacleList(), model.getRunways().getRunways());
       System.out.println("Exported data to " + filePath);
     } catch (Exception e) {
-      System.out.println("Export failed: " + e.getMessage());
+      System.err.println("Export failed: " + e.getMessage());
     }
   }
 }

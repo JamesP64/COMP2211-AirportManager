@@ -20,8 +20,7 @@ public class ImportExportUtils {
 
     /**
      * Imports obstacles and runways from an XML file.
-     * The XML file is expected to have a root element <Scenarios> with multiple <Scenario> elements.
-     * Each <Scenario> contains an <Obstacle> element and a <Runways> element with one or more <Runway> elements.
+     * Supports both the new unified structure and the old structure.
      *
      * @param xmlFile   the XML file to import from.
      * @param obstacles the list to populate with imported obstacles.
@@ -42,48 +41,90 @@ public class ImportExportUtils {
                     Element scenarioElement = (Element) scenarioNode;
 
                     // Process Obstacle for this scenario
-                    NodeList obstaclesNodes = scenarioElement.getElementsByTagName("Obstacle");
-                    for (int j = 0; j < obstaclesNodes.getLength(); j++) {
-                        Node obstacleNode = obstaclesNodes.item(j);
-                        if (obstacleNode.getNodeType() == Node.ELEMENT_NODE) {
-                            Element obstacleElement = (Element) obstacleNode;
-                            String name = obstacleElement.getElementsByTagName("name").item(0).getTextContent();
-                            int height = Integer.parseInt(obstacleElement.getElementsByTagName("height").item(0).getTextContent());
-                            int leftThresholdDist = Integer.parseInt(obstacleElement.getElementsByTagName("leftThresholdDist").item(0).getTextContent());
-                            int rightThresholdDist = Integer.parseInt(obstacleElement.getElementsByTagName("rightThresholdDist").item(0).getTextContent());
-                            
-                            Obstacle newObstacle = new Obstacle(name, height, leftThresholdDist, rightThresholdDist);
-                            obstacles.add(newObstacle);
-                        }
+                    NodeList obstacleNodes = scenarioElement.getElementsByTagName("Obstacle");
+                    if (obstacleNodes.getLength() > 0) {
+                        Element obstacleElement = (Element) obstacleNodes.item(0);
+                        String obsName = obstacleElement.getElementsByTagName("name").item(0).getTextContent();
+                        int height = Integer.parseInt(obstacleElement.getElementsByTagName("height").item(0).getTextContent());
+                        int leftThresholdDist = Integer.parseInt(obstacleElement.getElementsByTagName("leftThresholdDist").item(0).getTextContent());
+                        int rightThresholdDist = Integer.parseInt(obstacleElement.getElementsByTagName("rightThresholdDist").item(0).getTextContent());
+                        Obstacle newObstacle = new Obstacle(obsName, height, leftThresholdDist, rightThresholdDist);
+                        obstacles.add(newObstacle);
                     }
 
-                    // Process Runways for this scenario
-                    NodeList runwaysNodes = scenarioElement.getElementsByTagName("Runway");
-                    for (int j = 0; j < runwaysNodes.getLength(); j++) {
-                        Node runwayNode = runwaysNodes.item(j);
-                        if (runwayNode.getNodeType() == Node.ELEMENT_NODE) {
-                            Element runwayElement = (Element) runwayNode;
-                            String name = runwayElement.getElementsByTagName("name").item(0).getTextContent();
-                            int tora = Integer.parseInt(runwayElement.getElementsByTagName("TORA").item(0).getTextContent());
-                            int toda = Integer.parseInt(runwayElement.getElementsByTagName("TODA").item(0).getTextContent());
-                            int asda = Integer.parseInt(runwayElement.getElementsByTagName("ASDA").item(0).getTextContent());
-                            int lda = Integer.parseInt(runwayElement.getElementsByTagName("LDA").item(0).getTextContent());
-
-                            int runwayNum = 0;
-                            try {
-                                runwayNum = Integer.parseInt(name);
-                            } catch (NumberFormatException e) {
-                                System.err.println("Unable to parse runway number from name: " + name + ". Defaulting to 0.");
-                            }
-                            int displaceThresh = 0, stopway = 0, clearway = 0;
-
-                            // Create left and right DirectedRunway objects
-                            DirectedRunway leftRunway = new DirectedRunway(runwayNum, "L", tora, toda, asda, lda, displaceThresh, stopway, clearway);
-                            DirectedRunway rightRunway = new DirectedRunway(runwayNum, "R", tora, toda, asda, lda, displaceThresh, stopway, clearway);
-                            
-                            Runway newRunway = new Runway("SomeRunwayName", leftRunway, rightRunway);
-                            runways.add(newRunway);
+                    // Process Runway for this scenario
+                    // First, try to get unified structure: one <Runway> node inside <Scenario>
+                    NodeList runwayNodeList = scenarioElement.getElementsByTagName("Runway");
+                    if (runwayNodeList.getLength() == 1) {
+                        Element runwayElement = (Element) runwayNodeList.item(0);
+                        // Expect unified structure: <Runway> contains <name>, <LeftRunway>, <RightRunway>
+                        String runwayName = "";
+                        NodeList nameNodes = runwayElement.getElementsByTagName("name");
+                        if (nameNodes.getLength() > 0) {
+                            runwayName = nameNodes.item(0).getTextContent();
+                        } else {
+                            runwayName = "Unknown";
                         }
+                        // Process LeftRunway
+                        Element leftRunwayElement = (Element) runwayElement.getElementsByTagName("LeftRunway").item(0);
+                        int toraLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("TORA").item(0).getTextContent());
+                        int todaLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("TODA").item(0).getTextContent());
+                        int asdaLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("ASDA").item(0).getTextContent());
+                        int ldaLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("LDA").item(0).getTextContent());
+
+                        // Process RightRunway
+                        Element rightRunwayElement = (Element) runwayElement.getElementsByTagName("RightRunway").item(0);
+                        int toraRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("TORA").item(0).getTextContent());
+                        int todaRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("TODA").item(0).getTextContent());
+                        int asdaRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("ASDA").item(0).getTextContent());
+                        int ldaRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("LDA").item(0).getTextContent());
+
+                        // Extract runway number from runwayName (assuming it contains a number, e.g., "09/27")
+                        String numericPart = runwayName.replaceAll("[^0-9]", "");
+                        int runwayNum = 0;
+                        try {
+                            runwayNum = Integer.parseInt(numericPart);
+                        } catch (NumberFormatException e) {
+                            System.err.println("Unable to parse runway number from name: " + runwayName + ". Defaulting to 0.");
+                        }
+                        // Create DirectedRunway objects for left and right:
+                        DirectedRunway leftRunway = new DirectedRunway(runwayNum, "L", toraLeft, todaLeft, asdaLeft, ldaLeft, 0, 0, 0);
+                        DirectedRunway rightRunway = new DirectedRunway(runwayNum, "R", toraRight, todaRight, asdaRight, ldaRight, 0, 0, 0);
+                        Runway newRunway = new Runway(runwayName, leftRunway, rightRunway);
+                        runways.add(newRunway);
+                    } else if (runwayNodeList.getLength() == 2) {
+                        // Old structure: two separate <Runway> nodes. Merge them.
+                        Element leftRunwayElement = (Element) runwayNodeList.item(0);
+                        Element rightRunwayElement = (Element) runwayNodeList.item(1);
+                        
+                        String leftName = leftRunwayElement.getElementsByTagName("name").item(0).getTextContent();
+                        String rightName = rightRunwayElement.getElementsByTagName("name").item(0).getTextContent();
+                        
+                        // Use leftName to extract runway number
+                        String numericPart = leftName.replaceAll("[^0-9]", "");
+                        int runwayNum = 0;
+                        try {
+                            runwayNum = Integer.parseInt(numericPart);
+                        } catch (NumberFormatException e) {
+                            System.err.println("Unable to parse runway number from name: " + leftName + ". Defaulting to 0.");
+                        }
+                        
+                        int toraLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("TORA").item(0).getTextContent());
+                        int todaLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("TODA").item(0).getTextContent());
+                        int asdaLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("ASDA").item(0).getTextContent());
+                        int ldaLeft = Integer.parseInt(leftRunwayElement.getElementsByTagName("LDA").item(0).getTextContent());
+                        
+                        int toraRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("TORA").item(0).getTextContent());
+                        int todaRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("TODA").item(0).getTextContent());
+                        int asdaRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("ASDA").item(0).getTextContent());
+                        int ldaRight = Integer.parseInt(rightRunwayElement.getElementsByTagName("LDA").item(0).getTextContent());
+                        
+                        DirectedRunway leftRunway = new DirectedRunway(runwayNum, "L", toraLeft, todaLeft, asdaLeft, ldaLeft, 0, 0, 0);
+                        DirectedRunway rightRunway = new DirectedRunway(runwayNum, "R", toraRight, todaRight, asdaRight, ldaRight, 0, 0, 0);
+                        // Combine the two names into one physical runway name
+                        String combinedName = leftName + "/" + rightName;
+                        Runway newRunway = new Runway(combinedName, leftRunway, rightRunway);
+                        runways.add(newRunway);
                     }
                 }
             }
@@ -96,7 +137,7 @@ public class ImportExportUtils {
     /**
      * Exports obstacles and runways to an XML file.
      * The exported XML structure has a root element "Scenarios", where each <Scenario> element contains a description,
-     * an <Obstacle> element, and a <Runways> section that holds both the left and right runway data.
+     * an <Obstacle> element, and a single <Runway> element that holds both the left and right runway data.
      *
      * @param outputFile the XML file to export to.
      * @param obstacles  the list of obstacles to export.
@@ -141,60 +182,50 @@ public class ImportExportUtils {
 
                 scenarioElement.appendChild(obstacleElement);
 
+                // Create a unified Runway element
                 Runway runway = runways.get(i);
-                Element runwaysElement = document.createElement("Runways");
+                Element runwayElement = document.createElement("Runway");
 
-                // Left runway
+                // Write physical runway name
+                Element runwayName = document.createElement("name");
+                runwayName.appendChild(document.createTextNode(runway.getName()));
+                runwayElement.appendChild(runwayName);
+
+                // LeftRunway sub-element
+                Element leftRunwayElement = document.createElement("LeftRunway");
                 DirectedRunway leftRunway = runway.getLeftRunway();
-                Element runwayElementLeft = document.createElement("Runway");
-                Element runwayNameLeft = document.createElement("name");
-                runwayNameLeft.appendChild(document.createTextNode(String.valueOf(leftRunway.getRunwayNum()) + leftRunway.getRunwayLet()));
-                runwayElementLeft.appendChild(runwayNameLeft);
-
                 Element toraLeft = document.createElement("TORA");
                 toraLeft.appendChild(document.createTextNode(String.valueOf(leftRunway.getTORA())));
-                runwayElementLeft.appendChild(toraLeft);
-
+                leftRunwayElement.appendChild(toraLeft);
                 Element todaLeft = document.createElement("TODA");
                 todaLeft.appendChild(document.createTextNode(String.valueOf(leftRunway.getTODA())));
-                runwayElementLeft.appendChild(todaLeft);
-
+                leftRunwayElement.appendChild(todaLeft);
                 Element asdaLeft = document.createElement("ASDA");
                 asdaLeft.appendChild(document.createTextNode(String.valueOf(leftRunway.getASDA())));
-                runwayElementLeft.appendChild(asdaLeft);
-
+                leftRunwayElement.appendChild(asdaLeft);
                 Element ldaLeft = document.createElement("LDA");
                 ldaLeft.appendChild(document.createTextNode(String.valueOf(leftRunway.getLDA())));
-                runwayElementLeft.appendChild(ldaLeft);
+                leftRunwayElement.appendChild(ldaLeft);
+                runwayElement.appendChild(leftRunwayElement);
 
-                runwaysElement.appendChild(runwayElementLeft);
-
-                // Right runway
+                // RightRunway sub-element
+                Element rightRunwayElement = document.createElement("RightRunway");
                 DirectedRunway rightRunway = runway.getRightRunway();
-                Element runwayElementRight = document.createElement("Runway");
-                Element runwayNameRight = document.createElement("name");
-                runwayNameRight.appendChild(document.createTextNode(String.valueOf(rightRunway.getRunwayNum()) + rightRunway.getRunwayLet()));
-                runwayElementRight.appendChild(runwayNameRight);
-
                 Element toraRight = document.createElement("TORA");
                 toraRight.appendChild(document.createTextNode(String.valueOf(rightRunway.getTORA())));
-                runwayElementRight.appendChild(toraRight);
-
+                rightRunwayElement.appendChild(toraRight);
                 Element todaRight = document.createElement("TODA");
                 todaRight.appendChild(document.createTextNode(String.valueOf(rightRunway.getTODA())));
-                runwayElementRight.appendChild(todaRight);
-
+                rightRunwayElement.appendChild(todaRight);
                 Element asdaRight = document.createElement("ASDA");
                 asdaRight.appendChild(document.createTextNode(String.valueOf(rightRunway.getASDA())));
-                runwayElementRight.appendChild(asdaRight);
-
+                rightRunwayElement.appendChild(asdaRight);
                 Element ldaRight = document.createElement("LDA");
                 ldaRight.appendChild(document.createTextNode(String.valueOf(rightRunway.getLDA())));
-                runwayElementRight.appendChild(ldaRight);
+                rightRunwayElement.appendChild(ldaRight);
+                runwayElement.appendChild(rightRunwayElement);
 
-                runwaysElement.appendChild(runwayElementRight);
-
-                scenarioElement.appendChild(runwaysElement);
+                scenarioElement.appendChild(runwayElement);
                 root.appendChild(scenarioElement);
             }
 
