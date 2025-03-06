@@ -18,6 +18,7 @@ class RunwayListTest {
         runwayList.addRunway(runway);
 
         List<Runway> runways = runwayList.getRunways();
+        assertNotNull(runways);
         assertEquals(1,runways.size());
         assertEquals("09L/27R", runways.get(0).getName());
         assertEquals(9,runways.get(0).getLeftRunway().getRunwayNum());
