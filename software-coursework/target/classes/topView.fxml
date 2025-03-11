@@ -152,7 +152,7 @@
       <AnchorPane layoutX="15.0" layoutY="50.0" prefHeight="187.0" prefWidth="505.0">
          <children>
             <ImageView fitHeight="187.0" fitWidth="507.0" layoutX="58.0" layoutY="10.0" pickOnBounds="true">
-                <Image url="@Images/Outer Area.png" />
+                <Image url="@Images/outerArea.png" />
                 <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
                 <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
                 <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
@@ -165,12 +165,12 @@
             </ImageView>
             <ImageView fitHeight="66.0" fitWidth="429.0" layoutX="38.0" layoutY="63.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@Images/Runway.png" />
+                  <Image url="@Images/runway.png" />
                </image>
             </ImageView>
             <ImageView fitHeight="40.0" fitWidth="39.0" layoutX="467.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@Images/Compass.png" />
+                  <Image url="@Images/compass.png" />
                </image>
             </ImageView>
          </children>

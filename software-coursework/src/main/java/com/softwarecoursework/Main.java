@@ -5,8 +5,13 @@ import com.softwarecoursework.Model.ObstacleList;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
 import java.io.InputStreamReader;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
 
-public class Main {
+public class Main extends Application{
 
   public static void main(String[] args) {
     View1 view = new View1(new InputStreamReader(System.in)); //Create a new commandline view
@@ -22,8 +27,20 @@ public class Main {
     model.addObserver(view); //So that model can notify view to update or print prompts
     Controller controller = new Controller(model,
         view); //Binds the model and view with the controller as the mediator between the two
-    controller.run();
+    //controller.run();
+
+    launch(args);
   }
+
+
+  public void start(Stage primaryStage) throws Exception {
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/login.fxml"));
+      Parent root = loader.load();
+
+      primaryStage.setTitle("Runway Management System - Login");
+      primaryStage.setScene(new Scene(root, 600, 400));
+      primaryStage.show();
+    }
 
   private static void addpredefinedlist(ObstacleList predefinedobstacleList) throws Exception {
     predefinedobstacleList.addObstacle(new Obstacle("o1", 12, -50, 3646));
