@@ -6,16 +6,17 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Current File",
-            "request": "launch",
-            "mainClass": "${file}"
-        },
-        {
-            "type": "java",
             "name": "Main",
             "request": "launch",
             "mainClass": "com.softwarecoursework.Main",
             "projectName": "software-coursework"
+        },
+        {
+            "type": "java",
+            "name": "Launch App",
+            "request": "launch",
+            "mainClass": "hellofx.Main",
+            "vmArgs": "--module-path \"C:/JavaFX/javafx-sdk-23.0.2/lib\" --add-modules javafx.controls,javafx.fxml",
         }
     ]
 }
