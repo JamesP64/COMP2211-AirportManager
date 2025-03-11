@@ -2,6 +2,7 @@ package com.softwarecoursework;
 
 import java.io.InputStreamReader;
 
+import com.softwarecoursework.Controller.Controller;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
 import com.softwarecoursework.Model.RunwayCalculator;
