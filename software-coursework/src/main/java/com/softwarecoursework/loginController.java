@@ -46,6 +46,6 @@ public class loginController
 
     private boolean authenticate(String username, String password)
     {
-        return username.equals("James") && password.equals("password");
+        return username.equals("") && password.equals("");
     }
 }

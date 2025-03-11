@@ -23,6 +23,10 @@ public class topViewController {
             Parent topView = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(topView));
+
+            //CSS Stylesheet
+            topView.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
