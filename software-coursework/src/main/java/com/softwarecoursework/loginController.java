@@ -1,4 +1,4 @@
-package com.softwarecoursework.Controller;
+package com.softwarecoursework;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

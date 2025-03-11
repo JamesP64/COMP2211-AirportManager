@@ -1,0 +1,34 @@
+package com.softwarecoursework;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+public class topViewController {
+
+    @FXML
+    void helpButtonClicked(ActionEvent event) {
+        System.out.println("helpButtonClicked");
+    }
+
+    @FXML
+    void settingsButtonClicked(ActionEvent event) {
+        System.out.println("settingsButtonClicked");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
+            Parent topView = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(topView));
+            stage.show();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+
+
+    }
+
+}
