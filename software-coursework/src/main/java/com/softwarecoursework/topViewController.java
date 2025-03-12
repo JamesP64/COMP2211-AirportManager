@@ -20,9 +20,13 @@ public class topViewController {
         System.out.println("settingsButtonClicked");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
-            Parent root = loader.load();
+            Parent topView = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
+            stage.setScene(new Scene(topView));
+
+            //CSS Stylesheet
+            topView.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
