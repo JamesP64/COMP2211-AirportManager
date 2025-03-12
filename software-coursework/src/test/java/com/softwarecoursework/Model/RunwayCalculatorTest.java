@@ -9,12 +9,33 @@ class RunwayCalculatorTest {
     @Test
     // runway calculator constructor
     void runwayCalcConst()  {
-        RunwayList runwayList = new RunwayList();
-        ObstacleList obstacleList = new ObstacleList();
-        RunwayCalculator runwayCalculator = new RunwayCalculator(runwayList,obstacleList);
+        System.out.println("\n----- runwayCalcConst test -----");
 
-        assertNotNull(runwayCalculator.getRunways());
-        assertNotNull(runwayCalculator.getObstacles());
+        System.out.println("Creating a runway list...");
+        RunwayList runwayList = new RunwayList();
+        System.out.println("Creating an obstacle list...");
+        ObstacleList obstacleList = new ObstacleList();
+
+        System.out.println("Creating a runway calculator...");
+        RunwayCalculator runwayCalculator = new RunwayCalculator(runwayList, obstacleList);
+
+        System.out.println("\n--- Validating calculator initialization ---");
+
+        System.out.println("Checking if runway list is not null...");
+        assertNotNull(runwayCalculator.getRunways(), "Runway list should not be null");
+        System.out.println("Runway list is initialized");
+
+        System.out.println("Checking if runway list is empty...");
+        assertTrue(runwayCalculator.getRunways().isEmpty(), "Runway list should start empty");
+        System.out.println("Runway list is empty");
+
+        System.out.println("\nChecking if obstacle list is not null...");
+        assertNotNull(runwayCalculator.getObstacles(), "Obstacle list should not be null");
+        System.out.println("Obstacle list is initialized");
+
+        System.out.println("Checking if obstacle list is empty...");
+        assertTrue(runwayCalculator.getObstacles().isEmpty(), "Obstacle list should start empty");
+        System.out.println("Obstacle list is empty");
     }
 
     @Test

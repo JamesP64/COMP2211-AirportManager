@@ -32,4 +32,8 @@ public class ObstacleList {
     }
     return null;
   }
+
+  public boolean isEmpty() {
+      return obstacleList.isEmpty();
+  }
 }
