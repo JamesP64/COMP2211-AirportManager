@@ -160,7 +160,7 @@
             </ImageView>
             <ImageView fitHeight="164.0" fitWidth="506.0" layoutY="13.0" pickOnBounds="true">
                <image>
-                  <Image url="@Images/Cleared%20Area.png" />
+                  <Image url="@Images/clearedArea.png" />
                </image>
             </ImageView>
             <ImageView fitHeight="66.0" fitWidth="429.0" layoutX="38.0" layoutY="63.0" pickOnBounds="true" preserveRatio="true">

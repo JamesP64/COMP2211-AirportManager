@@ -1,4 +1,5 @@
 com\softwarecoursework\settingsController.class
 com\softwarecoursework\topViewController.class
+com\softwarecoursework\addObstacleController.class
 com\softwarecoursework\airportConfigController.class
 com\softwarecoursework\obstacleConfigController.class

@@ -18,9 +18,9 @@ public class settingsController {
         // Try load the top view scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/topView.fxml"));
-            Parent topView = loader.load();
+            Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(topView));
+            stage.setScene(new Scene(root));
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
@@ -35,9 +35,9 @@ public class settingsController {
         // Try load the airport settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/airportConfig.fxml"));
-            Parent topView = loader.load();
+            Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(topView));
+            stage.setScene(new Scene(root));
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
