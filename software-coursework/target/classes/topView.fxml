@@ -175,8 +175,10 @@
             </ImageView>
          </children>
       </AnchorPane>
-      <Button layoutX="529.0" layoutY="50.0" mnemonicParsing="false" onAction="#settingsButtonClicked" text="Settings" />
-      <Button layoutX="528.0" layoutY="86.0" mnemonicParsing="false" onAction="#helpButtonClicked" prefHeight="25.0" prefWidth="59.0" text="Help" />
+      <Button layoutX="529.0" layoutY="50.0" mnemonicParsing="false"
+              stylesheets="styles.css" onAction="#settingsButtonClicked" text="Settings" />
+      <Button layoutX="528.0" layoutY="86.0" mnemonicParsing="false"
+              stylesheets="styles.css" onAction="#helpButtonClicked" prefHeight="25.0" prefWidth="59.0" text="Help" />
       <Text layoutX="534.0" layoutY="139.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Key:" underline="true">
          <font>
             <Font size="26.0" />
