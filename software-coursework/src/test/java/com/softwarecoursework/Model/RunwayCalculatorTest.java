@@ -1,7 +1,6 @@
 package com.softwarecoursework.Model;
 
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class RunwayCalculatorTest {
@@ -41,9 +40,13 @@ class RunwayCalculatorTest {
     @Test
     // Heathrow scenario one
     void scenarioOne()throws Exception {
+        System.out.println("\n----- Testing first working scenario ------");
+        System.out.println("Creating runways...");
         DirectedRunway leftRunway = new DirectedRunway(9,"L",3902,3902,3902,3595,306,0,0);
         DirectedRunway rightRunway = new DirectedRunway(27,"R",3884,3962,3884,3884,0,0,0);
         Runway runway = new Runway("09L/27R",leftRunway, rightRunway);
+
+        System.out.println("Creating an obstacle");
         Obstacle obstacle = new Obstacle("obstacle",12,-50,3646);
 
         RunwayList runwayList = new RunwayList();
@@ -53,27 +56,48 @@ class RunwayCalculatorTest {
         obstacleList.addObstacle(obstacle);
 
         //recalculation of parameters
+        System.out.println("\nAdding obstacle to runway...");
+        System.out.println("Recalculating values...");
         RunwayCalculator runwayCalculator = new RunwayCalculator(runwayList,obstacleList);
         runwayCalculator.recalculateValues(runway,obstacle);
 
         //"09L" (take off away, landing over)
+        System.out.println("\nTesting take off away, landing over");
+        System.out.println("Expected results:");
+        System.out.println("TORA: 3346m");
+        System.out.println("ASDA: 3346m");
+        System.out.println("TODA: 3346m");
+        System.out.println("LDA: 2985m");
         assertEquals(3346,leftRunway.getReducedTora());
         assertEquals(3346,leftRunway.getReducedAsda());
         assertEquals(3346,leftRunway.getReducedToda());
         assertEquals(2985,leftRunway.getReducedLda());
+        System.out.println("Values were recalculated correctly");
+
 
         //"27R" (Take off towards, landing towards)
+        System.out.println("\nTesting take off towards, landing towards");
+        System.out.println("Expected results:");
+        System.out.println("TORA: 2986m");
+        System.out.println("ASDA: 2986m");
+        System.out.println("TODA: 2986m");
+        System.out.println("LDA: 3346m");
         assertEquals(2986, rightRunway.getReducedTora());
         assertEquals(2986, rightRunway.getReducedAsda());
         assertEquals(2986, rightRunway.getReducedToda());
         assertEquals(3346, rightRunway.getReducedLda());
+        System.out.println("Values were recalculated correctly");
     }
     @Test
     // heathrow scenario two
     void scenarioTwo() throws Exception{
+        System.out.println("\n----- Testing second working scenario ------");
+        System.out.println("Creating runways...");
         DirectedRunway runway09R = new DirectedRunway(9,"R",3660,3660,3660,3353,307,0,0);
         DirectedRunway runway27L = new DirectedRunway(27,"L",3660,3660,3660,3660,0,0,0);
         Runway runway = new Runway("09R/27L",runway09R, runway27L);
+
+        System.out.println("Creating an obstacle");
         Obstacle obstacle = new Obstacle("obstacle",25,2853,500);
 
         RunwayList runwayList = new RunwayList();
@@ -83,33 +107,55 @@ class RunwayCalculatorTest {
         obstacleList.addObstacle(obstacle);
 
         //recalculation of parameters
+        System.out.println("\nAdding obstacle to runway...");
+        System.out.println("Recalculating values...");
         RunwayCalculator runwayCalculator = new RunwayCalculator(runwayList,obstacleList);
         runwayCalculator.recalculateValues(runway,obstacle);
 
         // "09R"(take off towards, landing towards)
+        System.out.println("\nTesting take off towards, landing towards");
+        System.out.println("Expected results:");
+        System.out.println("TORA: 1850m");
+        System.out.println("ASDA: 1850m");
+        System.out.println("TODA: 1850m");
+        System.out.println("LDA: 2553m");
         assertEquals(1850,runway09R.getReducedTora());
         assertEquals(1850,runway09R.getReducedAsda());
         assertEquals(1850,runway09R.getReducedToda());
         assertEquals(2553,runway09R.getReducedLda());
+        System.out.println("Values were recalculated correctly");
 
         //"27L"(take off away, landing over)
+        System.out.println("\nTesting take off away, landing over");
+        System.out.println("Expected results:");
+        System.out.println("TORA: 2860m");
+        System.out.println("ASDA: 2860m");
+        System.out.println("TODA: 2680m");
+        System.out.println("LDA: 1850m");
         assertEquals(2860,runway27L.getReducedTora());
         assertEquals(2860,runway27L.getReducedAsda());
         assertEquals(2860,runway27L.getReducedToda());
         assertEquals(1850,runway27L.getReducedLda());
+        System.out.println("Values were recalculated correctly");
     }
 
     @Test
     //heathrow scenario three
     void scenarioThree() throws Exception {
+        System.out.println("\n----- Testing third working scenario ------");
+        System.out.println("Creating runways...");
         DirectedRunway runway09R = new DirectedRunway(9,"R",3660,3660,3660,3353,307,0,0);
         DirectedRunway runway27L = new DirectedRunway(27,"L",3660,3660,3660,3660,0,0,0);
         Runway runway = new Runway("09R/27L",runway27L, runway09R);
+
+        System.out.println("Creating an obstacle");
         Obstacle obstacle = new Obstacle("obstacle",15,3203,150);
 
         RunwayList runwayList = new RunwayList();
         ObstacleList obstacleList = new ObstacleList();
 
+        System.out.println("\nAdding obstacle to runway...");
+        System.out.println("Recalculating values...");
         runwayList.addRunway(runway);
         obstacleList.addObstacle(obstacle);
 
@@ -118,12 +164,24 @@ class RunwayCalculatorTest {
         runwayCalculator.recalculateValues(runway,obstacle);
 
         // "09R"(take off away, landing over)
+        System.out.println("\nTesting take off away, landing over");
+        System.out.println("Expected results:");
+        System.out.println("TORA: 2903m");
+        System.out.println("ASDA: 2903m");
+        System.out.println("TODA: 2903m");
+        System.out.println("LDA: 2393m");
         assertEquals(2903,runway09R.getReducedTora());
         assertEquals(2903,runway09R.getReducedAsda());
         assertEquals(2903,runway09R.getReducedToda());
         assertEquals(2393,runway09R.getReducedLda());
 
         //"27L"(take off towards, landing towards)
+        System.out.println("\nTesting take off towards, landing towards");
+        System.out.println("Expected results:");
+        System.out.println("TORA: 2393m");
+        System.out.println("ASDA: 2393m");
+        System.out.println("TODA: 2393m");
+        System.out.println("LDA: 2393m");
         assertEquals(2393,runway27L.getReducedTora());
         assertEquals(2393,runway27L.getReducedAsda());
         assertEquals(2393,runway27L.getReducedToda());
