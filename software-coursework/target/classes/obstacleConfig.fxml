@@ -56,7 +56,7 @@
                 <Button layoutX="10.0" layoutY="44.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="160.0" text="Set Export location" />
             </children>
         </VBox>
-        <TableView layoutX="85.0" layoutY="179.0" prefHeight="200.0" prefWidth="430.0">
+        <TableView fx:id="obstacleTable" layoutX="85.0" layoutY="179.0" prefHeight="200.0" prefWidth="430.0">
             <columns>
                 <TableColumn prefWidth="122.6666259765625" text="Obstacle Name" />
                 <TableColumn prefWidth="82.0" text="Height (m)" />
