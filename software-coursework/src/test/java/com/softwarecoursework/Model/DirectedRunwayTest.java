@@ -1,27 +1,57 @@
 package com.softwarecoursework.Model;
 
 import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-import java.util.IllegalFormatWidthException;
+import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class DirectedRunwayTest {
+    private static final Logger logger = Logger.getLogger(DirectedRunwayTest.class.getName());
+
     @Test
     //valid directed runway values
     void validDirectedRunway() throws Exception {
-        DirectedRunway directedRunway = new DirectedRunway(9,"R",100,120,130,140,90,80,50);
+        logger.info("Starting validDirectedRunway test");
 
+        DirectedRunway directedRunway = new DirectedRunway(9,"R",100,120,130,140,90,80,50);
+        logger.info("DirectedRunway object created: " + directedRunway);
+        logger.info("");
+
+        logger.info("Expected runway number: 9");
         assertEquals(9,directedRunway.getRunwayNum());
+        logger.info("Runway number verified");
+
+        logger.info("Expected runway letter: R");
         assertEquals("R",directedRunway.getRunwayLet());
+        logger.info("Runway letter verified");
+
+        logger.info("Expected TORA: 100");
         assertEquals(100,directedRunway.getTORA());
+        logger.info("TORA verified");
+
+        logger.info("Expected TODA: 120");
         assertEquals(120,directedRunway.getTODA());
+        logger.info("TODA verified");
+
+        logger.info("Expected ASDA: 130");
         assertEquals(130,directedRunway.getASDA());
+        logger.info("ASDA verified");
+
+        logger.info("Expected LDA: 140");
         assertEquals(140,directedRunway.getLDA());
+        logger.info("LDA verified");
+
+        logger.info("Expected DT: 90");
         assertEquals(90,directedRunway.getDisplacedThreshold());
+        logger.info("DT verified");
+
+        logger.info("Expected Stopway: 80");
         assertEquals(80,directedRunway.getStopway());
+        logger.info("Stopway verified");
+
+        logger.info("Expected Clearway: 50");
         assertEquals(50,directedRunway.getClearway());
+        logger.info("Clearway verified");
     }
 
     @Test
