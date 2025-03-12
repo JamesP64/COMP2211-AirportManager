@@ -32,7 +32,7 @@
             <TextField fx:id="displacedThresholdField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
          </children>
       </GridPane>
-      <Button layoutX="261.0" layoutY="200.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#okayButtonClicked" prefHeight="40.0" prefWidth="80.0" text="Okay" />
+      <Button layoutX="261.0" layoutY="200.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#okayButtonClicked" prefHeight="40.0" prefWidth="80.0" text="Add" />
       <Button layoutX="350.0" layoutY="200.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#cancelButtonClicked" prefHeight="40.0" prefWidth="80.0" text="Cancel" />
    </children>
 </AnchorPane>
