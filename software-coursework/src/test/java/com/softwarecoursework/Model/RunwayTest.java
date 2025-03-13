@@ -7,8 +7,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class RunwayTest {
 
     @Test
-    //runway constructor
-    void runWayConstructor() throws Exception{
+        //runway constructor
+    void runwayConstructor() throws Exception{
         System.out.println("-----Starting runWayConstructor test-----");
 
         DirectedRunway leftRunway = new DirectedRunway(9,"L",1000,1200,1100,900,50,100,200);

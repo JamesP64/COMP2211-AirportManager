@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class RunwayCalculatorTest {
 
     @Test
-    // runway calculator constructor
+        // runway calculator constructor
     void runwayCalcConst()  {
         System.out.println("\n----- runwayCalcConst test -----");
 
@@ -38,7 +38,7 @@ class RunwayCalculatorTest {
     }
 
     @Test
-    // Heathrow scenario one
+        // Heathrow scenario one
     void scenarioOne()throws Exception {
         System.out.println("\n----- Testing first working scenario ------");
         System.out.println("Creating runways...");
@@ -89,7 +89,7 @@ class RunwayCalculatorTest {
         System.out.println("Values were recalculated correctly");
     }
     @Test
-    // heathrow scenario two
+        // heathrow scenario two
     void scenarioTwo() throws Exception{
         System.out.println("\n----- Testing second working scenario ------");
         System.out.println("Creating runways...");
@@ -140,7 +140,7 @@ class RunwayCalculatorTest {
     }
 
     @Test
-    //heathrow scenario three
+        //heathrow scenario three
     void scenarioThree() throws Exception {
         System.out.println("\n----- Testing third working scenario ------");
         System.out.println("Creating runways...");
@@ -191,7 +191,7 @@ class RunwayCalculatorTest {
     }
 
     @Test
-    //heathrow scenario four
+        //heathrow scenario four
     void scenarioFour() throws Exception {
         System.out.println("\n----- Testing four working scenario ------");
         System.out.println("Creating runways...");

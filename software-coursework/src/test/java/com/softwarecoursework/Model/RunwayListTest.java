@@ -8,7 +8,7 @@ import java.util.List;
 class RunwayListTest {
 
     @Test
-    //add runways to the list
+        //add runways to the list
     void addRunway() throws Exception {
         System.out.println("\n----- addRunway test -----");
 
@@ -43,7 +43,7 @@ class RunwayListTest {
     }
 
     @Test
-    //getting the runway from the list
+        //getting the runway from the list
     void getRunway() throws Exception {
         System.out.println("\n----- getRunway test -----");
 
@@ -68,7 +68,7 @@ class RunwayListTest {
     }
 
     @Test
-    // trying to get a nonexistent runway
+        // trying to get a nonexistent runway
     void getRunwayNonexistent() throws Exception {
         System.out.println("\n----- getRunwayNonexistent test -----");
 
@@ -87,7 +87,7 @@ class RunwayListTest {
     }
 
     @Test
-    //trying to get a runway in an empty runway list
+        //trying to get a runway in an empty runway list
     void getEmptyRunwayList(){
         System.out.println("\n----- getEmptyRunwayList test -----");
         RunwayList runwayList = new RunwayList();

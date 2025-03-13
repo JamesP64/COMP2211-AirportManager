@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class DirectedRunwayTest {
 
     @Test
-    //valid directed runway values
+        //valid directed runway values
     void validDirectedRunway() throws Exception {
         System.out.println("-----Starting validDirectedRunway test-----");
 
@@ -62,7 +62,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //invalid directed runway number(greater than 36)
+        //invalid directed runway number(greater than 36)
     void invalidRunwayNumGreater(){
         System.out.println("");
         System.out.println("-----Starting invalidRunwayNumGreater test-----");
@@ -76,21 +76,21 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //invalid directed runway number(less than 0)
+        //invalid directed runway number(less than 0)
     void invalidRunwayNumLess(){
         System.out.println("");
         System.out.println("-----Starting invalidRunwayNumLess test-----");
 
         System.out.println("Creating a runway with a number below 0");
         Exception exception = assertThrows(Exception.class,() ->{
-           new DirectedRunway(-5,"R",100,120,130,140,90,80,50);
+            new DirectedRunway(-5,"R",100,120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("runwayNum is invalid -5 and must be between 0 and 36", exception.getMessage());
     }
 
     @Test
-    //runway letter is null
+        //runway letter is null
     void invalidRunwayLetterNull(){
         System.out.println("");
         System.out.println("-----Starting invalidRunwayLetterNull test-----");
@@ -104,7 +104,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //runway letter is empty
+        //runway letter is empty
     void invalidRunwayLetterEmpty(){
         System.out.println("");
         System.out.println("-----Starting invalidRunwayLetterEmpty test-----");
@@ -118,7 +118,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //runway letter input is l,c,r
+        //runway letter input is l,c,r
     void invalidRunwayLetterInput(){
         System.out.println("");
         System.out.println("-----Starting invalidRunwayLetterInput test-----");
@@ -132,7 +132,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //tora value is negative
+        //tora value is negative
     void invalidToraNegative(){
         System.out.println("");
         System.out.println("-----Starting invalidToraNegative test-----");
@@ -146,7 +146,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //toda value is negative
+        //toda value is negative
     void invalidTodaNegative(){
         System.out.println("");
         System.out.println("-----Starting invalidTodaNegative test-----");
@@ -160,7 +160,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //asda is negative
+        //asda is negative
     void invalidAsdaNegative(){
         System.out.println("");
         System.out.println("-----Starting invalidAsdaNegative test-----");
@@ -174,7 +174,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //lda is negative
+        //lda is negative
     void invalidLdaNegative(){
         System.out.println("");
         System.out.println("-----Starting invalidLdaNegative test-----");
@@ -188,7 +188,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //displaced threshold is negative
+        //displaced threshold is negative
     void invalidDisplacedThreshNegative(){
         System.out.println("");
         System.out.println("-----Starting invalidDisplacedThreshNegative test-----");
@@ -202,7 +202,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //stopway is negative
+        //stopway is negative
     void invalidStopwayNegative(){
         System.out.println("");
         System.out.println("-----Starting invalidStopwayNegative test-----");
@@ -216,7 +216,7 @@ class DirectedRunwayTest {
     }
 
     @Test
-    //clearway is negative
+        //clearway is negative
     void invalidClearwayNegative(){
         System.out.println("");
         System.out.println("-----Starting invalidClearwayNegative test-----");
