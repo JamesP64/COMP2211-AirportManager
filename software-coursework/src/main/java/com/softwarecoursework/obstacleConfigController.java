@@ -40,9 +40,9 @@ public class obstacleConfigController implements Initializable {
   @FXML
   private TableColumn<Obstacle, Integer> rightThresholdDist;
 
-  private ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
+  private static ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
 
-  private ObstacleList obstacleList;
+  private static ObstacleList obstacleList;
 
   {
     try { //Predefined list of obstacles
@@ -80,6 +80,8 @@ public class obstacleConfigController implements Initializable {
     try {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("/addObstacle.fxml"));
       Parent root = loader.load();
+      var addObstacleControl = (addObstacleController) loader.getController();
+      addObstacleControl.setObstacleConfigController(this);
       Stage stage = new Stage();
       stage.setTitle("Add Obstacle");
       Scene scene = new Scene(root);
@@ -110,16 +112,10 @@ public class obstacleConfigController implements Initializable {
     }
   }
 
-
   private void loadObstacleData() throws Exception {
     ObstacleList obstacleList = getObstacleList();
-    // Clear the existing data
     obstacleData.clear();
-
-    // Add all obstacles from the list to the observable list
     obstacleData.addAll(obstacleList.getObstacleList());
-
-    // Set the data to the table
     obstacleTable.setItems(obstacleData);
   }
 
@@ -129,9 +125,14 @@ public class obstacleConfigController implements Initializable {
 
   public void addObstacle(Obstacle obstacle) {
     obstacleList.addObstacle(obstacle);
+    obstacleData.add(obstacle);
+    obstacleTable.setItems(obstacleData);
   }
 
   public void removeObstacle(Obstacle obstacle) {
     obstacleList.removeObstacle(obstacle);
+    obstacleData.remove(obstacle);
+    obstacleTable.setItems(obstacleData);
   }
+
 }
