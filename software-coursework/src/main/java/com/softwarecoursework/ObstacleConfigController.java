@@ -42,20 +42,8 @@ public class ObstacleConfigController implements Initializable {
 
   private ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
 
-  private ObstacleList obstacleLst;
+  private ObstacleList obstacleLst = ObstacleList.getInstance();
 
-  {
-    try { //Predefined list of obstacles
-      obstacleLst = new ObstacleList(new ArrayList<>(List.of(
-          new Obstacle("o1", 12, -50, 3646),
-          new Obstacle("o2", 25, 500, 2853),
-          new Obstacle("o3", 15, 3203, 150),
-          new Obstacle("o4", 20, 3546, 50)
-      )));
-    } catch (Exception e) {
-      throw new RuntimeException(e);
-    }
-  }
 
   @FXML
   void backButtonClicked(ActionEvent event) {
@@ -98,7 +86,7 @@ public class ObstacleConfigController implements Initializable {
 
   @Override
   public void initialize(URL url, ResourceBundle resourceBundle) {
-
+    System.out.println("ewfhuowoefhewfehjoi");
     // Initialize the columns
     name.setCellValueFactory(new PropertyValueFactory<>("name"));
     height.setCellValueFactory(new PropertyValueFactory<>("height"));

@@ -18,7 +18,7 @@ class ObstacleListTest {
 
         System.out.println("Creating a new obstacle list...");
         System.out.println("");
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
         obstacleList.addObstacle(obstacle);
 
         List<Obstacle> obstacles = obstacleList.getObstacleList();
@@ -61,7 +61,7 @@ class ObstacleListTest {
 
         System.out.println("Creating an aircraft obstacle...");
         Obstacle obstacle = new Obstacle("aircraft",10000,-200,50);
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
         obstacleList.addObstacle(obstacle);
 
         System.out.println("Retrieving an obstacle by the name 'blockade'");
@@ -76,7 +76,7 @@ class ObstacleListTest {
     //trying to get an Obstacle in an empty list
     void emptyObjectList() throws Exception {
         System.out.println("-----Starting emptyObjectList test-----");
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
 
         System.out.println("Retrieving an obstacle from an empty list");
         Obstacle gotObstacle = obstacleList.getObstacle("aircraft");

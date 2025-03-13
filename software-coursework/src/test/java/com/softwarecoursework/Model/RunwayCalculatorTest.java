@@ -13,7 +13,7 @@ class RunwayCalculatorTest {
         System.out.println("Creating a runway list...");
         RunwayList runwayList = new RunwayList();
         System.out.println("Creating an obstacle list...");
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
 
         System.out.println("Creating a runway calculator...");
         RunwayCalculator runwayCalculator = new RunwayCalculator(runwayList, obstacleList);
@@ -50,7 +50,7 @@ class RunwayCalculatorTest {
         Obstacle obstacle = new Obstacle("obstacle",12,-50,3646);
 
         RunwayList runwayList = new RunwayList();
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
 
         runwayList.addRunway(runway);
         obstacleList.addObstacle(obstacle);
@@ -101,7 +101,7 @@ class RunwayCalculatorTest {
         Obstacle obstacle = new Obstacle("obstacle",25,2853,500);
 
         RunwayList runwayList = new RunwayList();
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
 
         runwayList.addRunway(runway);
         obstacleList.addObstacle(obstacle);
@@ -152,7 +152,7 @@ class RunwayCalculatorTest {
         Obstacle obstacle = new Obstacle("obstacle",15,3203,150);
 
         RunwayList runwayList = new RunwayList();
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
 
         System.out.println("\nAdding obstacle to runway...");
         System.out.println("Recalculating values...");
@@ -203,7 +203,7 @@ class RunwayCalculatorTest {
         Obstacle obstacle = new Obstacle("obstacle",20,3546,50);
 
         RunwayList runwayList = new RunwayList();
-        ObstacleList obstacleList = new ObstacleList();
+        ObstacleList obstacleList = ObstacleList.getInstance();
 
         System.out.println("\nAdding obstacle to runway...");
         System.out.println("Recalculating values...");
