@@ -12,10 +12,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 
-public class TopViewController implements Initializable {
-
-    @FXML
-    private Text todaLabel;
+public class TopViewController  {
 
     @FXML
     void helpButtonClicked(ActionEvent event) {
@@ -42,8 +39,4 @@ public class TopViewController implements Initializable {
 
     }
 
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        todaLabel.setText("Today is " + todaLabel.getText());
-    }
 }

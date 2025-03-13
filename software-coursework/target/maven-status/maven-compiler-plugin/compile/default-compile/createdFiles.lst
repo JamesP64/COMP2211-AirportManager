@@ -19,9 +19,3 @@ com\softwarecoursework\View\MainView.class
 com\softwarecoursework\AddRunwayController.class
 com\softwarecoursework\Controller.class
 com\softwarecoursework\Model\Obstacle.class
-com\softwarecoursework\RunwayAddController.class
-com\softwarecoursework\settingsController.class
-com\softwarecoursework\topViewController.class
-com\softwarecoursework\addObstacleController.class
-com\softwarecoursework\airportConfigController.class
-com\softwarecoursework\obstacleConfigController.class

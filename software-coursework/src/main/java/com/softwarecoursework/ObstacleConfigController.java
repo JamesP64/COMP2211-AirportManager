@@ -40,13 +40,13 @@ public class ObstacleConfigController implements Initializable {
   @FXML
   private TableColumn<Obstacle, Integer> rightThresholdDist;
 
-  private static ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
+  private ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
 
-  private static ObstacleList obstacleList;
+  private ObstacleList obstacleLst;
 
   {
     try { //Predefined list of obstacles
-      obstacleList = new ObstacleList(new ArrayList<>(List.of(
+      obstacleLst = new ObstacleList(new ArrayList<>(List.of(
           new Obstacle("o1", 12, -50, 3646),
           new Obstacle("o2", 25, 500, 2853),
           new Obstacle("o3", 15, 3203, 150),
@@ -98,6 +98,7 @@ public class ObstacleConfigController implements Initializable {
 
   @Override
   public void initialize(URL url, ResourceBundle resourceBundle) {
+
     // Initialize the columns
     name.setCellValueFactory(new PropertyValueFactory<>("name"));
     height.setCellValueFactory(new PropertyValueFactory<>("height"));
@@ -113,24 +114,23 @@ public class ObstacleConfigController implements Initializable {
   }
 
   private void loadObstacleData() throws Exception {
-    ObstacleList obstacleList = getObstacleList();
     obstacleData.clear();
-    obstacleData.addAll(obstacleList.getObstacleList());
+    obstacleData.addAll(obstacleLst.getObstacleList());
     obstacleTable.setItems(obstacleData);
   }
 
   private ObstacleList getObstacleList() throws Exception {
-    return obstacleList;
+    return obstacleLst;
   }
 
   public void addObstacle(Obstacle obstacle) {
-    obstacleList.addObstacle(obstacle);
+    obstacleLst.addObstacle(obstacle);
     obstacleData.add(obstacle);
     obstacleTable.setItems(obstacleData);
   }
 
   public void removeObstacle(Obstacle obstacle) {
-    obstacleList.removeObstacle(obstacle);
+    obstacleLst.removeObstacle(obstacle);
     obstacleData.remove(obstacle);
     obstacleTable.setItems(obstacleData);
   }
