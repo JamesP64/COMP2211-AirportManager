@@ -4,9 +4,9 @@ import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
-import com.softwarecoursework.Utils.ImportExportUtils;  // New import added
+import com.softwarecoursework.Utils.ImportExportUtils; 
 
-import java.io.File;  // New import added
+import java.io.File; 
 import java.io.IOException;
 import java.util.Objects;
 
@@ -172,38 +172,36 @@ model.printComparison(runway,obstacle);
   }
 
   // New method for "Import" command
-  private void handleImportCommand(String[] parts) {
-    if (true) { //parts.length != 2
-//      System.out.println("Invalid command. Use: Import <filePath>");
-      System.out.println("Feature is not available");
+private void handleImportCommand(String[] parts) {
+  if (parts.length != 2) {
+      System.out.println("Invalid command. Use: Import <filePath>");
       return;
-    }
-    try {
+  }
+  try {
       String filePath = parts[1];
       File xmlFile = new File(filePath);
-      // Use the utility class to import data, passing standard List from model's collections
+      // Use the utility class to import data, appending to the model's collections
       ImportExportUtils.importObstaclesAndRunways(xmlFile, model.getObstacles().getObstacleList(), model.getRunways().getRunways());
       System.out.println("Imported data from " + filePath);
-    } catch (Exception e) {
+  } catch (Exception e) {
       System.err.println("Import failed: " + e.getMessage());
-    }
   }
+}
 
-  // New method for "Export" command
-  private void handleExportCommand(String[] parts) {
-    if (true) { //parts.length != 2
-//      System.out.println("Invalid command. Use: Export <filePath>");
-      System.out.println("Feature is not available");
+// New method for "Export" command
+private void handleExportCommand(String[] parts) {
+  if (parts.length != 2) {
+      System.out.println("Invalid command. Use: Export <filePath>");
       return;
-    }
-    try {
+  }
+  try {
       String filePath = parts[1];
       File outputFile = new File(filePath);
-      // Use the utility class to export data, passing standard List from model's collections
+      // Use the utility class to export data, using the model's collections
       ImportExportUtils.exportObstaclesAndRunways(outputFile, model.getObstacles().getObstacleList(), model.getRunways().getRunways());
       System.out.println("Exported data to " + filePath);
-    } catch (Exception e) {
+  } catch (Exception e) {
       System.err.println("Export failed: " + e.getMessage());
-    }
   }
+}
 }

@@ -7,13 +7,12 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class topViewController implements Initializable {
+
+public class TopViewController implements Initializable {
 
     @FXML
     private Text todaLabel;

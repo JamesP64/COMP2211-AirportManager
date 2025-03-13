@@ -22,7 +22,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-public class obstacleConfigController implements Initializable {
+public class ObstacleConfigController implements Initializable {
 
   // Reference to the obstacle data table
   @FXML
@@ -80,7 +80,7 @@ public class obstacleConfigController implements Initializable {
     try {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("/addObstacle.fxml"));
       Parent root = loader.load();
-      var addObstacleControl = (addObstacleController) loader.getController();
+      var addObstacleControl = (AddObstacleController) loader.getController();
       addObstacleControl.setObstacleConfigController(this);
       Stage stage = new Stage();
       stage.setTitle("Add Obstacle");
