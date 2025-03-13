@@ -7,12 +7,32 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.MenuButton;
 import javafx.stage.Stage;
+
 import java.net.URL;
 import java.util.ResourceBundle;
 
 
-public class TopViewController  {
+public class TopViewController implements Initializable {
+
+    @FXML
+    private MenuButton viewDropdown;
+    @FXML
+    private MenuButton aiportDropdown;
+    @FXML
+    private MenuButton runwayDropdown;
+    @FXML
+    private MenuButton obstacleDropdown;
+    @FXML
+    private MenuButton parameterDropdown;
+
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
+
+    }
 
     @FXML
     void helpButtonClicked(ActionEvent event) {
@@ -38,5 +58,6 @@ public class TopViewController  {
 
 
     }
+
 
 }

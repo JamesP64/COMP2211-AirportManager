@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.LinearGradient?>
-<?import javafx.scene.paint.Stop?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.TopViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.TopViewController">
     <children>
         <Text layoutX="101.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
             <font>
@@ -47,10 +37,10 @@
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Top-Down View">
+                <MenuButton fx:id="viewDropdown" mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Select View">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Action 1" />
-                        <MenuItem mnemonicParsing="false" text="Action 2" />
+                        <MenuItem mnemonicParsing="false" text="Top-Down View" />
+                        <MenuItem mnemonicParsing="false" text="Side View" />
                     </items>
                     <font>
                         <Font size="9.0" />
@@ -61,7 +51,7 @@
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton mnemonicParsing="false" prefHeight="23.0" prefWidth="135.0" text="Heathrow Airport">
+                <MenuButton fx:id="airportDropdown" mnemonicParsing="false" prefHeight="23.0" prefWidth="135.0" text="Select Airport">
                     <items>
                         <MenuItem mnemonicParsing="false" text="Action 1" />
                         <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -75,7 +65,7 @@
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="09L">
+                <MenuButton fx:id="runwayDropdown" mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Select Runway">
                     <items>
                         <MenuItem mnemonicParsing="false" text="Action 1" />
                         <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -89,7 +79,7 @@
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton mnemonicParsing="false" prefHeight="13.0" prefWidth="135.0" text="Boeing 747">
+                <MenuButton fx:id="obstacleDropdown" mnemonicParsing="false" prefHeight="13.0" prefWidth="135.0" text="Select Obstacle">
                     <items>
                         <MenuItem mnemonicParsing="false" text="Action 1" />
                         <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -107,10 +97,12 @@
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="TORA">
+                <MenuButton fx:id="parameterDropdown" mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Select Parameter">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Action 1" />
-                        <MenuItem mnemonicParsing="false" text="Action 2" />
+                        <MenuItem mnemonicParsing="false" text="TORA" />
+                        <MenuItem mnemonicParsing="false" text="TODA" />
+                  <MenuItem mnemonicParsing="false" text="ASDA" />
+                  <MenuItem mnemonicParsing="false" text="LDA" />
                     </items>
                     <font>
                         <Font size="9.0" />
@@ -175,10 +167,8 @@
                 </ImageView>
             </children>
         </AnchorPane>
-        <Button layoutX="529.0" layoutY="50.0" mnemonicParsing="false"
-                stylesheets="styles.css" onAction="#settingsButtonClicked" text="Settings" />
-        <Button layoutX="529.0" layoutY="86.0" mnemonicParsing="false"
-                stylesheets="styles.css" onAction="#helpButtonClicked" prefHeight="25.0" prefWidth="69.0" text="Help" />
+        <Button layoutX="529.0" layoutY="50.0" mnemonicParsing="false" onAction="#settingsButtonClicked" stylesheets="styles.css" text="Settings" />
+        <Button layoutX="529.0" layoutY="86.0" mnemonicParsing="false" onAction="#helpButtonClicked" prefHeight="25.0" prefWidth="69.0" stylesheets="styles.css" text="Help" />
         <Text layoutX="534.0" layoutY="139.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Key:" underline="true">
             <font>
                 <Font size="26.0" />
