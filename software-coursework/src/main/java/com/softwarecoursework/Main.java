@@ -16,6 +16,9 @@ import javafx.stage.Stage;
 public class Main extends Application{
 
   public static void main(String[] args) {
+    launch(args);
+
+    /*
     View1 view = new View1(new InputStreamReader(System.in)); //Create a new commandline view
     ObstacleList predefinedobstacleList = null;
     try {
@@ -29,9 +32,8 @@ public class Main extends Application{
     model.addObserver(view); //So that model can notify view to update or print prompts
     Controller controller = new Controller(model,
         view); //Binds the model and view with the controller as the mediator between the two
-    //controller.run();
+    //controller.run(); */
 
-    launch(args);
   }
 
 
@@ -43,14 +45,17 @@ public class Main extends Application{
       primaryStage.setScene(new Scene(root, 600, 400));
       primaryStage.show();
     }
-
-  private static void addpredefinedlist(ObstacleList predefinedobstacleList) throws Exception {
-    predefinedobstacleList.addObstacle(new Obstacle("o1", 12, -50, 3646));
-    predefinedobstacleList.addObstacle(new Obstacle("o2", 25, 500, 2853));
-    predefinedobstacleList.addObstacle(new Obstacle("o3", 15, 3203, 150));
-    predefinedobstacleList.addObstacle(new Obstacle("o4", 20, 3546, 50));
-  }
 }
+/*
+private static void addpredefinedlist(ObstacleList predefinedobstacleList) throws Exception {
+  predefinedobstacleList.addObstacle(new Obstacle("o1", 12, -50, 3646));
+  predefinedobstacleList.addObstacle(new Obstacle("o2", 25, 500, 2853));
+  predefinedobstacleList.addObstacle(new Obstacle("o3", 15, 3203, 150));
+  predefinedobstacleList.addObstacle(new Obstacle("o4", 20, 3546, 50));
+}
+*/
+
+
 //      RunwayCalculator runwayCalculator = new RunwayCalculator();
 //
 //      // Directed runways based on example calculations at heathrow

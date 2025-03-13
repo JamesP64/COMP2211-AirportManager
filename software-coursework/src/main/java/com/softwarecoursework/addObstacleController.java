@@ -22,6 +22,8 @@ public class addObstacleController {
     @FXML
     private TextField displacedThresholdField;
 
+    private obstacleConfigController obstacleConfigController;
+
     @FXML
     void cancelButtonClicked(ActionEvent event) {
         closeWindow(event);
@@ -69,6 +71,7 @@ public class addObstacleController {
 
         try {
             Obstacle obstacle = new Obstacle(obstacleNameField.getText(), Integer.parseInt(heightField.getText()), Integer.parseInt(widthField.getText()), Integer.parseInt(displacedThresholdField.getText()));
+            obstacleConfigController.addObstacle(obstacle);
         } catch (Exception e){
             System.err.println(e.getMessage());
         }
@@ -110,5 +113,8 @@ public class addObstacleController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    // Set obstacle config controller
+    public void setObstacleConfigController(obstacleConfigController obstacleConfigController) { this.obstacleConfigController = obstacleConfigController; }
 
 }

@@ -7,7 +7,8 @@ public class Obstacle
 {
     private String name; //Name of obstacle
     private int height; // Height of the obstacle
-    private int leftThresholdDist, rightThresholdDist; // Distance from the left and right threshold
+    private int leftThresholdDist;
+    private int rightThresholdDist; // Distance from the left and right threshold
     private int slopeCalc; // The height multiplied by ratio
     private final int ratio = 50; // The slope ratio
 

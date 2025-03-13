@@ -56,14 +56,14 @@
                 <Button layoutX="10.0" layoutY="44.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="160.0" text="Set Export location" />
             </children>
         </VBox>
-        <TableView fx:id="obstacleTable" layoutX="85.0" layoutY="179.0" prefHeight="200.0" prefWidth="430.0">
-            <columns>
-                <TableColumn prefWidth="122.6666259765625" text="Obstacle Name" />
-                <TableColumn prefWidth="82.0" text="Height (m)" />
-                <TableColumn prefWidth="76.66668701171875" text="Width (m)" />
-                <TableColumn prefWidth="148.0" text="Displaced Threshold (m)" />
-            </columns>
-        </TableView>
+      <TableView fx:id="obstacleTable" layoutX="85.0" layoutY="179.0" prefHeight="200.0" prefWidth="430.0">
+        <columns>
+          <TableColumn fx:id="name" prefWidth="122.6666259765625" text="Obstacle Name" />
+          <TableColumn fx:id="height" prefWidth="82.0" text="Height (m)" />
+          <TableColumn fx:id="leftThresholdDist" prefWidth="76.66668701171875" text="leftThresholdDist (m)" />
+          <TableColumn fx:id="rightThresholdDist" prefWidth="148.0" text="rightThresholdDist (m)" />
+        </columns>
+      </TableView>
       <Button layoutX="14.0" layoutY="338.0" mnemonicParsing="false" onAction="#backButtonClicked">
          <graphic>
             <ImageView fitHeight="40.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
