@@ -26,4 +26,8 @@ public class RunwayList {
     return null;
   }
 
+  public boolean isEmpty() {
+      return runways.isEmpty();
+  }
+
 }
