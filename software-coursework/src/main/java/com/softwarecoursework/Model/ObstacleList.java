@@ -21,9 +21,15 @@ public class ObstacleList {
   public void addObstacle(Obstacle obstacle) {
     obstacleList.add(obstacle);
   }
+
+  public void removeObstacle(Obstacle obstacle) {
+    obstacleList.remove(obstacle);
+  }
+
   public List<Obstacle> getObstacleList() {
     return obstacleList;
   }
+
   public Obstacle getObstacle(String obstacleName) {
     for (Obstacle obstacle : obstacleList) {
       if (obstacle.getName().equals(obstacleName)) {
