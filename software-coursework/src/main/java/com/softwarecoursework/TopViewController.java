@@ -35,6 +35,12 @@ public class TopViewController implements Initializable {
     }
 
     @FXML
+    void calculateButtonPressed(ActionEvent event) {
+      System.out.println("calculate button pressed");
+
+    }
+
+    @FXML
     void helpButtonClicked(ActionEvent event) {
         System.out.println("helpButtonClicked");
     }

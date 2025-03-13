@@ -7,7 +7,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.TopViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="436.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.TopViewController">
     <children>
         <Text layoutX="101.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
             <font>
@@ -30,7 +30,7 @@
                 </LinearGradient>
             </stroke>
         </Text>
-        <VBox layoutX="14.0" layoutY="255.0" prefHeight="131.0" prefWidth="183.0">
+        <VBox layoutX="14.0" layoutY="255.0" prefHeight="171.0" prefWidth="146.0">
             <children>
                 <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select View">
                     <font>
@@ -88,9 +88,10 @@
                         <Font size="9.0" />
                     </font>
                 </MenuButton>
+            <Button fx:id="calculateButton" mnemonicParsing="false" onAction="#calculateButtonPressed" text="Calculate" />
             </children>
         </VBox>
-        <VBox layoutX="164.0" layoutY="252.0" prefHeight="131.0" prefWidth="211.0">
+        <VBox layoutX="164.0" layoutY="252.0" prefHeight="178.0" prefWidth="211.0">
             <children>
                 <Text strokeType="OUTSIDE" strokeWidth="0.0" text="View Breakdown">
                     <font>
@@ -108,7 +109,7 @@
                         <Font size="9.0" />
                     </font>
                 </MenuButton>
-                <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" text="TORA = Original TORA - BP - DFT - DT&#10;&#10;TORA = 2500 + 306 – 25*50 – 60 = 1496m" wrapText="true">
+                <TextArea editable="false" prefHeight="139.0" prefWidth="211.0" text="TORA = Original TORA - BP - DFT - DT&#10;&#10;TORA = 2500 + 306 – 25*50 – 60 = 1496m" wrapText="true">
                     <font>
                         <Font name="Inter Regular" size="11.0" />
                     </font>
