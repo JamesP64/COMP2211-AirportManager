@@ -1,5 +1,7 @@
 package com.softwarecoursework;
 
+import com.softwarecoursework.Model.Obstacle;
+import com.softwarecoursework.Model.ObstacleList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -8,6 +10,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -27,11 +30,31 @@ public class TopViewController implements Initializable {
     @FXML
     private MenuButton parameterDropdown;
 
+    private ObstacleList obstacleList = ObstacleList.getInstance();
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+      loadObstacleDropdown();
 
+    }
 
+    private void loadObstacleDropdown() {
+      obstacleDropdown.getItems().clear();
+
+      for (Obstacle obstacle : obstacleList.getObstacleList()) {
+        MenuItem item = new MenuItem(obstacle.getName());
+
+        item.setOnAction(event -> {
+          System.out.println("Selected Obstacle: " + obstacle.getName());
+        });
+
+        obstacleDropdown.getItems().add(item);
+      }
+    }
+
+    private void loadRunwayDropdown() {
+      runwayDropdown.getItems().clear();
     }
 
     @FXML
