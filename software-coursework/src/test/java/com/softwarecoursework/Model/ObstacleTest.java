@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ObstacleTest {
     @Test
-    //obstacle with valid input
+        //obstacle with valid input
     void obstacleValid() throws Exception {
         System.out.println("-----Starting obstacleValid test-----");
 
@@ -38,7 +38,7 @@ class ObstacleTest {
     }
 
     @Test
-    //obstacle with invalid height
+        //obstacle with invalid height
     void obstacleInvalidHeight(){
         System.out.println("");
         System.out.println("-----Starting obstacleInvalidHeight test-----");
@@ -52,7 +52,7 @@ class ObstacleTest {
     }
 
     @Test
-    //obstacle with null name
+        //obstacle with null name
     void obstacleInvalidNameNull(){
         System.out.println("");
         System.out.println("-----Starting obstacleInvalidNameNull test-----");
@@ -66,7 +66,7 @@ class ObstacleTest {
     }
 
     @Test
-    //obstacle with empty name
+        //obstacle with empty name
     void obstacleInvalidNameEmpty(){
         System.out.println("");
         System.out.println("-----Starting obstacleInvalidNameEmpty test-----");

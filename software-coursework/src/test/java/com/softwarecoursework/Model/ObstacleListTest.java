@@ -8,7 +8,7 @@ import java.util.List;
 class ObstacleListTest {
 
     @Test
-    // adding objects to the list
+        // adding objects to the list
     void addObject() throws Exception {
         System.out.println("-----Starting addObject test-----");
 
@@ -55,7 +55,7 @@ class ObstacleListTest {
     }
 
     @Test
-    // trying to get a Nonexistent obstacle
+        // trying to get a Nonexistent obstacle
     void nonExistentObstacle() throws Exception {
         System.out.println("-----Starting nonExistentObstacle test-----");
 
@@ -73,7 +73,7 @@ class ObstacleListTest {
     }
 
     @Test
-    //trying to get an Obstacle in an empty list
+        //trying to get an Obstacle in an empty list
     void emptyObjectList() throws Exception {
         System.out.println("-----Starting emptyObjectList test-----");
         ObstacleList obstacleList = ObstacleList.getInstance();
