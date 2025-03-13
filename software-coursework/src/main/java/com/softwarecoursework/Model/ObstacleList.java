@@ -1,5 +1,8 @@
 package com.softwarecoursework.Model;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,11 +10,11 @@ import java.util.List;
 public class ObstacleList {
 
   private static ObstacleList instance;
-  private final List<Obstacle> obstacleList;
+  private final ObservableList<Obstacle> obstacleList;
 
   //If users want no obstacles at instantiation
   private ObstacleList() {
-    this.obstacleList = new ArrayList<Obstacle>();
+    this.obstacleList = FXCollections.observableArrayList();
   }
 
   public static ObstacleList getInstance() {
@@ -32,7 +35,7 @@ public class ObstacleList {
 
   //If instantiated with a predefined list of obstacles
   public ObstacleList(List<Obstacle> obstacleList) {
-    this.obstacleList = obstacleList;
+    this.obstacleList = FXCollections.observableList(obstacleList);
   }
 
   public void addObstacle(Obstacle obstacle) {
@@ -43,7 +46,7 @@ public class ObstacleList {
     obstacleList.remove(obstacle);
   }
 
-  public List<Obstacle> getObstacleList() {
+  public ObservableList<Obstacle> getObstacleList() {
     return obstacleList;
   }
 
