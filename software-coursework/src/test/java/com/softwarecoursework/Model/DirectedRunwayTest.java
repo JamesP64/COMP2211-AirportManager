@@ -137,7 +137,7 @@ class DirectedRunwayTest {
         System.out.println("");
         System.out.println("-----Starting invalidToraNegative test-----");
 
-        System.out.println("Creating a runway with an negative TORA value");
+        System.out.println("Creating a runway with a negative TORA value");
         Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",-100,120,130,140,90,80,50);
         });
@@ -151,7 +151,7 @@ class DirectedRunwayTest {
         System.out.println("");
         System.out.println("-----Starting invalidTodaNegative test-----");
 
-        System.out.println("Creating a runway with an negative TODA value");
+        System.out.println("Creating a runway with a negative TODA value");
         Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,-120,130,140,90,80,50);
         });
@@ -165,7 +165,7 @@ class DirectedRunwayTest {
         System.out.println("");
         System.out.println("-----Starting invalidAsdaNegative test-----");
 
-        System.out.println("Creating a runway with an negative ASDA value");
+        System.out.println("Creating a runway with a negative ASDA value");
         Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,-130,140,90,80,50);
         });
@@ -179,7 +179,7 @@ class DirectedRunwayTest {
         System.out.println("");
         System.out.println("-----Starting invalidLdaNegative test-----");
 
-        System.out.println("Creating a runway with an negative LDA value");
+        System.out.println("Creating a runway with a negative LDA value");
         Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,-140,90,80,50);
         });
@@ -193,7 +193,7 @@ class DirectedRunwayTest {
         System.out.println("");
         System.out.println("-----Starting invalidDisplacedThreshNegative test-----");
 
-        System.out.println("Creating a runway with an negative Displaced Threshold value");
+        System.out.println("Creating a runway with a negative Displaced Threshold value");
         Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,140,-90,80,50);
         });
@@ -207,7 +207,7 @@ class DirectedRunwayTest {
         System.out.println("");
         System.out.println("-----Starting invalidStopwayNegative test-----");
 
-        System.out.println("Creating a runway with an negative Stopway value");
+        System.out.println("Creating a runway with a negative Stopway value");
         Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,140,90,-80,50);
         });
@@ -221,7 +221,7 @@ class DirectedRunwayTest {
         System.out.println("");
         System.out.println("-----Starting invalidClearwayNegative test-----");
 
-        System.out.println("Creating a runway with an negative Clearway value");
+        System.out.println("Creating a runway with a negative Clearway value");
         Exception exception = assertThrows(Exception.class,() ->{
             new DirectedRunway(9,"R",100,120,130,140,90,80,-50);
         });
