@@ -8,7 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class topViewController {
+public class TopViewController {
 
     @FXML
     void helpButtonClicked(ActionEvent event) {

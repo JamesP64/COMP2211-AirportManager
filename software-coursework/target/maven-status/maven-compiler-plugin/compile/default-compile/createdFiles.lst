@@ -1,5 +1,7 @@
-com\softwarecoursework\settingsController.class
-com\softwarecoursework\topViewController.class
-com\softwarecoursework\addObstacleController.class
-com\softwarecoursework\airportConfigController.class
-com\softwarecoursework\obstacleConfigController.class
+com\softwarecoursework\ObstacleConfigController.class
+com\softwarecoursework\InputForm.class
+com\softwarecoursework\AirportConfigController.class
+com\softwarecoursework\TopViewController.class
+com\softwarecoursework\SettingsController.class
+com\softwarecoursework\AddObstacleController.class
+com\softwarecoursework\AddRunwayController.class

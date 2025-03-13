@@ -8,7 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class settingsController {
+public class SettingsController {
 
     // Back button is clicked so return to top view
     @FXML

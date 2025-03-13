@@ -8,7 +8,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-public class addObstacleController {
+public class AddObstacleController extends InputForm {
 
     @FXML
     private TextField obstacleNameField;
@@ -28,7 +28,7 @@ public class addObstacleController {
     }
 
     @FXML
-    void okayButtonClicked(ActionEvent event) {
+    void addButtonClicked(ActionEvent event) {
 
         // Get text field inputs
         String name = obstacleNameField.getText();
@@ -65,50 +65,15 @@ public class addObstacleController {
         int width = Integer.parseInt(widthText);
         int displacedThreshold = Integer.parseInt(displacedThresholdText);
 
-        System.out.println("Obstacle Name: " + obstacleNameField.getText() + "\n" + "Height: " + heightField.getText() + "\n" + "Width: " + widthField.getText() + "\n" + "Displaced Threshold: " + displacedThresholdField.getText());
+        System.out.println("Obstacle Name: " + name + "\n" + "Height: " + height + "\n" + "Width: " + width + "\n" + "Displaced Threshold: " + displacedThreshold);
 
         try {
-            Obstacle obstacle = new Obstacle(obstacleNameField.getText(), Integer.parseInt(heightField.getText()), Integer.parseInt(widthField.getText()), Integer.parseInt(displacedThresholdField.getText()));
+            Obstacle obstacle = new Obstacle(name, height, width, displacedThreshold);
         } catch (Exception e){
             System.err.println(e.getMessage());
         }
 
         closeWindow(event);
-    }
-
-    // Close the popup window
-    private void closeWindow(ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
-    }
-
-    // Returns true if the text is an integer
-    private boolean isInt(String str) {
-        try {
-            int val = Integer.parseInt(str);
-            return true;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
-
-    // Returns true if the text is a positive integer
-    private boolean isPosInt(String str) {
-        try {
-            int val = Integer.parseInt(str);
-            return val > 0;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
-
-    // Shows an alert message if there is an error
-    private void showAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Input Error");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 
 }
