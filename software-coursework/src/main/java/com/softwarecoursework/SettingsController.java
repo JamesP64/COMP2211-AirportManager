@@ -72,16 +72,9 @@ public class SettingsController {
         // Try load the airport settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/airportConfig.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
-
-            stage.setTitle("Runway Management System - Airport Configuration");
-            Scene scene = new Scene(root, 1100, 700);
-
-            stage.setScene(scene);
-            stage.setMinWidth(400);
-            stage.setMinHeight(300);
-            stage.setResizable(true);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());

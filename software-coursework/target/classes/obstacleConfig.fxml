@@ -68,7 +68,7 @@
          <graphic>
             <ImageView fitHeight="40.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@Images/backArrowWhite.png.png" />
+                  <Image url="@Images/backButton.png" />
                </image>
             </ImageView>
          </graphic>

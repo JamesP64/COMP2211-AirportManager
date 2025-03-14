@@ -91,14 +91,14 @@
         <!-- Box for settings and data -->
         <HBox>
             <!-- Dropdowns -->
-            <VBox fx:id="dropdownBox" spacing="5">
+            <VBox fx:id="dropdownBox">
                 <children>
                     <Text text="Select View">
                         <font>
                             <Font size="10.0" />
                         </font>
                     </Text>
-                    <MenuButton fx:id="viewDropdown" text="Select View" prefWidth="Infinity">
+                    <MenuButton fx:id="viewDropdown" text="Select View">
                         <items>
                             <MenuItem text="Top-Down View" />
                             <MenuItem text="Side View" />
@@ -109,18 +109,18 @@
                             <Font size="10.0" />
                         </font>
                     </Text>
-                    <MenuButton fx:id="airportDropdown" text="Select Airport" prefWidth="Infinity">
+                    <MenuButton fx:id="airportDropdown" text="Select Airport">
                         <items>
                             <MenuItem text="Airport 1" />
                             <MenuItem text="Airport 2" />
                         </items>
                     </MenuButton>
-                    <Text text="Select Runway" >
+                    <Text text="Select Runway">
                         <font>
                             <Font size="10.0" />
                         </font>
                     </Text>
-                    <MenuButton fx:id="runwayDropdown" text="Select Runway" prefWidth="Infinity">
+                    <MenuButton fx:id="runwayDropdown" text="Select Runway">
                         <items>
                             <MenuItem text="Runway 1" />
                             <MenuItem text="Runway 2" />
@@ -131,7 +131,7 @@
                             <Font size="10.0" />
                         </font>
                     </Text>
-                    <MenuButton fx:id="obstacleDropdown" text="Select Obstacle" prefWidth="Infinity">
+                    <MenuButton fx:id="obstacleDropdown" text="Select Obstacle">
                         <items>
                             <MenuItem text="Obstacle 1" />
                             <MenuItem text="Obstacle 2" />
@@ -200,6 +200,6 @@
     </children>
 
     <padding>
-        <Insets left="10.0" right="10.0" bottom="10" />
+        <Insets left="20.0" right="20.0" bottom="10" />
     </padding>
 </VBox>
