@@ -16,8 +16,11 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.awt.*;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -52,12 +55,45 @@ public class TopViewController implements Initializable {
     @FXML
     private TableColumn<DirectedRunway, String> colDisplacedThreshold;
 
+    @FXML
+    private ImageView runwayImageView;
+
+    @FXML
+    private VBox rootContainer;
+
+    @FXML
+    private VBox dropdownBox;
+
+    @FXML
+    private VBox breakdownBox;
+
+    @FXML
+    private VBox tableBox;
+
+    @FXML
+    private VBox keyBox;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle)
     {
-      loadObstacleDropdown();
-      setupOriginalValuesTable();
+        loadObstacleDropdown();
+        setupOriginalValuesTable();
+
+        runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.8));
+        runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
+
+        dropdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        dropdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
+
+        breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
+        breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.25));
+
+        tableBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
+        tableBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.6));
+
+        keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        keyBox.prefHeightProperty().bind(rootContainer.widthProperty().multiply(0.15));
     }
 
     private void setupOriginalValuesTable()
@@ -83,7 +119,6 @@ public class TopViewController implements Initializable {
             e.printStackTrace();
         }
     }
-
 
     private void loadObstacleDropdown() {
       obstacleDropdown.getItems().clear();
