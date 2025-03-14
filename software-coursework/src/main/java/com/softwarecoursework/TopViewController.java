@@ -1,7 +1,10 @@
 package com.softwarecoursework;
 
+import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
+import com.softwarecoursework.Model.Runway;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +14,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -32,12 +37,53 @@ public class TopViewController implements Initializable {
 
     private ObstacleList obstacleList = ObstacleList.getInstance();
 
+    @FXML
+    private TableView<DirectedRunway> originalValuesTable;
+    @FXML
+    private TableColumn<DirectedRunway, String> colRunwayDesignator;
+    @FXML
+    private TableColumn<DirectedRunway, String> colTORA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colTODA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colASDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colLDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colDisplacedThreshold;
+
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
+    public void initialize(URL url, ResourceBundle resourceBundle)
+    {
       loadObstacleDropdown();
-
+      setupOriginalValuesTable();
     }
+
+    private void setupOriginalValuesTable()
+    {
+        //Put values into the table
+        colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+        colTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
+        colTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
+        colASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
+        colLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
+        colDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
+
+        //Add runways to table
+        //Just an example, needs to be from xml data
+        try {
+            DirectedRunway leftRunway = new DirectedRunway(9, "L", 2500, 2600, 2550, 2400, 50, 100, 150);
+            DirectedRunway rightRunway = new DirectedRunway(27, "R", 2500, 2600, 2550, 2400, 50, 100, 150);
+
+            Runway sampleRunway = new Runway("09L/27R", leftRunway, rightRunway);
+
+            originalValuesTable.getItems().addAll(sampleRunway.getLeftRunway(), sampleRunway.getRightRunway());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
     private void loadObstacleDropdown() {
       obstacleDropdown.getItems().clear();

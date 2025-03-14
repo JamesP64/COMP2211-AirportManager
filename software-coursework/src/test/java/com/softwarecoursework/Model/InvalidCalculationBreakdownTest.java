@@ -3,6 +3,9 @@ package com.softwarecoursework.Model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -27,7 +30,9 @@ public class InvalidCalculationBreakdownTest {
                 testRightRunway);
 
         //Runway List
-        RunwayList testRunwayList = new RunwayList();
+        List<Runway> testRList = new ArrayList<>();
+        testRList.add(testRunway);
+        RunwayList testRunwayList = new RunwayList(testRList);
         testRunwayList.addRunway(testRunway);
 
         //Obstacle List

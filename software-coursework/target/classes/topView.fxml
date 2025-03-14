@@ -13,170 +13,144 @@
             <font>
                 <Font name="Inter Regular" size="30.0" />
             </font>
-            <stroke>
-                <LinearGradient endX="1.0" endY="1.0">
-                    <stops>
-                        <Stop>
-                            <color>
-                                <Color />
-                            </color>
-                        </Stop>
-                        <Stop offset="1.0">
-                            <color>
-                                <Color red="1.0" green="1.0" blue="1.0" />
-                            </color>
-                        </Stop>
-                    </stops>
-                </LinearGradient>
-            </stroke>
         </Text>
+
         <VBox layoutX="14.0" layoutY="255.0" prefHeight="171.0" prefWidth="146.0">
             <children>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select View">
+                <Text text="Select View">
                     <font>
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton fx:id="viewDropdown" mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Select View">
+                <MenuButton fx:id="viewDropdown" text="Select View">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Top-Down View" />
-                        <MenuItem mnemonicParsing="false" text="Side View" />
+                        <MenuItem text="Top-Down View" />
+                        <MenuItem text="Side View" />
                     </items>
-                    <font>
-                        <Font size="9.0" />
-                    </font>
                 </MenuButton>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select Airport">
+                <Text text="Select Airport">
                     <font>
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton fx:id="airportDropdown" mnemonicParsing="false" prefHeight="23.0" prefWidth="135.0" text="Select Airport">
+                <MenuButton fx:id="airportDropdown" text="Select Airport">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Action 1" />
-                        <MenuItem mnemonicParsing="false" text="Action 2" />
+                        <MenuItem text="Airport 1" />
+                        <MenuItem text="Airport 2" />
                     </items>
-                    <font>
-                        <Font size="9.0" />
-                    </font>
                 </MenuButton>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select Runway">
+                <Text text="Select Runway">
                     <font>
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton fx:id="runwayDropdown" mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Select Runway">
+                <MenuButton fx:id="runwayDropdown" text="Select Runway">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Action 1" />
-                        <MenuItem mnemonicParsing="false" text="Action 2" />
+                        <MenuItem text="Runway 1" />
+                        <MenuItem text="Runway 2" />
                     </items>
-                    <font>
-                        <Font size="9.0" />
-                    </font>
                 </MenuButton>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select Obstacle">
+                <Text text="Select Obstacle">
                     <font>
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton fx:id="obstacleDropdown" mnemonicParsing="false" prefHeight="13.0" prefWidth="135.0" text="Select Obstacle">
+                <MenuButton fx:id="obstacleDropdown" text="Select Obstacle">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Action 1" />
-                        <MenuItem mnemonicParsing="false" text="Action 2" />
+                        <MenuItem text="Obstacle 1" />
+                        <MenuItem text="Obstacle 2" />
                     </items>
-                    <font>
-                        <Font size="9.0" />
-                    </font>
                 </MenuButton>
-            <Button fx:id="calculateButton" mnemonicParsing="false" onAction="#calculateButtonPressed" text="Calculate" />
+                <Button fx:id="calculateButton" onAction="#calculateButtonPressed" text="Calculate" />
             </children>
         </VBox>
+
         <VBox layoutX="164.0" layoutY="252.0" prefHeight="178.0" prefWidth="211.0">
             <children>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="View Breakdown">
+                <Text text="View Breakdown">
                     <font>
                         <Font size="10.0" />
                     </font>
                 </Text>
-                <MenuButton fx:id="parameterDropdown" mnemonicParsing="false" prefHeight="22.0" prefWidth="135.0" text="Select Parameter">
+                <MenuButton fx:id="parameterDropdown" text="Select Parameter">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="TORA" />
-                        <MenuItem mnemonicParsing="false" text="TODA" />
-                  <MenuItem mnemonicParsing="false" text="ASDA" />
-                  <MenuItem mnemonicParsing="false" text="LDA" />
+                        <MenuItem text="TORA" />
+                        <MenuItem text="TODA" />
+                        <MenuItem text="ASDA" />
+                        <MenuItem text="LDA" />
                     </items>
-                    <font>
-                        <Font size="9.0" />
-                    </font>
                 </MenuButton>
-                <TextArea editable="false" prefHeight="139.0" prefWidth="211.0" text="TORA = Original TORA - BP - DFT - DT&#10;&#10;TORA = 2500 + 306 – 25*50 – 60 = 1496m" wrapText="true">
+                <TextArea editable="false" wrapText="true">
                     <font>
-                        <Font name="Inter Regular" size="11.0" />
+                        <Font size="11.0" />
                     </font>
                 </TextArea>
             </children>
         </VBox>
+
         <VBox layoutX="383.0" layoutY="242.0" prefHeight="152.0" prefWidth="205.0">
             <children>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Distance Values" textAlignment="CENTER" translateX="50.0" underline="true" />
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Original Values" />
-                <TableView prefHeight="52.0" prefWidth="205.0">
+                <Text text="Distance Values" underline="true" />
+                <Text text="Original Values" />
+                <TableView fx:id="originalValuesTable">
                     <columns>
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="Runway Designator" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="TORA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="TODA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="ASDA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="LDA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="Displace Threshold (m)" />
+                        <TableColumn fx:id="colRunwayDesignator" text="Runway Designator" />
+                        <TableColumn fx:id="colTORA" text="TORA (m)" />
+                        <TableColumn fx:id="colTODA" text="TODA (m)" />
+                        <TableColumn fx:id="colASDA" text="ASDA (m)" />
+                        <TableColumn fx:id="colLDA" text="LDA (m)" />
+                        <TableColumn fx:id="colDisplacedThreshold" text="Displaced Threshold (m)" />
                     </columns>
                 </TableView>
-                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Recalculated Values" />
-                <TableView layoutX="10.0" layoutY="42.0" prefHeight="52.0" prefWidth="205.0">
+                <Text text="Recalculated Values" />
+                <TableView>
                     <columns>
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="Runway Designator" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="TORA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="TODA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="ASDA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="LDA (m)" />
-                        <TableColumn prefWidth="41.333343505859375" style="-fx-font-size:6px; -fx-wrap-text: wrap" text="Displace Threshold (m)" />
+                        <TableColumn text="Runway Designator" />
+                        <TableColumn text="TORA (m)" />
+                        <TableColumn text="TODA (m)" />
+                        <TableColumn text="ASDA (m)" />
+                        <TableColumn text="LDA (m)" />
+                        <TableColumn text="Displaced Threshold (m)" />
                     </columns>
                 </TableView>
-            </children></VBox>
-        <AnchorPane layoutX="15.0" layoutY="50.0" prefHeight="187.0" prefWidth="505.0">
-            <children>
-                <ImageView fitHeight="187.0" fitWidth="507.0" layoutX="58.0" layoutY="10.0" pickOnBounds="true">
-                    <Image url="@Images/outerArea.png" />
-                    <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
-                    <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
-                    <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
-                    <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
-                </ImageView>
-                <ImageView fitHeight="164.0" fitWidth="506.0" layoutY="13.0" pickOnBounds="true">
-                    <image>
-                        <Image url="@Images/clearedArea.png" />
-                    </image>
-                </ImageView>
-                <ImageView fitHeight="66.0" fitWidth="429.0" layoutX="38.0" layoutY="63.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@Images/runway.png" />
-                    </image>
-                </ImageView>
-                <ImageView fitHeight="40.0" fitWidth="39.0" layoutX="467.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@Images/compass.png" />
-                    </image>
-                </ImageView>
             </children>
-        </AnchorPane>
-        <Button layoutX="529.0" layoutY="50.0" mnemonicParsing="false" onAction="#settingsButtonClicked" stylesheets="styles.css" text="Settings" />
-        <Button layoutX="529.0" layoutY="86.0" mnemonicParsing="false" onAction="#helpButtonClicked" prefHeight="25.0" prefWidth="69.0" stylesheets="styles.css" text="Help" />
-        <Text layoutX="534.0" layoutY="139.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Key:" underline="true">
+        </VBox>
+
+        <StackPane layoutX="15.0" layoutY="50.0" prefHeight="187.0" prefWidth="505.0">
+            <ImageView fitHeight="187.0" fitWidth="507.0">
+                <image>
+                    <Image url="@Images/outerArea.png" />
+                </image>
+            </ImageView>
+            <ImageView fitHeight="164.0" fitWidth="506.0">
+                <image>
+                    <Image url="@Images/clearedArea.png" />
+                </image>
+            </ImageView>
+            <ImageView fitHeight="66.0" fitWidth="429.0">
+                <image>
+                    <Image url="@Images/runway.png" />
+                </image>
+            </ImageView>
+            <ImageView fitHeight="40.0" fitWidth="39.0">
+                <image>
+                    <Image url="@Images/compass.png" />
+                </image>
+                <StackPane.alignment>TOP_RIGHT</StackPane.alignment>
+            </ImageView>
+        </StackPane>
+
+        <Button layoutX="529.0" layoutY="50.0" onAction="#settingsButtonClicked" text="Settings" />
+        <Button layoutX="529.0" layoutY="86.0" onAction="#helpButtonClicked" text="Help" />
+
+        <Text layoutX="534.0" layoutY="139.0" text="Key:" underline="true">
             <font>
                 <Font size="26.0" />
             </font>
         </Text>
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8332d9" height="11.0" layoutX="528.0" layoutY="153.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="11.0" />
-        <Text layoutX="543.0" layoutY="164.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Runway Area">
+
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8332d9" height="11.0" layoutX="528.0" layoutY="153.0" width="11.0" />
+        <Text layoutX="543.0" layoutY="164.0" text="Runway Area">
             <font>
                 <Font size="10.0" />
             </font>
