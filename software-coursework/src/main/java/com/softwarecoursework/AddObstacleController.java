@@ -49,7 +49,7 @@ public class AddObstacleController extends InputForm {
             showAlert("Error: Height must be a positive integer!");
             return;
         }
-        
+
         // Check the width is a positive integer
         if (!isPosInt(widthText)) {
             showAlert("Error: Width must be a positive integer!");

@@ -24,103 +24,103 @@ import javafx.stage.StageStyle;
 
 public class ObstacleConfigController implements Initializable {
 
-  // Reference to the obstacle data table
-  @FXML
-  private TableView<Obstacle> obstacleTable;
+    // Reference to the obstacle data table
+    @FXML
+    private TableView<Obstacle> obstacleTable;
 
-  @FXML
-  private TableColumn<Obstacle, String> name;
+    @FXML
+    private TableColumn<Obstacle, String> name;
 
-  @FXML
-  private TableColumn<Obstacle, Integer> height;
+    @FXML
+    private TableColumn<Obstacle, Integer> height;
 
-  @FXML
-  private TableColumn<Obstacle, Integer> leftThresholdDist;
+    @FXML
+    private TableColumn<Obstacle, Integer> leftThresholdDist;
 
-  @FXML
-  private TableColumn<Obstacle, Integer> rightThresholdDist;
+    @FXML
+    private TableColumn<Obstacle, Integer> rightThresholdDist;
 
-  private ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
+    private ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
 
-  private ObstacleList obstacleLst = ObstacleList.getInstance();
+    private ObstacleList obstacleLst = ObstacleList.getInstance();
 
 
-  @Override
-  public void initialize(URL url, ResourceBundle resourceBundle) {
-    System.out.println("Obstacle Configuration Initialized");
-    // Initialize the columns
-    name.setCellValueFactory(new PropertyValueFactory<>("name"));
-    height.setCellValueFactory(new PropertyValueFactory<>("height"));
-    leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
-    rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        System.out.println("Obstacle Configuration Initialized");
+        // Initialize the columns
+        name.setCellValueFactory(new PropertyValueFactory<>("name"));
+        height.setCellValueFactory(new PropertyValueFactory<>("height"));
+        leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
+        rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
 
-    try {
-      // Load the obstacle data
-      loadObstacleData();
-    } catch (Exception e) {
-      throw new RuntimeException(e);
-    }
-  }
-
-  @FXML
-  void backButtonClicked(ActionEvent event) {
-    System.out.println("back button clicked");
-
-    // Try load the settings scene
-    try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
-      Parent root = loader.load();
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-      stage.setScene(new Scene(root));
-      stage.show();
-    } catch (Exception e) {
-      System.err.println(e.getMessage());
-    }
-  }
-
-  @FXML
-  void addObstacleButtonClicked(ActionEvent event) {
-    System.out.println("add obstacle button clicked");
-
-    try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/addObstacle.fxml"));
-      Parent root = loader.load();
-      var addObstacleControl = (AddObstacleController) loader.getController();
-      addObstacleControl.setObstacleConfigController(this);
-      Stage stage = new Stage();
-      stage.setTitle("Add Obstacle");
-      Scene scene = new Scene(root);
-      //stage.initModality(Modality.APPLICATION_MODAL);
-      //stage.initStyle(StageStyle.TRANSPARENT);
-      //stage.setResizable(false);
-      stage.setScene(scene);
-      stage.show();
-    } catch (Exception e) {
-      System.err.println(e.getMessage());
+        try {
+            // Load the obstacle data
+            loadObstacleData();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
-  }
+    @FXML
+    void backButtonClicked(ActionEvent event) {
+        System.out.println("back button clicked");
 
-  private void loadObstacleData() {
-    obstacleData.clear();
-    obstacleData.addAll(obstacleLst.getObstacleList());
-    obstacleTable.setItems(obstacleData);
-  }
+        // Try load the settings scene
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
 
-  private ObstacleList getObstacleList() throws Exception {
-    return obstacleLst;
-  }
+    @FXML
+    void addObstacleButtonClicked(ActionEvent event) {
+        System.out.println("add obstacle button clicked");
 
-  public void addObstacle(Obstacle obstacle) {
-    obstacleLst.addObstacle(obstacle);
-    obstacleData.add(obstacle);
-    obstacleTable.setItems(obstacleData);
-  }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/addObstacle.fxml"));
+            Parent root = loader.load();
+            var addObstacleControl = (AddObstacleController) loader.getController();
+            addObstacleControl.setObstacleConfigController(this);
+            Stage stage = new Stage();
+            stage.setTitle("Add Obstacle");
+            Scene scene = new Scene(root);
+            //stage.initModality(Modality.APPLICATION_MODAL);
+            //stage.initStyle(StageStyle.TRANSPARENT);
+            //stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
 
-  public void removeObstacle(Obstacle obstacle) {
-    obstacleLst.removeObstacle(obstacle);
-    obstacleData.remove(obstacle);
-    obstacleTable.setItems(obstacleData);
-  }
+    }
+
+    private void loadObstacleData() {
+        obstacleData.clear();
+        obstacleData.addAll(obstacleLst.getObstacleList());
+        obstacleTable.setItems(obstacleData);
+    }
+
+    private ObstacleList getObstacleList() throws Exception {
+        return obstacleLst;
+    }
+
+    public void addObstacle(Obstacle obstacle) {
+        obstacleLst.addObstacle(obstacle);
+        obstacleData.add(obstacle);
+        obstacleTable.setItems(obstacleData);
+    }
+
+    public void removeObstacle(Obstacle obstacle) {
+        obstacleLst.removeObstacle(obstacle);
+        obstacleData.remove(obstacle);
+        obstacleTable.setItems(obstacleData);
+    }
 
 }

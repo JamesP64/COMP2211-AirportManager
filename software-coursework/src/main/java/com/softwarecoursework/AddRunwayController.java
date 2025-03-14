@@ -205,7 +205,7 @@ public class AddRunwayController extends InputForm {
     }
 
     public void setAiportConfigController(AirportConfigController airportConfigController) {
-      this.airportConfigController = airportConfigController;
+        this.airportConfigController = airportConfigController;
     }
 
     @FXML

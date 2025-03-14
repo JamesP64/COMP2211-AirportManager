@@ -92,7 +92,7 @@ public class TopViewController implements Initializable {
         tableBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
         tableBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.6));
 
-        keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.20));
         keyBox.prefHeightProperty().bind(rootContainer.widthProperty().multiply(0.15));
     }
 
@@ -121,26 +121,26 @@ public class TopViewController implements Initializable {
     }
 
     private void loadObstacleDropdown() {
-      obstacleDropdown.getItems().clear();
+        obstacleDropdown.getItems().clear();
 
-      for (Obstacle obstacle : obstacleList.getObstacleList()) {
-        MenuItem item = new MenuItem(obstacle.getName());
+        for (Obstacle obstacle : obstacleList.getObstacleList()) {
+            MenuItem item = new MenuItem(obstacle.getName());
 
-        item.setOnAction(event -> {
-          System.out.println("Selected Obstacle: " + obstacle.getName());
-        });
+            item.setOnAction(event -> {
+                System.out.println("Selected Obstacle: " + obstacle.getName());
+            });
 
-        obstacleDropdown.getItems().add(item);
-      }
+            obstacleDropdown.getItems().add(item);
+        }
     }
 
     private void loadRunwayDropdown() {
-      runwayDropdown.getItems().clear();
+        runwayDropdown.getItems().clear();
     }
 
     @FXML
     void calculateButtonPressed(ActionEvent event) {
-      System.out.println("calculate button pressed");
+        System.out.println("calculate button pressed");
 
     }
 

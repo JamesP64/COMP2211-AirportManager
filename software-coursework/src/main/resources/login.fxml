@@ -11,7 +11,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.LoginController">
+<VBox stylesheets="styles.css" alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.LoginController">
     <children>
         <!-- Title -->
         <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Welcome!" textAlignment="CENTER">
@@ -72,18 +72,18 @@
         </PasswordField>
 
         <!-- Submit -->
-        <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleNextView" style="-fx-background-color: #2C2C2C;" text="Submit" textFill="WHITE">
+        <Button id="button" fx:id="loginButton" mnemonicParsing="false" onAction="#handleNextView" text="Submit">
             <font>
                 <Font name="Inter Regular" size="21.0" />
             </font>
             <maxWidth>Infinity</maxWidth>
             <minWidth>0</minWidth>
-         <VBox.margin>
-            <Insets left="50.0" right="50.0" />
-         </VBox.margin>
+            <VBox.margin>
+                <Insets left="120.0" right="120.0" />
+            </VBox.margin>
         </Button>
     </children>
-   <padding>
-      <Insets left="100.0" right="100.0" />
-   </padding>
+    <padding>
+        <Insets left="200.0" right="200.0" />
+    </padding>
 </VBox>
