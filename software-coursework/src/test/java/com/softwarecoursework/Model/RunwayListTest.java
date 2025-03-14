@@ -17,7 +17,7 @@ class RunwayListTest {
         DirectedRunway rightRunway = new DirectedRunway(27,"R",1200,1400,1300,1100,60,150,250);
 
         System.out.println("Adding it to a runway list...");
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         Runway runway = new Runway("09L/27R",leftRunway,rightRunway);
         runwayList.addRunway(runway);
 
@@ -52,7 +52,7 @@ class RunwayListTest {
         DirectedRunway rightRunway = new DirectedRunway(27,"R",1200,1400,1300,1100,60,150,250);
 
         System.out.println("Adding it to a runway list...");
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         Runway runway = new Runway("09L/27R",leftRunway,rightRunway);
         runwayList.addRunway(runway);
 
@@ -75,7 +75,7 @@ class RunwayListTest {
         System.out.println("Creating a multidirectional runway...");
         DirectedRunway leftRunway = new DirectedRunway(9,"L",1000,1200,1100,900,50,100,200);
         DirectedRunway rightRunway = new DirectedRunway(27,"R",1200,1400,1300,1100,60,150,250);
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         Runway runway = new Runway("09L/27R",leftRunway,rightRunway);
         runwayList.addRunway(runway);
 
@@ -90,7 +90,7 @@ class RunwayListTest {
         //trying to get a runway in an empty runway list
     void getEmptyRunwayList(){
         System.out.println("\n----- getEmptyRunwayList test -----");
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
 
         System.out.println("\nUsing getRunway() to retrieve a runway from an empty list");
         System.out.println("Checking retrieved runway is null");

@@ -28,7 +28,7 @@ public class ValidCalculationBreakdownTest {
                 testRightRunway);
 
         //Runway List
-        RunwayList testRunwayList = new RunwayList();
+        RunwayList testRunwayList = RunwayList.getInstance();
         testRunwayList.addRunway(testRunway);
 
         //Obstacle List

@@ -12,11 +12,6 @@ public class ObstacleList {
   private static ObstacleList instance;
   private final ObservableList<Obstacle> obstacleList;
 
-  //If users want no obstacles at instantiation
-  private ObstacleList() {
-    this.obstacleList = FXCollections.observableArrayList();
-  }
-
   public static ObstacleList getInstance() {
     if (instance == null) {
         try {

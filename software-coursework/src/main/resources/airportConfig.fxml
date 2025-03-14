@@ -6,7 +6,7 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.AirportConfigController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="1086.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.AirportConfigController">
     <children>
         <Text layoutX="310.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Airport Configuration Settings" textAlignment="CENTER" AnchorPane.bottomAnchor="428.470703125" AnchorPane.leftAnchor="310.0" AnchorPane.rightAnchor="259.7607421875" AnchorPane.topAnchor="31.626953125">
             <font>
@@ -46,18 +46,19 @@
             <Button layoutX="10.0" layoutY="44.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="160.0" text="Set Export location" />
          </children>
       </VBox>
-      <TableView layoutX="85.0" layoutY="178.0" prefHeight="300.0" prefWidth="800.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="180.0">
+      <TableView fx:id="airportTV" layoutX="85.0" layoutY="178.0" prefHeight="300.0" prefWidth="969.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="17.0" AnchorPane.topAnchor="180.0">
         <columns>
-            <TableColumn prefWidth="100.0" text="Airport" />
-          <TableColumn prefWidth="100.0" text="Runway Number" />
-          <TableColumn prefWidth="100.0" text="Runway Letter" />
-            <TableColumn prefWidth="75.0" text="TORA (m)" />
-            <TableColumn prefWidth="75.0" text="TODA (m)" />
-            <TableColumn prefWidth="75.0" text="ASDA (m)" />
-            <TableColumn prefWidth="75.0" text="LDA (m)" />
-            <TableColumn prefWidth="150.0" text="Displaced Threshold (m)" />
-            <TableColumn prefWidth="100.0" text="Stopway (m)" />
-            <TableColumn prefWidth="100.0" text="Clearway (m)" />
+            <TableColumn fx:id="airportTC1" minWidth="100.0" prefWidth="-1.0" text="Airport" />
+            <TableColumn fx:id="runwayNameTC" minWidth="100.0" prefWidth="-1.0" text="Runway Name" />
+          <TableColumn fx:id="runwayNoTC" prefWidth="100.0" text="Runway Number" />
+          <TableColumn fx:id="runwayLetterTC" prefWidth="100.0" text="Runway Letter" />
+            <TableColumn fx:id="toraTC" prefWidth="75.0" text="TORA (m)" />
+            <TableColumn fx:id="todaTC" prefWidth="75.0" text="TODA (m)" />
+            <TableColumn fx:id="asdaTC" prefWidth="75.0" text="ASDA (m)" />
+            <TableColumn fx:id="ldaTC" prefWidth="75.0" text="LDA (m)" />
+            <TableColumn fx:id="displacedThreshTC" prefWidth="150.0" text="Displaced Threshold (m)" />
+            <TableColumn fx:id="stopwayTC" prefWidth="100.0" text="Stopway (m)" />
+            <TableColumn fx:id="clearwayTC" prefWidth="100.0" text="Clearway (m)" />
         </columns>
       </TableView>
       <Button layoutX="14.0" layoutY="432.0" mnemonicParsing="false" onAction="#backButtonClicked">

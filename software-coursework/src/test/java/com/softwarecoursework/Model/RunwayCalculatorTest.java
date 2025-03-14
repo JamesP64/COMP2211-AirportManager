@@ -11,7 +11,7 @@ class RunwayCalculatorTest {
         System.out.println("\n----- runwayCalcConst test -----");
 
         System.out.println("Creating a runway list...");
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         System.out.println("Creating an obstacle list...");
         ObstacleList obstacleList = ObstacleList.getInstance();
 
@@ -49,7 +49,7 @@ class RunwayCalculatorTest {
         System.out.println("Creating an obstacle");
         Obstacle obstacle = new Obstacle("obstacle",12,-50,3646);
 
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         ObstacleList obstacleList = ObstacleList.getInstance();
 
         runwayList.addRunway(runway);
@@ -100,7 +100,7 @@ class RunwayCalculatorTest {
         System.out.println("Creating an obstacle");
         Obstacle obstacle = new Obstacle("obstacle",25,2853,500);
 
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         ObstacleList obstacleList = ObstacleList.getInstance();
 
         runwayList.addRunway(runway);
@@ -151,7 +151,7 @@ class RunwayCalculatorTest {
         System.out.println("Creating an obstacle");
         Obstacle obstacle = new Obstacle("obstacle",15,3203,150);
 
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         ObstacleList obstacleList = ObstacleList.getInstance();
 
         System.out.println("\nAdding obstacle to runway...");
@@ -202,7 +202,7 @@ class RunwayCalculatorTest {
         System.out.println("Creating an obstacle");
         Obstacle obstacle = new Obstacle("obstacle",20,3546,50);
 
-        RunwayList runwayList = new RunwayList();
+        RunwayList runwayList = RunwayList.getInstance();
         ObstacleList obstacleList = ObstacleList.getInstance();
 
         System.out.println("\nAdding obstacle to runway...");

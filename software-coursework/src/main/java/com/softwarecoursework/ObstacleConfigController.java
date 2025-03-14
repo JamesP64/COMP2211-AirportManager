@@ -45,6 +45,23 @@ public class ObstacleConfigController implements Initializable {
   private ObstacleList obstacleLst = ObstacleList.getInstance();
 
 
+  @Override
+  public void initialize(URL url, ResourceBundle resourceBundle) {
+    System.out.println("Obstacle Configuration Initialized");
+    // Initialize the columns
+    name.setCellValueFactory(new PropertyValueFactory<>("name"));
+    height.setCellValueFactory(new PropertyValueFactory<>("height"));
+    leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
+    rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
+
+    try {
+      // Load the obstacle data
+      loadObstacleData();
+    } catch (Exception e) {
+      throw new RuntimeException(e);
+    }
+  }
+
   @FXML
   void backButtonClicked(ActionEvent event) {
     System.out.println("back button clicked");
@@ -82,23 +99,6 @@ public class ObstacleConfigController implements Initializable {
       System.err.println(e.getMessage());
     }
 
-  }
-
-  @Override
-  public void initialize(URL url, ResourceBundle resourceBundle) {
-    System.out.println("ewfhuowoefhewfehjoi");
-    // Initialize the columns
-    name.setCellValueFactory(new PropertyValueFactory<>("name"));
-    height.setCellValueFactory(new PropertyValueFactory<>("height"));
-    leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
-    rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
-
-    try {
-      // Load the obstacle data
-      loadObstacleData();
-    } catch (Exception e) {
-      throw new RuntimeException(e);
-    }
   }
 
   private void loadObstacleData() throws Exception {

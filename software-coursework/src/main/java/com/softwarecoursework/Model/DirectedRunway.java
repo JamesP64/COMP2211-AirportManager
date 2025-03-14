@@ -1,8 +1,15 @@
 package com.softwarecoursework.Model;
 
+import javafx.beans.binding.BooleanExpression;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+
 // This class holds the information about a directed runway which makes up the two direction in a single physical runway
-public class DirectedRunway 
+public class DirectedRunway
 {
+    private final StringProperty runwayName = new SimpleStringProperty();
     private int runwayNum; // Number which indicates the degree of heading direction from north for the runway
     private String runwayLet; // A letter which indicates position in case of parallel runways
 
@@ -53,7 +60,7 @@ public class DirectedRunway
 
     // Get the runway number
     public int getRunwayNum() { return runwayNum; }
-    
+
     // Get the runway letter
     public String getRunwayLet() { return runwayLet; }
 
@@ -115,6 +122,52 @@ public class DirectedRunway
       this.redLda = redLda;
     }
 
+  public String getRunwayName() {
+    return runwayName.get();
+  }
 
+  public void setRunwayName(String runwayName) {
+    this.runwayName.set(runwayName);
+  }
+
+  public StringProperty runwayNameProperty() {
+    return runwayName;
+  }
+
+  public IntegerProperty runwayNumProperty() {
+    return new SimpleIntegerProperty(runwayNum);
+  }
+
+  public StringProperty runwayLetProperty() {
+    return new SimpleStringProperty(runwayLet);
+  }
+
+  public IntegerProperty toraProperty() {
+    return new SimpleIntegerProperty(tora);
+  }
+
+  public IntegerProperty todaProperty() {
+    return new SimpleIntegerProperty(toda);
+  }
+
+  public IntegerProperty asdaProperty() {
+    return new SimpleIntegerProperty(asda);
+  }
+
+  public IntegerProperty ldaProperty() {
+    return new SimpleIntegerProperty(lda);
+  }
+
+  public IntegerProperty displaceThreshProperty() {
+    return new SimpleIntegerProperty(displaceThresh);
+  }
+
+  public IntegerProperty stopwayProperty() {
+    return new SimpleIntegerProperty(stopway);
+  }
+
+  public IntegerProperty clearwayProperty() {
+    return new SimpleIntegerProperty(clearway);
+  }
 
 }

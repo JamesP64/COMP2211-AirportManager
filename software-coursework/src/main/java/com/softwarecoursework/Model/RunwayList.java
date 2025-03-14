@@ -2,23 +2,40 @@ package com.softwarecoursework.Model;
 
 import java.util.ArrayList;
 import java.util.List;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 // This class stores the runways into a List so that users are able to select different runways
 public class RunwayList {
-  private final List<Runway> runways;
 
-  public RunwayList(){
-    runways = new ArrayList<Runway>();
+  private static RunwayList instance;
+  private final ObservableList<Runway> runwayList;
+
+  public static RunwayList getInstance() {
+    if (instance == null){
+      try {
+        instance = new RunwayList(new ArrayList<>(List.of(
+            new Runway("check",new DirectedRunway(9,"L",123,123,123,123,123,123,123), new DirectedRunway(27,"R",345,345,345,345,345,345,345))
+        )));
+      } catch (Exception e) {
+        throw new RuntimeException(e);
+      }
+    }
+    return instance;
+  }
+
+  public RunwayList(List<Runway> runwayList) {
+    this.runwayList = FXCollections.observableArrayList(runwayList);
   }
 
   public void addRunway(Runway runway){
-    runways.add(runway);
+    runwayList.add(runway);
   }
   public List<Runway> getRunways() {
-    return runways;
+    return runwayList;
   }
   public Runway getRunway(String runwayName) {
-    for (Runway runway : runways) {
+    for (Runway runway : runwayList) {
       if (runway.getName().equals(runwayName)) {
         return runway;
       }
@@ -27,7 +44,7 @@ public class RunwayList {
   }
 
   public boolean isEmpty() {
-      return runways.isEmpty();
+      return runwayList.isEmpty();
   }
 
 }
