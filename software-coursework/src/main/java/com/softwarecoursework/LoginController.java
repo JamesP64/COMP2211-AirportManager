@@ -38,7 +38,7 @@ public class LoginController
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
-            stage.setTitle("Runway Management System - Login");
+            stage.setTitle("Runway Management System");
             Scene scene = new Scene(root, 1100, 700);
 
             stage.setScene(scene);
