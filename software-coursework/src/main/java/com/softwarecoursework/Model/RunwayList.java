@@ -15,7 +15,7 @@ public class RunwayList {
     if (instance == null){
       try {
         instance = new RunwayList(new ArrayList<>(List.of(
-            new Runway("check",new DirectedRunway(9,"L",123,123,123,123,123,123,123), new DirectedRunway(27,"R",345,345,345,345,345,345,345))
+            new Runway("Test",new DirectedRunway(9,"L",123,123,123,123,123,123,123), new DirectedRunway(27,"R",345,345,345,345,345,345,345))
         )));
       } catch (Exception e) {
         throw new RuntimeException(e);
@@ -47,4 +47,7 @@ public class RunwayList {
       return runwayList.isEmpty();
   }
 
+  public void removeRunway(Runway runway) {
+    runwayList.remove(runway);
+  }
 }

@@ -48,6 +48,7 @@ public class AddRunwayController extends InputForm {
     // The text field for the clearway of each runway
     @FXML
     private TextField clearwayField1, clearwayField2;
+    private AirportConfigController airportConfigController;
 
 
     /*
@@ -195,11 +196,16 @@ public class AddRunwayController extends InputForm {
             DirectedRunway runway1 = new DirectedRunway(num1, letText1, tora1, toda1, asda1, lda1, displaceThresh1, stopway1, clearway1);
             DirectedRunway runway2 = new DirectedRunway(num2, letText2, tora2, toda2, asda2, lda2, displaceThresh2, stopway2, clearway2);
             Runway runway = new Runway(numText1 + letText1 + " & " + numText2 + letText2, runway1, runway2);
+            airportConfigController.addRunway(runway);
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
 
         closeWindow(event);
+    }
+
+    public void setAiportConfigController(AirportConfigController airportConfigController) {
+      this.airportConfigController = airportConfigController;
     }
 
     @FXML

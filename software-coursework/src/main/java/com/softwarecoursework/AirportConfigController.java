@@ -49,6 +49,8 @@ public class AirportConfigController implements Initializable {
   private TableColumn<DirectedRunway, Integer> clearwayTC;
 
   private RunwayList runwayLst = RunwayList.getInstance();
+  // Flatten the data
+  ObservableList<DirectedRunway> flattenedData = FXCollections.observableArrayList();
 
   @Override
   public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -66,21 +68,7 @@ public class AirportConfigController implements Initializable {
     stopwayTC.setCellValueFactory(cellData -> cellData.getValue().stopwayProperty().asObject());
     clearwayTC.setCellValueFactory(cellData -> cellData.getValue().clearwayProperty().asObject());
 
-    // Flatten the data
-    ObservableList<DirectedRunway> flattenedData = FXCollections.observableArrayList();
-    for (Runway runway : runwayLst.getRunways()) {
-      // Add left runway
-      DirectedRunway left = runway.getLeftRunway();
-      left.setRunwayName(runway.getName() + " (Left)");
-      flattenedData.add(left);
-
-      // Add right runway
-      DirectedRunway right = runway.getRightRunway();
-      right.setRunwayName(runway.getName() + " (Right)");
-      flattenedData.add(right);
-    }
-    // Populate the table with the flattened data
-    airportTV.setItems(flattenedData);
+    loadRunwayData();
   }
 
   @FXML
@@ -106,6 +94,8 @@ public class AirportConfigController implements Initializable {
     try {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("/addRunway.fxml"));
       Parent root = loader.load();
+      var addRunwayControl = (AddRunwayController) loader.getController();
+      addRunwayControl.setAiportConfigController(this);
       Stage stage = new Stage();
       stage.setTitle("Add Obstacle");
       Scene scene = new Scene(root);
@@ -119,4 +109,35 @@ public class AirportConfigController implements Initializable {
     }
   }
 
+  private void loadRunwayData(){
+    flattenedData.clear();
+    for (Runway runway : runwayLst.getRunways()) {
+      // Add left runway
+      DirectedRunway left = runway.getLeftRunway();
+      left.setRunwayName(runway.getName() + " (Left)");
+      flattenedData.add(left);
+
+      // Add right runway
+      DirectedRunway right = runway.getRightRunway();
+      right.setRunwayName(runway.getName() + " (Right)");
+      flattenedData.add(right);
+    }
+    // Populate the table with the flattened data
+    airportTV.setItems(flattenedData);
+  }
+
+  public void addRunway(Runway runway) {
+    runwayLst.addRunway(runway);
+    flattenedData.add(runway.getLeftRunway());
+    flattenedData.add(runway.getRightRunway());
+    airportTV.setItems(flattenedData);
+
+  }
+
+  public void removeRunway(Runway runway) {
+    runwayLst.removeRunway(runway);
+    flattenedData.remove(runway.getLeftRunway());
+    flattenedData.remove(runway.getRightRunway());
+    airportTV.setItems(flattenedData);
+  }
 }

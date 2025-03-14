@@ -101,7 +101,7 @@ public class ObstacleConfigController implements Initializable {
 
   }
 
-  private void loadObstacleData() throws Exception {
+  private void loadObstacleData() {
     obstacleData.clear();
     obstacleData.addAll(obstacleLst.getObstacleList());
     obstacleTable.setItems(obstacleData);
