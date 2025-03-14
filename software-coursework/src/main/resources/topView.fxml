@@ -18,14 +18,14 @@
             </font>
         </Text>
 
-        <HBox alignment="CENTER">
+        <HBox alignment="CENTER" spacing="5">
             <!-- Runway-->
             <ImageView fx:id="runwayImageView">
                 <Image url="@Images/fullRunway.png" />
             </ImageView>
 
             <!-- Buttons and Key -->
-            <VBox fx:id="keyBox" >
+            <VBox fx:id="keyBox" spacing="5">
                 <!-- Settings button -->
                 <Button prefWidth="Infinity" id="button" onAction="#settingsButtonClicked" text="Settings" />
 
@@ -42,38 +42,48 @@
                     </Text>
 
                     <!-- Keys -->
-                    <HBox>
-                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8332d9" height="11.0" width="11.0" />
-                        <Text text="Runway Area">
-                            <font>
-                                <Font size="10.0" />
-                            </font>
-                        </Text>
-                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#3424E6" height="11.0" width="11.0" />
-                        <Text text="Cleared and Graded Area">
-                            <font>
-                                <Font size="10.0" />
-                            </font>
-                        </Text>
-                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B7B7B7" height="11.0" width="11.0" />
-                        <Text text="Runway">
-                            <font>
-                                <Font size="10.0" />
-                            </font>
-                        </Text>
-                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#BF7F7F" height="11.0" width="11.0" />
-                        <Text text="Displaced Threshold">
-                            <font>
-                                <Font size="10.0" />
-                            </font>
-                        </Text>
-                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#EFEB7B" height="11.0" width="11.0" />
-                        <Text text="Obstacle">
-                            <font>
-                                <Font size="10.0" />
-                            </font>
-                        </Text>
-                    </HBox>
+                    <VBox>
+                        <HBox>
+                            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8332d9" height="11.0" width="11.0" />
+                            <Text text="Runway Area">
+                                <font>
+                                    <Font size="10.0" />
+                                </font>
+                            </Text>
+                        </HBox>
+                        <HBox>
+                            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#3424E6" height="11.0" width="11.0" />
+                            <Text text="Cleared and Graded Area">
+                                <font>
+                                    <Font size="10.0" />
+                                </font>
+                            </Text>
+                        </HBox>
+                        <HBox>
+                            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B7B7B7" height="11.0" width="11.0" />
+                            <Text text="Runway">
+                                <font>
+                                    <Font size="10.0" />
+                                </font>
+                            </Text>
+                        </HBox>
+                        <HBox>
+                            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#BF7F7F" height="11.0" width="11.0" />
+                            <Text text="Displaced Threshold">
+                                <font>
+                                    <Font size="10.0" />
+                                </font>
+                            </Text>
+                        </HBox>
+                        <HBox>
+                            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#EFEB7B" height="11.0" width="11.0" />
+                            <Text text="Obstacle">
+                                <font>
+                                    <Font size="10.0" />
+                                </font>
+                            </Text>
+                        </HBox>
+                    </VBox>
                 </VBox>
             </VBox>
         </HBox>
@@ -127,7 +137,7 @@
                             <MenuItem text="Obstacle 2" />
                         </items>
                     </MenuButton>
-                    <Button fx:id="calculateButton" onAction="#calculateButtonPressed" text="Calculate" />
+                    <Button fx:id="calculateButton" id="calculateButton" onAction="#calculateButtonPressed" text="Calculate" />
                 </children>
             </VBox>
 
@@ -187,10 +197,9 @@
                 </children>
             </VBox>
         </HBox>
-
     </children>
 
     <padding>
-        <Insets left="50.0" right="50.0" bottom="10" />
+        <Insets left="20.0" right="20.0" bottom="10" />
     </padding>
 </VBox>

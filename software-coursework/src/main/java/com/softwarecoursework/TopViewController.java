@@ -154,13 +154,16 @@ public class TopViewController implements Initializable {
         System.out.println("settingsButtonClicked");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
-            Parent topView = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(topView));
+            Parent root = loader.load();
 
-            //CSS Stylesheet
-            topView.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+            stage.setTitle("Runway Management System - Settings");
+            Scene scene = new Scene(root, 1100, 700);
 
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());

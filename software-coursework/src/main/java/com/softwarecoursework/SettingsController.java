@@ -1,14 +1,44 @@
 package com.softwarecoursework;
 
+import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.text.Text;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class SettingsController {
+
+    @FXML private VBox rootContainer;
+    @FXML private Text compassTitle;
+    @FXML private Text title;
+    @FXML private Text compassDescription;
+    @FXML private ImageView toggleImage;
+
+    public void initialize() {
+        title.styleProperty().bind(
+                Bindings.concat("-fx-font-size: ", rootContainer.widthProperty().divide(15).asString(), ";")
+        );
+
+        compassTitle.styleProperty().bind(
+                Bindings.concat("-fx-font-size: ", rootContainer.widthProperty().divide(25).asString(), ";")
+        );
+
+        compassDescription.styleProperty().bind(
+                Bindings.concat("-fx-font-size: ", rootContainer.widthProperty().divide(45).asString(), ";")
+        );
+
+        toggleImage.fitWidthProperty().bind(rootContainer.widthProperty().divide(5));
+        toggleImage.fitHeightProperty().bind(rootContainer.heightProperty().divide(10));
+    }
 
     // Back button is clicked so return to top view
     @FXML
@@ -18,9 +48,16 @@ public class SettingsController {
         // Try load the top view scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/topView.fxml"));
-            Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
+            Parent root = loader.load();
+
+            stage.setTitle("Runway Management System");
+            Scene scene = new Scene(root, 1100, 700);
+
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());

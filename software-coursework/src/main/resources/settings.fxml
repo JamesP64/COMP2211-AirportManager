@@ -10,60 +10,71 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="com.softwarecoursework.SettingsController">
+<!-- Main VBox -->
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+<VBox stylesheets="styles.css" fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.SettingsController">
     <children>
-        <Text layoutX="208.0" layoutY="73.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Settings" textAlignment="CENTER">
+        <!-- Title -->
+        <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
             <font>
-                <Font name="Inter Regular" size="47.0" />
+                <Font name="Inter Regular" size="60.0" />
             </font>
-            <stroke>
-                <LinearGradient endX="1.0" endY="1.0">
-                    <stops>
-                        <Stop>
-                            <color>
-                                <Color />
-                            </color>
-                        </Stop>
-                        <Stop offset="1.0">
-                            <color>
-                                <Color red="1.0" green="1.0" blue="1.0" />
-                            </color>
-                        </Stop>
-                    </stops>
-                </LinearGradient>
-            </stroke>
         </Text>
-        <Button layoutX="98.0" layoutY="103.0" mnemonicParsing="false" onAction="#airportSettingButtonClicked" prefHeight="78.0" prefWidth="404.0" style="-fx-background-color: #2C2C2C;" text="Airport Configuration Settings" textFill="WHITE">
+
+        <!-- Airport Settings Button -->
+        <Button mnemonicParsing="false" onAction="#airportSettingButtonClicked" prefHeight="120.0" prefWidth="700.0" style="-fx-background-color: #2C2C2C;" text="Airport Configuration Settings" textFill="WHITE">
             <font>
                 <Font name="Inter Regular" size="21.0" />
             </font>
         </Button>
-      <Button layoutX="98.0" layoutY="191.0" mnemonicParsing="false" onAction="#obstacleSettingsButtonClicked" prefHeight="78.0" prefWidth="404.0" style="-fx-background-color: #2C2C2C;" text="Obstacle Configuration Settings" textFill="WHITE">
-         <font>
-            <Font name="Inter Regular" size="21.0" />
-         </font>
-      </Button>
-      <ImageView fitHeight="40.0" fitWidth="71.0" layoutX="427.0" layoutY="286.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@Images/togglableTrue.png" />
-         </image></ImageView>
-      <Text layoutX="109.0" layoutY="313.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Compass Auto-Rotation">
-         <font>
-            <Font name="Inter Regular" size="20.0" />
-         </font>
-      </Text>
-      <Text fill="#00000097" fontSmoothingType="LCD" layoutX="109.0" layoutY="338.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Automatically rotate the runway strip to match it’s compass heading" wrappingWidth="317.80963134765625">
-         <font>
-            <Font name="Inter Regular" size="12.0" />
-         </font>
-      </Text>
-      <Button layoutX="14.0" layoutY="333.0" mnemonicParsing="false" onAction="#backButtonClicked">
-         <graphic>
-            <ImageView fitHeight="40.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@Images/backButton.png" />
-               </image>
-            </ImageView>
-         </graphic></Button>
+
+        <!-- Obstacle Settings Button -->
+        <Button mnemonicParsing="false" onAction="#obstacleSettingsButtonClicked" prefHeight="120.0" prefWidth="700.0" style="-fx-background-color: #2C2C2C;" text="Obstacle Configuration Settings" textFill="WHITE">
+            <font>
+                <Font name="Inter Regular" size="21.0" />
+            </font>
+        </Button>
+
+        <HBox alignment="CENTER">
+            <!-- Compass Text -->
+            <VBox>
+                <Text fx:id="compassTitle" strokeType="OUTSIDE" strokeWidth="0.0" text="Compass Auto-Rotation">
+                    <font>
+                        <Font name="Inter Regular" size="30.0" />
+                    </font>
+                </Text>
+                <Text fx:id="compassDescription" fill="#00000097" fontSmoothingType="LCD" layoutX="109.0" layoutY="338.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Automatically rotate the runway strip to match it’s compass heading" wrappingWidth="317.80963134765625">
+                    <font>
+                        <Font name="Inter Regular" size="20.0" />
+                    </font>
+                </Text>
+            </VBox>
+
+            <!-- Toggle -->
+            <ImageView fx:id="toggleImage" fitHeight="80.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@Images/togglableTrue.png" />
+                </image></ImageView>
+        </HBox>
+
+
+        <!-- Back button -->
+        <HBox alignment="BOTTOM_LEFT">
+            <Button mnemonicParsing="false" onAction="#backButtonClicked">
+                <graphic>
+                    <ImageView fitHeight="40.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@Images/backButton.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+        </HBox>
     </children>
-</AnchorPane>
+
+    <padding>
+        <Insets left="20.0" right="20.0" bottom="10"/>
+    </padding>
+</VBox>
