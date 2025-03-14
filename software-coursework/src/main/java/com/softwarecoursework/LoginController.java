@@ -35,11 +35,16 @@ public class LoginController
             errorAlert.showAndWait();
         } else {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/topView.fxml"));
-            Parent topView = loader.load();
-
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Parent root = loader.load();
 
-            stage.setScene(new Scene(topView));
+            stage.setTitle("Runway Management System - Login");
+            Scene scene = new Scene(root, 1100, 700);
+
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
             stage.show();
             }
     }

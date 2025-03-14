@@ -42,7 +42,7 @@ public class Main extends Application{
       Parent root = loader.load();
 
       primaryStage.setTitle("Runway Management System - Login");
-      Scene scene = new Scene(root, 600, 400);
+      Scene scene = new Scene(root, 1100, 700);
 
       primaryStage.setScene(scene);
       primaryStage.setMinWidth(400);
