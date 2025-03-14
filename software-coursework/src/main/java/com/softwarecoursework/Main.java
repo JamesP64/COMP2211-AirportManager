@@ -42,9 +42,14 @@ public class Main extends Application{
       Parent root = loader.load();
 
       primaryStage.setTitle("Runway Management System - Login");
-      primaryStage.setScene(new Scene(root, 600, 400));
+      Scene scene = new Scene(root, 600, 400);
+
+      primaryStage.setScene(scene);
+      primaryStage.setMinWidth(400);
+      primaryStage.setMinHeight(300);
+      primaryStage.setResizable(true);
       primaryStage.show();
-    }
+  }
 }
 /*
 private static void addpredefinedlist(ObstacleList predefinedobstacleList) throws Exception {
