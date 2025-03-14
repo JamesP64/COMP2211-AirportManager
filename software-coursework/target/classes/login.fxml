@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.paint.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox alignment="CENTER" spacing="20.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.LoginController" padding="20, 20, 20, 20">
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.LoginController">
     <children>
         <!-- Title -->
         <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Welcome!" textAlignment="CENTER">
@@ -52,24 +58,32 @@
         </Text>
 
         <!-- Username -->
-        <TextField promptText="Username" fx:id="usernameField">
+        <TextField fx:id="usernameField" promptText="Username">
             <font>
                 <Font name="Inter Regular" size="22.0" />
             </font>
         </TextField>
 
         <!-- Password -->
-        <PasswordField layoutX="190.0" layoutY="234.0" prefHeight="57.0" prefWidth="219.0" promptText="Password" fx:id="passwordField">
+        <PasswordField fx:id="passwordField" layoutX="190.0" layoutY="234.0" prefHeight="57.0" prefWidth="219.0" promptText="Password">
             <font>
                 <Font name="Inter Regular" size="22.0" />
             </font>
         </PasswordField>
 
         <!-- Submit -->
-        <Button mnemonicParsing="false" style="-fx-background-color: #2C2C2C;" text="Submit" textFill="WHITE" fx:id="loginButton" onAction="#handleNextView">
+        <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleNextView" style="-fx-background-color: #2C2C2C;" text="Submit" textFill="WHITE">
             <font>
                 <Font name="Inter Regular" size="21.0" />
             </font>
+            <maxWidth>Infinity</maxWidth>
+            <minWidth>0</minWidth>
+         <VBox.margin>
+            <Insets left="50.0" right="50.0" />
+         </VBox.margin>
         </Button>
     </children>
+   <padding>
+      <Insets left="100.0" right="100.0" />
+   </padding>
 </VBox>

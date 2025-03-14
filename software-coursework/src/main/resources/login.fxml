@@ -84,6 +84,6 @@
         </Button>
     </children>
    <padding>
-      <Insets left="50.0" right="50.0" />
+      <Insets left="100.0" right="100.0" />
    </padding>
 </VBox>
