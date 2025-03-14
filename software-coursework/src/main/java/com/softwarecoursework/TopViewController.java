@@ -92,7 +92,7 @@ public class TopViewController implements Initializable {
         tableBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
         tableBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.6));
 
-        keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.20));
         keyBox.prefHeightProperty().bind(rootContainer.widthProperty().multiply(0.15));
     }
 

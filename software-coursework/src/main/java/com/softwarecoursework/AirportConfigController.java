@@ -5,6 +5,8 @@ import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayList;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -17,12 +19,16 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+
+import javax.print.attribute.HashAttributeSet;
 
 public class AirportConfigController implements Initializable {
 
 
-
+  //For the Table
   @FXML
   private TableView<DirectedRunway> airportTV;
   @FXML
@@ -48,6 +54,13 @@ public class AirportConfigController implements Initializable {
   @FXML
   private TableColumn<DirectedRunway, Integer> clearwayTC;
 
+  //For the UI Design
+  @FXML private VBox rootContainer;
+  @FXML private Text title;
+  @FXML private VBox backButton;
+  @FXML private VBox addRunwayButton;
+
+
   private RunwayList runwayLst = RunwayList.getInstance();
   // Flatten the data
   ObservableList<DirectedRunway> flattenedData = FXCollections.observableArrayList();
@@ -58,15 +71,46 @@ public class AirportConfigController implements Initializable {
 
     // Initialize the columns
     runwayNameTC.setCellValueFactory(cellData -> cellData.getValue().runwayNameProperty());
+    runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     runwayNoTC.setCellValueFactory(cellData -> cellData.getValue().runwayNumProperty().asObject());
+    runwayNoTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     runwayLetterTC.setCellValueFactory(cellData -> cellData.getValue().runwayLetProperty());
+    runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     toraTC.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asObject());
+    toraTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     todaTC.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asObject());
+    todaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     asdaTC.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asObject());
+    asdaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     ldaTC.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asObject());
+    ldaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     displacedThreshTC.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asObject());
+    displacedThreshTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     stopwayTC.setCellValueFactory(cellData -> cellData.getValue().stopwayProperty().asObject());
+    stopwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     clearwayTC.setCellValueFactory(cellData -> cellData.getValue().clearwayProperty().asObject());
+    clearwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
+
+    //UI Design
+      title.styleProperty().bind(
+              Bindings.concat("-fx-font-size: ", rootContainer.widthProperty().divide(23).asString(), ";")
+      );
+
+      backButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+      backButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
+
+      addRunwayButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
+      addRunwayButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
     loadRunwayData();
   }
@@ -77,11 +121,18 @@ public class AirportConfigController implements Initializable {
 
     // Try load the settings scene
     try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
-      Parent root = loader.load();
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-      stage.setScene(new Scene(root));
-      stage.show();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Parent root = loader.load();
+
+        stage.setTitle("Runway Management System - Settings");
+        Scene scene = new Scene(root, 1100, 700);
+
+        stage.setScene(scene);
+        stage.setMinWidth(400);
+        stage.setMinHeight(300);
+        stage.setResizable(true);
+        stage.show();
     } catch (Exception e) {
       System.err.println(e.getMessage());
     }
