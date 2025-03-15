@@ -65,6 +65,9 @@ public class TopViewController implements Initializable {
     private VBox dropdownBox;
 
     @FXML
+    private VBox dropdownBox2;
+
+    @FXML
     private VBox breakdownBox;
 
     @FXML
@@ -73,6 +76,12 @@ public class TopViewController implements Initializable {
     @FXML
     private VBox keyBox;
 
+    @FXML
+    private VBox topRightBox;
+
+    @FXML
+    private VBox buttonsContainer;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle)
@@ -80,20 +89,29 @@ public class TopViewController implements Initializable {
         loadObstacleDropdown();
         setupOriginalValuesTable();
 
-        runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.8));
-        runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
+        runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
+        runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
+
+        topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
+        topRightBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
+
+        buttonsContainer.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.2));
+        buttonsContainer.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.2));
 
         dropdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
-        dropdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
+        dropdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
+
+        dropdownBox2.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        dropdownBox2.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
 
         breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
-        breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.25));
+        breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.4));
 
-        tableBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
-        tableBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.6));
+        //tableBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.5));
+        //tableBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
 
-        keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.20));
-        keyBox.prefHeightProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        //keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.50));
+        //keyBox.prefHeightProperty().bind(rootContainer.widthProperty().multiply(0.50));
     }
 
     private void setupOriginalValuesTable()
