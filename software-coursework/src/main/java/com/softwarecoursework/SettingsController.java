@@ -96,9 +96,16 @@ public class SettingsController {
         // Try load the obstacle settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/obstacleConfig.fxml"));
-            Parent topView = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(topView));
+            Parent root = loader.load();
+
+            stage.setTitle("Runway Management System - Obstacle Configuration");
+            Scene scene = new Scene(root, 1100, 700);
+
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
