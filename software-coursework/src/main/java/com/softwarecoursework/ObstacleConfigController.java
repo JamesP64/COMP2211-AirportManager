@@ -6,6 +6,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -18,6 +20,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -44,22 +48,41 @@ public class ObstacleConfigController implements Initializable {
 
     private ObstacleList obstacleLst = ObstacleList.getInstance();
 
+    //For the UI Design
+    @FXML private VBox rootContainer;
+    @FXML private Text title;
+    @FXML private VBox backButton;
+    @FXML private VBox addObstacleButton;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Obstacle Configuration Initialized");
         // Initialize the columns
         name.setCellValueFactory(new PropertyValueFactory<>("name"));
-        height.setCellValueFactory(new PropertyValueFactory<>("height"));
-        leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
-        rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
+        name.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
 
-        try {
-            // Load the obstacle data
-            loadObstacleData();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        height.setCellValueFactory(new PropertyValueFactory<>("height"));
+        height.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
+
+        leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
+        leftThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
+
+        rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
+        rightThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
+
+        //UI Design
+        title.styleProperty().bind(
+                Bindings.concat("-fx-font-size: ", rootContainer.widthProperty().divide(23).asString(), ";")
+        );
+
+        backButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        backButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
+
+        addObstacleButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
+        addObstacleButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
+
+        loadObstacleData();
     }
 
     @FXML
@@ -69,9 +92,16 @@ public class ObstacleConfigController implements Initializable {
         // Try load the settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
-            Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
+            Parent root = loader.load();
+
+            stage.setTitle("Runway Management System - Settings");
+            Scene scene = new Scene(root, 1100, 700);
+
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
