@@ -21,11 +21,11 @@ public class LoginController
     private TextField usernameField;
     @FXML
     private PasswordField passwordField;
-
-    private CalculationBreakdown towardsBreakdown;
-
     @FXML
     private TopViewController topViewController;
+
+    private CalculationBreakdown towardsBreakdown;
+    private CalculationBreakdown awayBreakdown;
 
     @FXML
     private void handleNextView(ActionEvent event) throws IOException {
@@ -41,11 +41,9 @@ public class LoginController
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/topView.fxml"));
             Parent root = loader.load();
 
-            // Get the controller AFTER loading the FXML
             topViewController = loader.getController();
 
-            // Now set the towardsBreakdown
-            topViewController.setTowardsBreakdown(towardsBreakdown);
+            topViewController.setBreakdowns(towardsBreakdown,awayBreakdown);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -63,6 +61,10 @@ public class LoginController
 
     public void setTowardsBreakdown(CalculationBreakdown towardsBreakdown){
         this.towardsBreakdown = towardsBreakdown;
+    }
+
+    public void setAwayBreakdown(CalculationBreakdown awayBreakdown){
+        this.awayBreakdown = awayBreakdown;
     }
 
     private boolean authenticate(String username, String password)

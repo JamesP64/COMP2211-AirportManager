@@ -67,6 +67,7 @@ public class Main extends Application{
       Parent root = loader.load();
 
       LoginController loginController = loader.getController();
+      loginController.setAwayBreakdown(awayBreakdown);
       loginController.setTowardsBreakdown(towardsBreakdown);
 
       primaryStage.setTitle("Runway Management System - Login");
