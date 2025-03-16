@@ -1,5 +1,6 @@
 package com.softwarecoursework;
 
+import com.softwarecoursework.Model.CalculationBreakdown;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -20,8 +21,11 @@ public class LoginController
     private TextField usernameField;
     @FXML
     private PasswordField passwordField;
+
+    private CalculationBreakdown towardsBreakdown;
+
     @FXML
-    private Button loginButton;
+    private TopViewController topViewController;
 
     @FXML
     private void handleNextView(ActionEvent event) throws IOException {
@@ -35,8 +39,15 @@ public class LoginController
             errorAlert.showAndWait();
         } else {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/topView.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
+
+            // Get the controller AFTER loading the FXML
+            topViewController = loader.getController();
+
+            // Now set the towardsBreakdown
+            topViewController.setTowardsBreakdown(towardsBreakdown);
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
             stage.setTitle("Runway Management System");
             Scene scene = new Scene(root, 1100, 700);
@@ -46,7 +57,12 @@ public class LoginController
             stage.setMinHeight(300);
             stage.setResizable(true);
             stage.show();
-            }
+        }
+    }
+
+
+    public void setTowardsBreakdown(CalculationBreakdown towardsBreakdown){
+        this.towardsBreakdown = towardsBreakdown;
     }
 
     private boolean authenticate(String username, String password)

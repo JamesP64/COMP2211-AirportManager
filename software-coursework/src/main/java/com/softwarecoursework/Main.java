@@ -1,11 +1,10 @@
 package com.softwarecoursework;
 
 import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.ObstacleList;
-import com.softwarecoursework.Model.RunwayCalculator;
-import com.softwarecoursework.Model.RunwayList;
+import com.softwarecoursework.Model.*;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -38,8 +37,37 @@ public class Main extends Application{
 
 
   public void start(Stage primaryStage) throws Exception {
+
+      // Directed runways based on example calculations at heathrow
+      DirectedRunway R09 = new DirectedRunway(9, "R", 3660, 3660, 3660, 3353, 307, 0, 0);
+      DirectedRunway L27 = new DirectedRunway(27, "L", 3660, 3660, 3660, 3660, 0, 0, 0);
+      DirectedRunway L09 = new DirectedRunway(9, "L", 3902, 3902, 3902, 3595, 306, 0, 0);
+      DirectedRunway R27 = new DirectedRunway(27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
+
+      // Scenario 1
+      Runway scenario1 = new Runway("L09/R27", L09, R27);
+      Obstacle obstacle1 = new Obstacle("plane", 12, -50, 3646);
+
+      List<Runway> scenario1RunwayList = new ArrayList<>();
+      scenario1RunwayList.add(scenario1);
+      RunwayList scenario1List = new RunwayList(scenario1RunwayList);
+
+      List<Obstacle> obstacle1ObstacleList = new ArrayList<>();
+      obstacle1ObstacleList.add(obstacle1);
+      ObstacleList obstacle1List = new ObstacleList(obstacle1ObstacleList);
+
+      RunwayCalculator runwayCalculator = new RunwayCalculator(scenario1List,obstacle1List);
+
+      runwayCalculator.recalculateValues(scenario1, obstacle1);
+
+      CalculationBreakdown awayBreakdown = runwayCalculator.getAwayBreakdown();
+      CalculationBreakdown towardsBreakdown = runwayCalculator.getTowardsBreakdown();
+
       FXMLLoader loader = new FXMLLoader(getClass().getResource("/login.fxml"));
       Parent root = loader.load();
+
+      LoginController loginController = loader.getController();
+      loginController.setTowardsBreakdown(towardsBreakdown);
 
       primaryStage.setTitle("Runway Management System - Login");
       Scene scene = new Scene(root, 1100, 700);
