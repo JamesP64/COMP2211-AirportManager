@@ -46,6 +46,7 @@ public class TopViewController implements Initializable {
     private VBox buttonsContainer;
 
     private ObstacleList obstacleList = ObstacleList.getInstance();
+    private RunwayList runwayList = RunwayList.getInstance();
 
     //Original Values Table
     @FXML
@@ -175,6 +176,8 @@ public class TopViewController implements Initializable {
 
     private void loadRunwayDropdown() {
         runwayDropdown.getItems().clear();
+
+
     }
 
     @FXML
