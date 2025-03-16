@@ -1,6 +1,7 @@
 package com.softwarecoursework;
 
 import com.softwarecoursework.Model.CalculationBreakdown;
+import com.softwarecoursework.Model.RunwayCalculator;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +27,7 @@ public class LoginController
 
     private CalculationBreakdown towardsBreakdown;
     private CalculationBreakdown awayBreakdown;
+    private RunwayCalculator calculator;
 
     @FXML
     private void handleNextView(ActionEvent event) throws IOException {
@@ -43,7 +45,7 @@ public class LoginController
 
             topViewController = loader.getController();
 
-            topViewController.setBreakdowns(towardsBreakdown,awayBreakdown);
+            topViewController.setCalculator(calculator);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -65,6 +67,10 @@ public class LoginController
 
     public void setAwayBreakdown(CalculationBreakdown awayBreakdown){
         this.awayBreakdown = awayBreakdown;
+    }
+
+    public void setCalculator(RunwayCalculator calculator){
+        this.calculator = calculator;
     }
 
     private boolean authenticate(String username, String password)

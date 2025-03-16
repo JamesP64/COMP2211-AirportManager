@@ -195,7 +195,7 @@ public class RunwayCalculator extends Observable {
     //return new DirectedRunway(runway.getRunwayNum(), runway.getRunwayLet(), newTora, newToda, newAsda, runway.getLDA(), runway.getDisplacedThreshold(), runway.getStopway(), runway.getClearway());
   }
 
-  // Calculate thre reduced TORA, TODA and ASDA for Take-Off Away from the obstacle
+  // Calculate the reduced TORA, TODA and ASDA for Take-Off Away from the obstacle
   public void calcTakeOffAway(DirectedRunway runway, int distFromThreshold, Obstacle obstacle)
       throws Exception {
     // Calculate new values
