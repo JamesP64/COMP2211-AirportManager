@@ -1,9 +1,6 @@
 package com.softwarecoursework;
 
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.ObstacleList;
-import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.Model.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -40,6 +37,7 @@ public class TopViewController implements Initializable {
 
     private ObstacleList obstacleList = ObstacleList.getInstance();
 
+    //Original Values Table
     @FXML
     private TableView<DirectedRunway> originalValuesTable;
     @FXML
@@ -54,6 +52,22 @@ public class TopViewController implements Initializable {
     private TableColumn<DirectedRunway, String> colLDA;
     @FXML
     private TableColumn<DirectedRunway, String> colDisplacedThreshold;
+
+    //Recalculated Values Table
+    @FXML
+    private TableView<DirectedRunway> recalcValuesTable;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColRunwayDesignator;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColTORA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColTODA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColASDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColLDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
     @FXML
     private ImageView runwayImageView;
@@ -81,6 +95,8 @@ public class TopViewController implements Initializable {
 
     @FXML
     private VBox buttonsContainer;
+
+    private CalculationBreakdown towardsBreakdown;
 
 
     @Override
@@ -136,6 +152,31 @@ public class TopViewController implements Initializable {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private void setupRecalculatedValuesTable(CalculationBreakdown _towardsBreakdown)
+    {
+        if (_towardsBreakdown != null) {
+            rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+            rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
+            rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
+            rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
+            rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
+            rColDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
+
+            recalcValuesTable.getItems().addAll(towardsBreakdown.getRunway());
+        } else {
+            System.err.println("CalculationBreakdown is null");
+        }
+    }
+
+    public void setTowardsBreakdown(CalculationBreakdown towardsBreakdown){
+        this.towardsBreakdown = towardsBreakdown;
+        setupRecalculatedValuesTable(towardsBreakdown);
+    }
+
+    public CalculationBreakdown getTowardsBreakdown() {
+        return towardsBreakdown;
     }
 
     private void loadObstacleDropdown() {

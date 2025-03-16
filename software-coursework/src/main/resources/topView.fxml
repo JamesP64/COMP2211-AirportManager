@@ -202,14 +202,14 @@
             <!-- Recalculated Values -->
             <VBox>
                 <Text text="Recalculated Values" />
-                <TableView>
+                <TableView fx:id="recalcValuesTable" >
                     <columns>
-                        <TableColumn text="Runway Designator" />
-                        <TableColumn text="TORA (m)" />
-                        <TableColumn text="TODA (m)" />
-                        <TableColumn text="ASDA (m)" />
-                        <TableColumn text="LDA (m)" />
-                        <TableColumn text="Displaced Threshold (m)" />
+                        <TableColumn fx:id="rColRunwayDesignator" text="Runway Designator" />
+                        <TableColumn fx:id="rColTORA" text="TORA (m)" />
+                        <TableColumn fx:id="rColTODA" text="TODA (m)" />
+                        <TableColumn fx:id="rColASDA" text="ASDA (m)" />
+                        <TableColumn fx:id="rColLDA" text="LDA (m)" />
+                        <TableColumn fx:id="rColDisplacedThreshold" text="Displaced Threshold (m)" />
                     </columns>
                 </TableView>
             </VBox>
