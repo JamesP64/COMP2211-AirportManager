@@ -16,9 +16,11 @@ import javafx.scene.control.TableView;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.control.TableColumn.SortType;
 
 import java.awt.*;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 
@@ -77,15 +79,13 @@ public class TopViewController implements Initializable {
     @FXML
     private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
-    private CalculationBreakdown towardsBreakdown;
-    private CalculationBreakdown awayBreakdown;
+    private RunwayCalculator calculator;
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle)
     {
         loadObstacleDropdown();
-        setupOriginalValuesTable();
 
         runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
         runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
@@ -106,9 +106,7 @@ public class TopViewController implements Initializable {
         breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.4));
     }
 
-    private void setupOriginalValuesTable()
-    {
-        //Put values into the table
+    private void setupOriginalValuesTable() {
         colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
         colTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
         colTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
@@ -116,40 +114,49 @@ public class TopViewController implements Initializable {
         colLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
         colDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
 
-        //Add runways to table
-        //Just an example, needs to be from xml data
-        try {
-            DirectedRunway leftRunway = new DirectedRunway(9, "L", 2500, 2600, 2550, 2400, 50, 100, 150);
-            DirectedRunway rightRunway = new DirectedRunway(27, "R", 2500, 2600, 2550, 2400, 50, 100, 150);
+        RunwayList runwayList = calculator.getRunways();
+        List<Runway> runwayPrimitiveList = runwayList.getRunways();
 
-            Runway sampleRunway = new Runway("09L/27R", leftRunway, rightRunway);
+        originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
-            originalValuesTable.getItems().addAll(sampleRunway.getLeftRunway(), sampleRunway.getRightRunway());
-        } catch (Exception e) {
-            e.printStackTrace();
+        for (Runway runway : runwayPrimitiveList) {
+            originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
         }
+
+        colRunwayDesignator.setSortType(SortType.ASCENDING);
+        originalValuesTable.getSortOrder().add(colRunwayDesignator);
+        originalValuesTable.sort();
     }
 
-    private void setupRecalculatedValuesTable()
-    {
+    private void setupRecalculatedValuesTable() {
         rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
-        rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
-        rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
-        rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
-        rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
+        rColTORA.setCellValueFactory(cellData -> cellData.getValue().todaPropertyReduced().asString());
+        rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaPropertyReduced().asString());
+        rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaPropertyReduced().asString());
+        rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaPropertyReduced().asString());
         rColDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
 
-        recalcValuesTable.getItems().addAll(towardsBreakdown.getRunway(), awayBreakdown.getRunway());
+        Obstacle obstacle = calculator.getObstacles().getObstacleList().get(0);
+
+        RunwayList runwayList = calculator.getRunways();
+        List<Runway> runwayPrimitiveList = runwayList.getRunways();
+
+        recalcValuesTable.getItems().clear(); // Clear the table before adding new items
+
+        for (Runway runway : runwayPrimitiveList) {
+            calculator.recalculateValues(runway, obstacle); // Recalculate before adding
+            recalcValuesTable.getItems().addAll(calculator.getTowardsBreakdown().getRunway(), calculator.getAwayBreakdown().getRunway());
+        }
+
+        colRunwayDesignator.setSortType(SortType.ASCENDING);
+        recalcValuesTable.getSortOrder().add(rColRunwayDesignator);
+        recalcValuesTable.sort();
     }
 
-    public void setBreakdowns(CalculationBreakdown towardsBreakdown, CalculationBreakdown awayBreakdown){
-        this.towardsBreakdown = towardsBreakdown;
-        this.awayBreakdown = awayBreakdown;
+    public void setCalculator(RunwayCalculator calculator) {
+        this.calculator = calculator;
         setupRecalculatedValuesTable();
-    }
-
-    public CalculationBreakdown getTowardsBreakdown() {
-        return towardsBreakdown;
+        setupOriginalValuesTable();
     }
 
     private void loadObstacleDropdown() {

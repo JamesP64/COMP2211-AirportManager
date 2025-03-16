@@ -157,6 +157,22 @@ public class DirectedRunway
     return new SimpleIntegerProperty(lda);
   }
 
+    public IntegerProperty toraPropertyReduced() {
+        return new SimpleIntegerProperty(redTora);
+    }
+
+    public IntegerProperty todaPropertyReduced() {
+        return new SimpleIntegerProperty(redToda);
+    }
+
+    public IntegerProperty asdaPropertyReduced() {
+        return new SimpleIntegerProperty(redAsda);
+    }
+
+    public IntegerProperty ldaPropertyReduced() {
+        return new SimpleIntegerProperty(redLda);
+    }
+
   public IntegerProperty displaceThreshProperty() {
     return new SimpleIntegerProperty(displaceThresh);
   }
