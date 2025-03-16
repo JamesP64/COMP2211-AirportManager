@@ -25,15 +25,23 @@ import java.util.ResourceBundle;
 public class TopViewController implements Initializable {
 
     @FXML
-    private MenuButton viewDropdown;
-    @FXML
-    private MenuButton aiportDropdown;
-    @FXML
     private MenuButton runwayDropdown;
     @FXML
     private MenuButton obstacleDropdown;
     @FXML
-    private MenuButton parameterDropdown;
+    private ImageView runwayImageView;
+    @FXML
+    private VBox rootContainer;
+    @FXML
+    private VBox dropdownBox;
+    @FXML
+    private VBox dropdownBox2;
+    @FXML
+    private VBox breakdownBox;
+    @FXML
+    private VBox topRightBox;
+    @FXML
+    private VBox buttonsContainer;
 
     private ObstacleList obstacleList = ObstacleList.getInstance();
 
@@ -69,34 +77,8 @@ public class TopViewController implements Initializable {
     @FXML
     private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
-    @FXML
-    private ImageView runwayImageView;
-
-    @FXML
-    private VBox rootContainer;
-
-    @FXML
-    private VBox dropdownBox;
-
-    @FXML
-    private VBox dropdownBox2;
-
-    @FXML
-    private VBox breakdownBox;
-
-    @FXML
-    private VBox tableBox;
-
-    @FXML
-    private VBox keyBox;
-
-    @FXML
-    private VBox topRightBox;
-
-    @FXML
-    private VBox buttonsContainer;
-
     private CalculationBreakdown towardsBreakdown;
+    private CalculationBreakdown awayBreakdown;
 
 
     @Override
@@ -122,12 +104,6 @@ public class TopViewController implements Initializable {
 
         breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
         breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.4));
-
-        //tableBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.5));
-        //tableBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
-
-        //keyBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.50));
-        //keyBox.prefHeightProperty().bind(rootContainer.widthProperty().multiply(0.50));
     }
 
     private void setupOriginalValuesTable()
@@ -154,25 +130,22 @@ public class TopViewController implements Initializable {
         }
     }
 
-    private void setupRecalculatedValuesTable(CalculationBreakdown _towardsBreakdown)
+    private void setupRecalculatedValuesTable()
     {
-        if (_towardsBreakdown != null) {
-            rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
-            rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
-            rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
-            rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
-            rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
-            rColDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
+        rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+        rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
+        rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
+        rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
+        rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
+        rColDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
 
-            recalcValuesTable.getItems().addAll(towardsBreakdown.getRunway());
-        } else {
-            System.err.println("CalculationBreakdown is null");
-        }
+        recalcValuesTable.getItems().addAll(towardsBreakdown.getRunway(), awayBreakdown.getRunway());
     }
 
-    public void setTowardsBreakdown(CalculationBreakdown towardsBreakdown){
+    public void setBreakdowns(CalculationBreakdown towardsBreakdown, CalculationBreakdown awayBreakdown){
         this.towardsBreakdown = towardsBreakdown;
-        setupRecalculatedValuesTable(towardsBreakdown);
+        this.awayBreakdown = awayBreakdown;
+        setupRecalculatedValuesTable();
     }
 
     public CalculationBreakdown getTowardsBreakdown() {
