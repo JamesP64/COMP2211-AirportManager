@@ -44,6 +44,7 @@ public class Main extends Application{
       DirectedRunway L09 = new DirectedRunway(9, "L", 3902, 3902, 3902, 3595, 306, 0, 0);
       DirectedRunway R27 = new DirectedRunway(27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
 
+      /*
       // Scenario 1
       Runway runway1 = new Runway("R09/L27", R09, L27);
       Runway runway2 = new Runway("L09/R27", L09, R27);
@@ -52,13 +53,14 @@ public class Main extends Application{
 
       List<Runway> scenario1RunwayPrimitiveList = new ArrayList<>();
       scenario1RunwayPrimitiveList.add(runway1);
-      scenario1RunwayPrimitiveList.add(runway2);
+      scenario1RunwayPrimitiveList.add(runway2); */
 
-      RunwayList scenario1RunwayList = new RunwayList(scenario1RunwayPrimitiveList);
+      RunwayList scenario1RunwayList = RunwayList.getInstance();
 
+/*
       List<Obstacle> scenario1ObstaclePrimitiveList = new ArrayList<>();
-      scenario1ObstaclePrimitiveList.add(obstacle1);
-      ObstacleList obstacle1List = new ObstacleList(scenario1ObstaclePrimitiveList);
+      scenario1ObstaclePrimitiveList.add(obstacle1); */
+      ObstacleList obstacle1List = ObstacleList.getInstance();
 
       RunwayCalculator runwayCalculator = new RunwayCalculator(scenario1RunwayList,obstacle1List);
 
