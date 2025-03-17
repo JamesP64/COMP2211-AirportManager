@@ -167,7 +167,7 @@ public class ImportExportUtils {
         Element rightElem = (Element) elem.getElementsByTagName("RightRunway").item(0);
         DirectedRunway right = parseDirectedRunway(rightElem);
         
-        return new Runway(name, left, right);
+        return new Runway(name, left, right); //TODO: will need to change so that xml file can accept airportname and also export an airport name
     }
 
     
@@ -184,7 +184,7 @@ public class ImportExportUtils {
         int stopway = Integer.parseInt(getTextContent(elem, "stopway"));
         int clearway = Integer.parseInt(getTextContent(elem, "clearway"));
         
-        return new DirectedRunway(num, let, tora, toda, asda, lda, displace, stopway, clearway);
+        return new DirectedRunway("test",num+let,num, let, tora, toda, asda, lda, displace, stopway, clearway);
     }
 
     

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
@@ -7,8 +8,8 @@
 <?import javafx.scene.text.*?>
 
 <!-- Main VBox -->
-<?import javafx.geometry.Insets?>
-<VBox stylesheets="styles.css" fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.TopViewController">
+
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0" stylesheets="styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.TopViewController">
     <children>
         <!-- Title -->
         <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
@@ -83,13 +84,13 @@
 
                     <VBox fx:id="buttonsContainer" spacing="5">
                         <!-- Settings button -->
-                        <Button prefWidth="Infinity" id="button" onAction="#settingsButtonClicked" text="Settings" />
+                        <Button id="button" onAction="#settingsButtonClicked" prefWidth="Infinity" text="Settings" />
 
                         <!-- Help button -->
-                        <Button prefWidth="Infinity" id="button" onAction="#helpButtonClicked" text="Help" />
+                        <Button id="button" onAction="#helpButtonClicked" prefWidth="Infinity" text="Help" />
 
                         <!-- Calculate button -->
-                        <Button prefWidth="Infinity" id="calculateButton" onAction="#calculateButtonPressed" text="Calculate" />
+                        <Button id="calculateButton" onAction="#calculateButtonPressed" prefWidth="Infinity" text="Calculate" />
                     </VBox>
                 </HBox>
 
@@ -118,19 +119,19 @@
                             </TextArea>
                         </children>
                         <padding>
-                            <Insets left="10.0" right="10.0" bottom="10"/>
+                            <Insets bottom="10" left="10.0" right="10.0" />
                         </padding>
                     </VBox>
 
                     <!-- Dropdowns -->
-                    <HBox style="-fx-background-color: #D9D9D9" spacing="10">
+                    <HBox spacing="10" style="-fx-background-color: #D9D9D9">
                         <VBox fx:id="dropdownBox">
                             <Text text="Select View" underline="true">
                                 <font>
                                     <Font size="13.0" />
                                 </font>
                             </Text>
-                            <MenuButton fx:id="viewDropdown" text="Select View" underline="true" prefWidth="Infinity">
+                            <MenuButton fx:id="viewDropdown" prefWidth="Infinity" text="Select View" underline="true">
                                 <items>
                                     <MenuItem text="Top-Down View" />
                                     <MenuItem text="Side View" />
@@ -141,12 +142,7 @@
                                     <Font size="13.0" />
                                 </font>
                             </Text>
-                            <MenuButton fx:id="airportDropdown" text="Select Airport" prefWidth="Infinity">
-                                <items>
-                                    <MenuItem text="Airport 1" />
-                                    <MenuItem text="Airport 2" />
-                                </items>
-                            </MenuButton>
+                            <MenuButton fx:id="airportDropdown" prefWidth="Infinity" text="Select Airport" />
                         </VBox>
 
                         <VBox fx:id="dropdownBox2">
@@ -155,7 +151,7 @@
                                     <Font size="13.0" />
                                 </font>
                             </Text>
-                            <MenuButton fx:id="runwayDropdown" text="Select Runway" prefWidth="Infinity">
+                            <MenuButton fx:id="runwayDropdown" prefWidth="Infinity" text="Select Runway">
                                 <items>
                                     <MenuItem text="Runway 1" />
                                     <MenuItem text="Runway 2" />
@@ -166,7 +162,7 @@
                                     <Font size="13.0" />
                                 </font>
                             </Text>
-                            <MenuButton fx:id="obstacleDropdown" text="Select Obstacle" prefWidth="Infinity">
+                            <MenuButton fx:id="obstacleDropdown" prefWidth="Infinity" text="Select Obstacle">
                                 <items>
                                     <MenuItem text="Obstacle 1" />
                                     <MenuItem text="Obstacle 2" />
@@ -202,7 +198,7 @@
             <!-- Recalculated Values -->
             <VBox>
                 <Text text="Recalculated Values" />
-                <TableView fx:id="recalcValuesTable" >
+                <TableView fx:id="recalcValuesTable">
                     <columns>
                         <TableColumn fx:id="rColRunwayDesignator" text="Runway Designator" />
                         <TableColumn fx:id="rColTORA" text="TORA (m)" />
@@ -217,6 +213,6 @@
     </children>
 
     <padding>
-        <Insets left="10.0" right="10.0" bottom="10" />
+        <Insets bottom="10" left="10.0" right="10.0" />
     </padding>
 </VBox>

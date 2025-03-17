@@ -156,12 +156,12 @@ model.printComparison(runway,obstacle);
       // Ensure left and right runway are in correct order
       if (runwayLetter.equals("L")) {
         model.getRunways().addRunway(new Runway(runwayName,
-            new DirectedRunway(runwayNum, runwayLetter, tora1, toda1, asda1, lda1, displaceThreshold1, stopwayNum1, clearway1),
-            new DirectedRunway(runwayNum2, runwayLetter2, tora2, toda2, asda2, lda2, displaceThreshold2, stopwayNum2, clearway2)));
+            new DirectedRunway("test",runwayNum+runwayLetter,runwayNum, runwayLetter, tora1, toda1, asda1, lda1, displaceThreshold1, stopwayNum1, clearway1),
+            new DirectedRunway("test",runwayNum2+runwayLetter2,runwayNum2, runwayLetter2, tora2, toda2, asda2, lda2, displaceThreshold2, stopwayNum2, clearway2)));
       } else {
         model.getRunways().addRunway(new Runway(runwayName,
-            new DirectedRunway(runwayNum2, runwayLetter2, tora2, toda2, asda2, lda2, displaceThreshold2, stopwayNum2, clearway2),
-            new DirectedRunway(runwayNum, runwayLetter, tora1, toda1, asda1, lda1, displaceThreshold1, stopwayNum1, clearway1)));
+            new DirectedRunway("test",runwayNum2+runwayLetter2,runwayNum2, runwayLetter2, tora2, toda2, asda2, lda2, displaceThreshold2, stopwayNum2, clearway2),
+            new DirectedRunway("test",runwayNum+runwayLetter,runwayNum, runwayLetter, tora1, toda1, asda1, lda1, displaceThreshold1, stopwayNum1, clearway1)));
       }
 
       System.out.println("Added runway " + runwayName);

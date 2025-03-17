@@ -30,7 +30,7 @@ public class AirportConfigController implements Initializable {
   @FXML
   private TableView<DirectedRunway> airportTV;
   @FXML
-  private TableColumn<Runway, String> airportTC;
+  private TableColumn<DirectedRunway, String> airportTC;
   @FXML
   private TableColumn<DirectedRunway, String> runwayNameTC;
   @FXML
@@ -67,6 +67,9 @@ public class AirportConfigController implements Initializable {
     System.out.println("Airport Configuration Settings Initialized");
 
     // Initialize the columns
+    airportTC.setCellValueFactory(cellData -> cellData.getValue().airportNameProperty());
+    airportTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+
     runwayNameTC.setCellValueFactory(cellData -> cellData.getValue().runwayNameProperty());
     runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
 
@@ -158,16 +161,17 @@ public class AirportConfigController implements Initializable {
   }
 
   private void loadRunwayData() {
+    System.out.println("Loading runway data");
     flattenedData.clear();
     for (Runway runway : runwayLst.getRunways()) {
       // Add left runway
       DirectedRunway left = runway.getLeftRunway();
-      left.setRunwayName(runway.getName() + " (Left)");
+      left.setRunwayName(runway.getLeftRunway().getRunwayNum() + runway.getLeftRunway().getRunwayLet());
       flattenedData.add(left);
 
       // Add right runway
       DirectedRunway right = runway.getRightRunway();
-      right.setRunwayName(runway.getName() + " (Right)");
+      right.setRunwayName(runway.getRightRunway().getRunwayNum() + runway.getRightRunway().getRunwayLet());
       flattenedData.add(right);
     }
     // Populate the table with the flattened data
@@ -178,11 +182,11 @@ public class AirportConfigController implements Initializable {
     runwayLst.addRunway(runway);
     // add left runway to list of all runways
     DirectedRunway left = runway.getLeftRunway();
-    left.setRunwayName(runway.getName() + " (Left)");
+    left.setRunwayName(runway.getLeftRunway().getRunwayNum() + runway.getLeftRunway().getRunwayLet());
     flattenedData.add(left);
     // Add right runway to list of all runways
     DirectedRunway right = runway.getRightRunway();
-    right.setRunwayName(runway.getName() + " (Right)");
+    right.setRunwayName(runway.getRightRunway().getRunwayNum() + runway.getRightRunway().getRunwayLet());
     flattenedData.add(right);
     // display runways
     airportTV.setItems(flattenedData);

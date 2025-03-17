@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<?import javafx.geometry.Insets?>
-<VBox stylesheets="styles.css" fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.AirportConfigController">
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" stylesheets="styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.AirportConfigController">
     <!-- Title -->
     <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Airport Configuration Settings" textAlignment="CENTER">
         <font>
@@ -39,7 +39,7 @@
     <!-- Table -->
     <TableView fx:id="airportTV" prefHeight="1300.0" prefWidth="969.0">
         <columns>
-            <TableColumn fx:id="airportTC1" text="Airport" />
+            <TableColumn fx:id="airportTC" text="Airport" />
             <TableColumn fx:id="runwayNameTC" text="Runway Name" />
             <TableColumn fx:id="runwayNoTC" text="Runway Number" />
             <TableColumn fx:id="runwayLetterTC" text="Runway Letter" />
@@ -76,6 +76,6 @@
 
 
     <padding>
-        <Insets left="20.0" right="20.0" bottom="10"/>
+        <Insets bottom="10" left="20.0" right="20.0" />
     </padding>
 </VBox>

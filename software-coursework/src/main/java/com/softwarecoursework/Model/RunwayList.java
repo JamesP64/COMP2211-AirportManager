@@ -15,7 +15,7 @@ public class RunwayList {
     if (instance == null){
       try {
         instance = new RunwayList(new ArrayList<>(List.of(
-            new Runway("Test",new DirectedRunway(9,"L",123,123,123,123,123,123,123), new DirectedRunway(27,"R",345,345,345,345,345,345,345))
+            new Runway("Test",new DirectedRunway("test","9L",9,"L",123,123,123,123,123,123,123), new DirectedRunway("test","27R",27,"R",345,345,345,345,345,345,345))
         )));
       } catch (Exception e) {
         throw new RuntimeException(e);
@@ -49,5 +49,16 @@ public class RunwayList {
 
   public void removeRunway(Runway runway) {
     runwayList.remove(runway);
+  }
+
+  public ArrayList<String> getAirportList() {
+    ArrayList<String> airportList = new ArrayList<>();
+    for (Runway runway : runwayList) {
+      String airportName = (runway.getLeftRunway().getAirportName());
+      if (!airportList.contains(airportName)) {
+        airportList.add(airportName);
+      }
+    }
+    return airportList;
   }
 }
