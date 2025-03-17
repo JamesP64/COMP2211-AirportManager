@@ -17,17 +17,14 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
+import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableColumn.SortType;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.control.ComboBox;
 
 
 public class TopViewController implements Initializable {
@@ -104,6 +101,14 @@ public class TopViewController implements Initializable {
   private TableColumn<DirectedRunway, String> rColLDA;
   @FXML
   private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
+
+  //change view dropdown box
+  @FXML
+  private ComboBox<String> viewSelector;
+  @FXML
+  private ImageView runwayView;
+
+  private final String topView ="/fullRunway";
 
   private RunwayCalculator calculator;
   private Runway selectedRunway = null; //Selected runway from dropdown
@@ -374,6 +379,24 @@ public class TopViewController implements Initializable {
     }
 
 
+  }
+
+  //change runway view
+  void runwayViewBox() {
+    viewSelector.getItems().addAll("/fullRunway.png");
+    viewSelector.getSelectionModel().selectFirst();
+    viewSelector.getSelectionModel().selectedIndexProperty().addListener((observableValue, oldValue, newValue) -> {
+      switch (newValue){
+        case "Top view":
+          runwayView.setImage(new Image(topView));
+          break;
+        case "side View":
+          runwayView.setImage(new Image(sideView));
+          break;
+      }
+    });
+
+    runwayView.setImage(new Image(topView));
   }
 
 
