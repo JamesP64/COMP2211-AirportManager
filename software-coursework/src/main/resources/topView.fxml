@@ -106,13 +106,13 @@
                             </Text>
                             <MenuButton fx:id="parameterDropdown" text="Select Parameter">
                                 <items>
-                                    <MenuItem text="TORA" />
-                                    <MenuItem text="TODA" />
-                                    <MenuItem text="ASDA" />
-                                    <MenuItem text="LDA" />
+                                    <MenuItem fx:id="toraMI" onAction="#toraMIAction" text="TORA" />
+                                    <MenuItem fx:id="todaMI" onAction="#todaMIAction" text="TODA" />
+                                    <MenuItem fx:id="asdaMI" onAction="#asdaMIAction" text="ASDA" />
+                                    <MenuItem fx:id="ldaMI" onAction="#ldaMIAction" text="LDA" />
                                 </items>
                             </MenuButton>
-                            <TextArea editable="false" wrapText="true">
+                            <TextArea fx:id="breakdownTA" editable="false" wrapText="true">
                                 <font>
                                     <Font size="11.0" />
                                 </font>
@@ -148,7 +148,7 @@
                         <VBox fx:id="dropdownBox2">
                             <Text text="Select Runway" underline="true">
                                 <font>
-                                    <Font size="13.0" />
+                                      <Font size="13.0" />
                                 </font>
                             </Text>
                             <MenuButton fx:id="runwayDropdown" prefWidth="Infinity" text="Select Runway">

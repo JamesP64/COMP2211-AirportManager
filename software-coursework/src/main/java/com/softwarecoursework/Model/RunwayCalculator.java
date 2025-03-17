@@ -28,6 +28,16 @@ public class RunwayCalculator extends Observable {
     return obstacles;
   }
 
+  public void resetValues(Runway runway) {
+    Obstacle noObstacle = null;
+    try {
+      noObstacle = new Obstacle("none",0,0,0);
+    } catch (Exception e) {
+      throw new RuntimeException(e);
+    }
+    recalculateValues(runway, noObstacle);
+  }
+
   // Upon re-declaration, recalculate TODA, TORA, ASDA and LDA in both direction of the runway
   public void recalculateValues(Runway runway, Obstacle obstacle) {
     // Determine which situation we're in by threshold distances
