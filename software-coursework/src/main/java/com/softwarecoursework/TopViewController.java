@@ -395,7 +395,6 @@ public class TopViewController implements Initializable {
           break;
       }
     });
-
     runwayView.setImage(new Image(topView));
   }
 
