@@ -51,34 +51,9 @@ public class AddRunwayController extends InputForm {
     private AirportConfigController airportConfigController;
 
 
-    /*
-    @FXML
-    private TextField runwayNameField;
-
-    @FXML
-    private TextField todaField;
-
-    @FXML
-    private TextField toraField;
-
-    @FXML
-    private TextField asdaField;
-
-    @FXML
-    private TextField ldaField;
-     */
-
     @FXML
     void addButtonClicked(ActionEvent event) {
 
-        // Get text field inputs
-        /*
-        String name = runwayNameField.getText();
-        String todaText = todaField.getText();
-        String toraText = toraField.getText();
-        String asdaText = asdaField.getText();
-        String ldaText = ldaField.getText();
-         */
 
         String airportName = airportNameField.getText();
         String numText1 = numField1.getText();
@@ -101,56 +76,121 @@ public class AddRunwayController extends InputForm {
         String clearwayText2 = clearwayField2.getText();
 
 
-        // Check it has a valid name
-        /*
-        if (name.trim().isEmpty()) {
-            showAlert("Error: Name can't be empty!");
-            return;
-        }
-         */
-
-        // Check the toda is a positive integer
-        /*
-        if (!isPosInt(todaText)) {
-            showAlert("Error: TODA must be a positive integer!");
-            return;
-        }
-
-        // Check the tora is a positive integer
-        if (!isPosInt(toraText)) {
-            showAlert("Error: TORA must be a positive integer!");
-            return;
-        }
-
-        // Check the asda is a positive integer
-        if (!isPosInt(asdaText)) {
-            showAlert("Error: ASDA must be a positive integer!");
-            return;
-        }
-
-        // Check the lda is a positive integer
-        if (!isPosInt(ldaText)) {
-            showAlert("Error: LDA must be a positive integer!");
-            return;
-        }
-         */
-
         // Check if airport has a valid name
         if (airportName.trim().isEmpty()) {
             showAlert("Error: Airport name can't be empty!");
             return;
         }
 
-        // Check THE REST OF THE THINGS (ILL DO LATER - PASCAL)
+        // Check if runway 1 has number from 1 to 36
+        if (!isDirNum(numText1)) {
+            showAlert("Error: Runway 1 number has to be between 1 and 36!");
+            return;
+        }
+
+        // Check if runway 2 has number from 1 to 36
+        if (!isDirNum(numText2)) {
+            showAlert("Error: Runway 2 number has to be between 1 and 36!");
+            return;
+        }
+
+        // Check if runway 1 has a letter that is L, C or R
+        if (!(letText1.equals("L") || letText1.equals("C") || letText1.equals("R"))) {
+            showAlert("Error: Runway 1 letter has to be left, right or centre!");
+            return;
+        }
+
+        // Check if runway 2 has a letter that is L, C or R
+        if (!(letText2.equals("L") || letText2.equals("C") || letText2.equals("R"))) {
+            showAlert("Error: Runway 2 letter has to be left, right or centre!");
+            return;
+        }
+
+        // Check if runway 1 has TORA that is positive integer
+        if (!isPosInt(toraText1)) {
+            showAlert("Error: Runway 1 TORA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 2 has TORA that is positive integer
+        if (!isPosInt(toraText2)) {
+            showAlert("Error: Runway 2 TORA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 1 has TODA that is positive integer
+        if (!isPosInt(todaText1)) {
+            showAlert("Error: Runway 1 TODA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 2 has TODA that is positive integer
+        if (!isPosInt(todaText2)) {
+            showAlert("Erorr: Runway 2 TODA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 1 has ASDA that is positive integer
+        if (!isPosInt(asdaText1)) {
+            showAlert("Error: Runway 1 ASDA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 2 has ASDA that is positive integer
+        if (!isPosInt(asdaText2)) {
+            showAlert("Error: Runway 2 ASDA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 1 has LDA that is positive integer
+        if (!isPosInt(ldaText1)) {
+            showAlert("Error: Runway 1 LDA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 2 has LDA that is positive integer
+        if (!isPosInt(ldaText2)) {
+            showAlert("Error: Runway 2 LDA needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 1 has an integer displaced threshold
+        if (!isInt(displaceThreshText1)) {
+            showAlert("Error: Runway 1 displaced threshold needs to be an integer!");
+            return;
+        }
+
+        // Check if runway 2 has an integer displaced threshold
+        if (!isInt(displaceThreshText2)) {
+            showAlert("Error: Runway 2 displaced threshold needs to be an integer!");
+            return;
+        }
+
+        // Check if runway 1 stopway is positive integer
+        if (!isPosInt(stopwayText1)) {
+            showAlert("Error: Runway 1 stopway needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 2 stopway is a positive integer
+        if (!isPosInt(stopwayText2)) {
+            showAlert("Error: Runway 2 stopway needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 1 clearway is a positive integer
+        if (!isPosInt(clearwayText1)) {
+            showAlert("Error: Runway 1 clearway needs to be a positive integer!");
+            return;
+        }
+
+        // Check if runway 2 clearway is a positive integer
+        if (!isPosInt(clearwayText2)) {
+            showAlert("Error: Runway 2 clearway needs to be a positive integer!");
+            return;
+        }
 
         // Convert to valid inputs
-        /*
-        int toda = Integer.parseInt(todaText);
-        int tora = Integer.parseInt(toraText);
-        int asda = Integer.parseInt(asdaText);
-        int lda = Integer.parseInt(ldaText);
-         */
-
         int num1 = Integer.parseInt(numText1);
         int num2 = Integer.parseInt(numText2);
         int tora1 = Integer.parseInt(toraText1);
@@ -168,9 +208,12 @@ public class AddRunwayController extends InputForm {
         int clearway1 = Integer.parseInt(clearwayText1);
         int clearway2 = Integer.parseInt(clearwayText2);
 
+        // Check num1 and num2 are opposite
+        if ((num1 + 18) % 36 == num2) {
+            showAlert("Error: Runway 1 and 2 must be heading in the opposite direction!");
+            return;
+        }
 
-
-        //System.out.println("Runway Name: " + name + "\n" + "TODA: " + toda + "\n" + "TORA: " + tora + "\n" + "ASDA: " + asda + "\n" + "LDA: " + lda);
 
         System.out.println("airportName: " + airportName);
         System.out.println("Runway 1: " + "\n" + "Runway Number: " + num1 + "\n"
@@ -184,13 +227,7 @@ public class AddRunwayController extends InputForm {
                 + "Displaced Threshold: " + displaceThresh2 + "\n" + "Stopway: " + stopway2 + "\n"
                 + "Clearway: " + clearway2);
 
-        /*
-        try {
-            DirectedRunway runway = new DirectedRunway(999, name, tora, toda, asda, lda, 999, 999, 999);
-        } catch (Exception e){
-            System.err.println(e.getMessage());
-        }
-         */
+
 
         try {
             DirectedRunway runway1 = new DirectedRunway(airportName,num1+letText1,num1, letText1, tora1, toda1, asda1, lda1, displaceThresh1, stopway1, clearway1);
@@ -211,6 +248,16 @@ public class AddRunwayController extends InputForm {
     @FXML
     void cancelButtonClicked(ActionEvent event) {
         closeWindow(event);
+    }
+
+    // Returns true if the text is an integer from 1 to 36
+    protected boolean isDirNum(String str) {
+        try {
+            int val = Integer.parseInt(str);
+            return val >= 1 && val <= 36;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
 }

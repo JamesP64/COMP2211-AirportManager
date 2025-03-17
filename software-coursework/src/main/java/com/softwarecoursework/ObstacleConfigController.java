@@ -122,7 +122,7 @@ public class ObstacleConfigController implements Initializable {
             Scene scene = new Scene(root);
             //stage.initModality(Modality.APPLICATION_MODAL);
             //stage.initStyle(StageStyle.TRANSPARENT);
-            //stage.setResizable(false);
+            stage.setResizable(false);
             stage.setScene(scene);
             stage.show();
         } catch (Exception e) {

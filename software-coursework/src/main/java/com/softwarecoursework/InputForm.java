@@ -27,7 +27,7 @@ public class InputForm {
     protected boolean isPosInt(String str) {
         try {
             int val = Integer.parseInt(str);
-            return val > 0;
+            return val >= 0;
         } catch (NumberFormatException e) {
             return false;
         }

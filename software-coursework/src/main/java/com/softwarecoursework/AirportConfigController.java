@@ -148,11 +148,11 @@ public class AirportConfigController implements Initializable {
       var addRunwayControl = (AddRunwayController) loader.getController();
       addRunwayControl.setAiportConfigController(this);
       Stage stage = new Stage();
-      stage.setTitle("Add Obstacle");
+      stage.setTitle("Add Runway");
       Scene scene = new Scene(root);
       //stage.initModality(Modality.APPLICATION_MODAL);
       //stage.initStyle(StageStyle.TRANSPARENT);
-      //stage.setResizable(false);
+      stage.setResizable(false);
       stage.setScene(scene);
       stage.show();
     } catch (Exception e) {
