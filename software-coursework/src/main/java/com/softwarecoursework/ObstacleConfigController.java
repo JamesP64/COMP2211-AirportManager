@@ -52,13 +52,14 @@ public class ObstacleConfigController implements Initializable {
     @FXML private VBox rootContainer;
     @FXML private Text title;
     @FXML private VBox backButton;
-    @FXML private VBox addObstacleButton;
+    //@FXML private VBox addObstacleButton;
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Obstacle Configuration Initialized");
         // Initialize the columns
+
         name.setCellValueFactory(new PropertyValueFactory<>("name"));
         name.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
 
@@ -79,8 +80,8 @@ public class ObstacleConfigController implements Initializable {
         backButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
         backButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
-        addObstacleButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
-        addObstacleButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
+        //addObstacleButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
+        //addObstacleButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
         loadObstacleData();
     }
@@ -128,6 +129,21 @@ public class ObstacleConfigController implements Initializable {
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
+
+    }
+
+    @FXML
+    void deleteObstacleButtonClicked(ActionEvent event) {
+        System.out.println("delete obstacle button clicked");
+
+        Obstacle obstacle = obstacleTable.getSelectionModel().getSelectedItem();
+        removeObstacle(obstacle);
+    }
+
+    @FXML
+    void editObstacleButtonClicked(ActionEvent event) {
+        System.out.println("edit obstacle button clicked");
+
 
     }
 
