@@ -131,7 +131,7 @@ public class TopViewController implements Initializable {
     dropdownBox2.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
 
     breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
-    breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.4));
+    breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
   }
 
   private void setupOriginalValuesTable() {

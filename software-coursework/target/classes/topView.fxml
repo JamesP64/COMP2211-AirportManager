@@ -38,7 +38,7 @@
                         </Text>
 
                         <!-- Keys -->
-                        <VBox>
+                        <VBox spacing="2">
                             <HBox>
                                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8332d9" height="11.0" width="11.0" />
                                 <Text text="Runway Area">
@@ -48,7 +48,7 @@
                                 </Text>
                             </HBox>
                             <HBox>
-                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#3424E6" height="11.0" width="11.0" />
+                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#196523" height="11.0" width="11.0" />
                                 <Text text="Cleared and Graded Area">
                                     <font>
                                         <Font size="10.0" />
@@ -171,7 +171,7 @@
                         </VBox>
 
                         <padding>
-                            <Insets top="10" />
+                            <Insets top="5" bottom="5" />
                         </padding>
                     </HBox>
                 </VBox>
