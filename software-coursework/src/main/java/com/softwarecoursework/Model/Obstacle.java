@@ -44,4 +44,13 @@ public class Obstacle
     // Get the slope calculation
     public int getSlopCalc() { return slopeCalc; }
 
+    // Change the values of an obstacle if edited
+    public void changeVals(Obstacle obstacle) {
+        this.name = obstacle.getName();
+        this.height = obstacle.getHeight();
+        this.leftThresholdDist = obstacle.getLeftThresholdDistance();
+        this.rightThresholdDist = obstacle.getRightThresholdDistance();
+        slopeCalc = height * ratio;
+    }
+
 }

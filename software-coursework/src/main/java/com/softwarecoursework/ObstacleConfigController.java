@@ -144,7 +144,23 @@ public class ObstacleConfigController implements Initializable {
     void editObstacleButtonClicked(ActionEvent event) {
         System.out.println("edit obstacle button clicked");
 
+        Obstacle obstacle = obstacleTable.getSelectionModel().getSelectedItem();
 
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/editObstacle.fxml"));
+            Parent root = loader.load();
+            var editObstacleControl = (EditObstacleController) loader.getController();
+            editObstacleControl.setObstacleConfigController(this);
+            editObstacleControl.setObstacleToEdit(obstacle);
+            Stage stage = new Stage();
+            stage.setTitle("Edit Obstacle Obstacle");
+            Scene scene = new Scene(root);
+            stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
     }
 
     private void loadObstacleData() {
@@ -167,6 +183,13 @@ public class ObstacleConfigController implements Initializable {
         obstacleLst.removeObstacle(obstacle);
         obstacleData.remove(obstacle);
         obstacleTable.setItems(obstacleData);
+    }
+
+    // Edit the obstacle with new values
+    public void editObstacle(Obstacle oldObstacle, Obstacle newObstacle) {
+        Obstacle obstacle = obstacleLst.getObstacle(oldObstacle.getName());
+        obstacle.changeVals(newObstacle);
+        obstacleTable.refresh();
     }
 
 }

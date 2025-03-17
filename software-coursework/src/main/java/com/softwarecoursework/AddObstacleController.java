@@ -11,26 +11,26 @@ import javafx.stage.Stage;
 public class AddObstacleController extends InputForm {
 
     @FXML
-    private TextField obstacleNameField;
+    protected TextField obstacleNameField;
 
     @FXML
-    private TextField heightField;
+    protected TextField heightField;
 
     @FXML
-    private TextField widthField;
+    protected TextField widthField;
 
     @FXML
-    private TextField displacedThresholdField;
+    protected TextField displacedThresholdField;
 
-    private ObstacleConfigController obstacleConfigController;
+    protected ObstacleConfigController obstacleConfigController;
 
     @FXML
-    void cancelButtonClicked(ActionEvent event) {
+    protected void cancelButtonClicked(ActionEvent event) {
         closeWindow(event);
     }
 
     @FXML
-    void addButtonClicked(ActionEvent event) {
+    private void addButtonClicked(ActionEvent event) {
 
         // Get text field inputs
         String name = obstacleNameField.getText();
