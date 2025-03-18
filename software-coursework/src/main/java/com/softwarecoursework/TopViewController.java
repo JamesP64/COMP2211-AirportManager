@@ -24,7 +24,10 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.scene.control.ComboBox;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
+
+import javax.swing.*;
 
 
 public class TopViewController implements Initializable {
@@ -104,9 +107,9 @@ public class TopViewController implements Initializable {
 
   //change view dropdown box
   @FXML
-  private ComboBox<String> viewSelector;
+  private MenuButton viewDropdown;
   @FXML
-  private ImageView runwayView;
+  private ImageView runwayImageView;
 
   private final String topView ="/fullRunway";
 
@@ -382,21 +385,24 @@ public class TopViewController implements Initializable {
   }
 
   //change runway view
-  void runwayViewBox() {
-    viewSelector.getItems().addAll("/fullRunway.png");
-    viewSelector.getSelectionModel().selectFirst();
-    viewSelector.getSelectionModel().selectedIndexProperty().addListener((observableValue, oldValue, newValue) -> {
-      switch (newValue){
-        case "Top view":
-          runwayView.setImage(new Image(topView));
-          break;
-        case "side View":
-          runwayView.setImage(new Image(sideView));
-          break;
-      }
-    });
-    runwayView.setImage(new Image(topView));
+  public void menuBoxSetup() {
+    for(MenuItem item : viewDropdown.getItems()) {
+      item.setOnAction(event -> handleViewSelection(item.getText()));
+    }
+    runwayImageView.setImage(new Image("/fullRunway.png"));
   }
+
+  void handleViewSelection(String selectedView) {
+    switch (selectedView) {
+      case "Top-Down View":
+        runwayImageView.setImage(new Image("/fullRunway.png"));
+        break;
+      case "side View":
+        runwayImageView.setImage(new Image());
+        break;
+    }
+  }
+
 
 
 }
