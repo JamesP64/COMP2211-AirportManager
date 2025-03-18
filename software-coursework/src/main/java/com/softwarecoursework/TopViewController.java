@@ -108,12 +108,16 @@ public class TopViewController implements Initializable {
   private RunwayCalculator calculator;
   private Runway selectedRunway = null; //Selected runway from dropdown
   private Obstacle selectedObstacle = null; //Selected runway from dropdown
+  private String selectedAirport = null;
 
   @Override
   public void initialize(URL url, ResourceBundle resourceBundle) {
     loadAirportDropdown();
     loadObstacleDropdown();
     loadAllRunwayDropdown();
+
+    setupRecalculatedValuesTableInitial();
+    setupOriginalValuesTableInitial();
 
     runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
     runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
@@ -134,7 +138,7 @@ public class TopViewController implements Initializable {
     breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
   }
 
-  private void setupOriginalValuesTable() {
+  private void setupOriginalValuesTableInitial() {
     colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
         cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
     colTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
@@ -143,13 +147,9 @@ public class TopViewController implements Initializable {
     colLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
     colDisplacedThreshold.setCellValueFactory(
         cellData -> cellData.getValue().displaceThreshProperty().asString());
-
-    RunwayList runwayList = calculator.getRunways();
-    List<Runway> runwayPrimitiveList = runwayList.getRunways();
-
     originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
-    for (Runway runway : runwayPrimitiveList) {
+    for (Runway runway : runwayList.getRunways()) {
       originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
     }
 
@@ -158,28 +158,16 @@ public class TopViewController implements Initializable {
     originalValuesTable.sort();
   }
 
-  private void setupRecalculatedValuesTable() {
+  private void setupRecalculatedValuesTableInitial() {
     rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
         cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
-    rColTORA.setCellValueFactory(cellData -> cellData.getValue().todaPropertyReduced().asString());
+    rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraPropertyReduced().asString());
     rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaPropertyReduced().asString());
     rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaPropertyReduced().asString());
     rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaPropertyReduced().asString());
     rColDisplacedThreshold.setCellValueFactory(
         cellData -> cellData.getValue().displaceThreshProperty().asString());
-
-    Obstacle obstacle = calculator.getObstacles().getObstacleList().get(0);
-
-    RunwayList runwayList = calculator.getRunways();
-    List<Runway> runwayPrimitiveList = runwayList.getRunways();
-
     recalcValuesTable.getItems().clear(); // Clear the table before adding new items
-
-    for (Runway runway : runwayPrimitiveList) {
-      calculator.recalculateValues(runway, obstacle); // Recalculate before adding
-      recalcValuesTable.getItems().addAll(calculator.getTowardsBreakdown().getRunway(),
-          calculator.getAwayBreakdown().getRunway());
-    }
 
     colRunwayDesignator.setSortType(SortType.ASCENDING);
     recalcValuesTable.getSortOrder().add(rColRunwayDesignator);
@@ -188,8 +176,7 @@ public class TopViewController implements Initializable {
 
   public void setCalculator(RunwayCalculator calculator) {
     this.calculator = calculator;
-    setupRecalculatedValuesTable();
-    setupOriginalValuesTable();
+
   }
 
   private void loadAirportDropdown() {
@@ -198,7 +185,10 @@ public class TopViewController implements Initializable {
     MenuItem selectItem = new MenuItem("None");
     selectItem.setOnAction(event -> {
       airportDropdown.setText("None");
+      selectedAirport = null;
       loadAllRunwayDropdown();
+      setupOriginalValuesTableInitial();
+      setupRecalculatedValuesTableInitial();
     });
     airportDropdown.getItems().add(selectItem);
 
@@ -207,9 +197,34 @@ public class TopViewController implements Initializable {
       airportDropdownItem.setOnAction(event -> {
         System.out.println("Airport selected: " + airport);
         airportDropdown.setText(airport);
+        selectedAirport = airport;
         loadAirportRunwaysDropdown(airport);
+        setupOriginalValuesTableAirport();
+        setupRecalculatedValuesTableAirport();
       });
       airportDropdown.getItems().add(airportDropdownItem);
+    }
+  }
+
+  private void setupOriginalValuesTableAirport() {
+    System.out.println("Changing the Original Values for: " + selectedAirport);
+    originalValuesTable.getItems().clear(); // Clear the table before adding new items
+
+    for (Runway runway : runwayList.getRunways()) {
+      if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
+        originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
+      }
+    }
+  }
+
+  private void setupRecalculatedValuesTableAirport() {
+    System.out.println("Changing the Recalculated Values for: " + selectedAirport);
+    recalcValuesTable.getItems().clear(); // Clear the table before adding new items
+
+    for (Runway runway : runwayList.getRunways()) {
+      if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
+        recalcValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
+      }
     }
   }
 
@@ -243,7 +258,7 @@ public class TopViewController implements Initializable {
     MenuItem selectItem = new MenuItem("None");
     selectItem.setOnAction(event -> {
       obstacleDropdown.setText("None");
-      selectedObstacle = null; //TODO : Unsure if 'None' should reset it to null or have an predefined obstacle in list that has everything as 0,0,0,0 and can't be deleted or won't be shown...
+      selectedObstacle = null;
     });
     obstacleDropdown.getItems().add(selectItem);
 
@@ -275,10 +290,14 @@ public class TopViewController implements Initializable {
       System.out.println("Runway and Obstacle selected");
       calculator.recalculateValues(selectedRunway, selectedObstacle);
       displayBreakdown();
+      setupOriginalValuesTableAirport();
+      setupRecalculatedValuesTableAirport();
     } else if (selectedRunway != null) {
       System.out.println("No Obstacle selected");
       calculator.resetValues(selectedRunway);
       displayBreakdownTA("None");
+      setupOriginalValuesTableAirport();
+      setupRecalculatedValuesTableAirport();
     } else {
       System.out.println("No runway or obstacle selected");
       displayError(selectedRunway, selectedObstacle);

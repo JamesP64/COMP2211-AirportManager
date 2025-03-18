@@ -28,14 +28,20 @@ public class RunwayCalculator extends Observable {
     return obstacles;
   }
 
-  public void resetValues(Runway runway) {
-    Obstacle noObstacle = null;
+  public void resetValues(Runway runway) { //TODO: need someone to check if this is fine
     try {
-      noObstacle = new Obstacle("none",0,0,0);
+      runway.getLeftRunway().setReducedLda(runway.getLeftRunway().getLDA());
+      runway.getLeftRunway().setReducedAsda(runway.getLeftRunway().getASDA());
+      runway.getLeftRunway().setReducedToda(runway.getLeftRunway().getTODA());
+      runway.getLeftRunway().setReducedTora(runway.getLeftRunway().getTORA());
+
+      runway.getRightRunway().setReducedLda(runway.getRightRunway().getLDA());
+      runway.getRightRunway().setReducedAsda(runway.getRightRunway().getASDA());
+      runway.getRightRunway().setReducedToda(runway.getRightRunway().getTODA());
+      runway.getRightRunway().setReducedTora(runway.getRightRunway().getTORA());
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
-    recalculateValues(runway, noObstacle);
   }
 
   // Upon re-declaration, recalculate TODA, TORA, ASDA and LDA in both direction of the runway
