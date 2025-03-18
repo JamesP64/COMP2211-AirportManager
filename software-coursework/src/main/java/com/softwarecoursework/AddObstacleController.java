@@ -17,10 +17,10 @@ public class AddObstacleController extends InputForm {
     protected TextField heightField;
 
     @FXML
-    protected TextField widthField;
+    protected TextField leftThresholdField;
 
     @FXML
-    protected TextField displacedThresholdField;
+    protected TextField rightThresholdField;
 
     protected ObstacleConfigController obstacleConfigController;
 
@@ -35,8 +35,8 @@ public class AddObstacleController extends InputForm {
         // Get text field inputs
         String name = obstacleNameField.getText();
         String heightText = heightField.getText();
-        String widthText = widthField.getText();
-        String displacedThresholdText = displacedThresholdField.getText();
+        String leftThreshText = leftThresholdField.getText();
+        String rightThreshText = rightThresholdField.getText();
 
         // Check it has a valid name
         if (name.trim().isEmpty()) {
@@ -50,27 +50,27 @@ public class AddObstacleController extends InputForm {
             return;
         }
 
-        // Check the width is a positive integer
-        if (!isPosInt(widthText)) {
-            showAlert("Error: Width must be a positive integer!");
+        // Check the left threshold distance is an integer
+        if (!isInt(leftThreshText)) {
+            showAlert("Error: Left threshold distance must be an integer!");
             return;
         }
 
-        // Check the displaced threshold is an integer
-        if (!isInt(displacedThresholdText)) {
-            showAlert("Error: Displaced threshold must be an integer!");
+        // Check the right threshold distance is an integer
+        if (!isInt(rightThreshText)) {
+            showAlert("Error: Right threshold distance must be an integer!");
             return;
         }
 
         // Convert to valid inputs
         int height = Integer.parseInt(heightText);
-        int width = Integer.parseInt(widthText);
-        int displacedThreshold = Integer.parseInt(displacedThresholdText);
+        int leftThreshold = Integer.parseInt(leftThreshText);
+        int rightThreshold = Integer.parseInt(rightThreshText);
 
-        System.out.println("Obstacle Name: " + name + "\n" + "Height: " + height + "\n" + "Width: " + width + "\n" + "Displaced Threshold: " + displacedThreshold);
+        System.out.println("Obstacle Name: " + name + "\n" + "Height: " + height + "\n" + "Left Threshold Distance: " + leftThreshold + "\n" + "Right Threshold Distance: " + rightThreshold);
 
         try {
-            Obstacle obstacle = new Obstacle(obstacleNameField.getText(), Integer.parseInt(heightField.getText()), Integer.parseInt(widthField.getText()), Integer.parseInt(displacedThresholdField.getText()));
+            Obstacle obstacle = new Obstacle(name, height, leftThreshold, rightThreshold);
             obstacleConfigController.addObstacle(obstacle);
         } catch (Exception e){
             System.err.println(e.getMessage());

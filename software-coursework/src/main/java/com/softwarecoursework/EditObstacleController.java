@@ -15,8 +15,8 @@ public class EditObstacleController extends AddObstacleController {
         // Get text field inputs
         String name = obstacleNameField.getText();
         String heightText = heightField.getText();
-        String widthText = widthField.getText();
-        String displacedThresholdText = displacedThresholdField.getText();
+        String leftThreshText = leftThresholdField.getText();
+        String rightThreshText = rightThresholdField.getText();
 
         // Check it has a valid name
         if (name.trim().isEmpty()) {
@@ -30,27 +30,27 @@ public class EditObstacleController extends AddObstacleController {
             return;
         }
 
-        // Check the width is a positive integer
-        if (!isPosInt(widthText)) {
-            showAlert("Error: Width must be a positive integer!");
+        // Check the left threshold distance is an integer
+        if (!isInt(leftThreshText)) {
+            showAlert("Error: Left threshold distance must be an integer!");
             return;
         }
 
-        // Check the displaced threshold is an integer
-        if (!isInt(displacedThresholdText)) {
-            showAlert("Error: Displaced threshold must be an integer!");
+        // Check the right threshold distance is an integer
+        if (!isInt(rightThreshText)) {
+            showAlert("Error: Right threshold distance must be an integer!");
             return;
         }
 
         // Convert to valid inputs
         int height = Integer.parseInt(heightText);
-        int width = Integer.parseInt(widthText);
-        int displacedThreshold = Integer.parseInt(displacedThresholdText);
+        int leftThreshold = Integer.parseInt(leftThreshText);
+        int rightThreshold = Integer.parseInt(rightThreshText);
 
-        System.out.println("Obstacle Name: " + name + "\n" + "Height: " + height + "\n" + "Width: " + width + "\n" + "Displaced Threshold: " + displacedThreshold);
+        System.out.println("Obstacle Name: " + name + "\n" + "Height: " + height + "\n" + "Left Threshold Distance: " + leftThreshold + "\n" + "Right Threshold Distance: " + rightThreshold);
 
         try {
-            Obstacle newObstacle = new Obstacle(obstacleNameField.getText(), Integer.parseInt(heightField.getText()), Integer.parseInt(widthField.getText()), Integer.parseInt(displacedThresholdField.getText()));
+            Obstacle newObstacle = new Obstacle(name, height, leftThreshold, rightThreshold);
             obstacleConfigController.editObstacle(obstacle, newObstacle);
         } catch (Exception e){
             System.err.println(e.getMessage());
@@ -64,8 +64,8 @@ public class EditObstacleController extends AddObstacleController {
         this.obstacle = obstacle;
         obstacleNameField.setText(obstacle.getName());
         heightField.setText(String.valueOf(obstacle.getHeight()));
-        widthField.setText(String.valueOf(obstacle.getLeftThresholdDistance()));
-        displacedThresholdField.setText(String.valueOf(obstacle.getRightThresholdDistance()));
+        leftThresholdField.setText(String.valueOf(obstacle.getLeftThresholdDistance()));
+        rightThresholdField.setText(String.valueOf(obstacle.getRightThresholdDistance()));
     }
 
 }
