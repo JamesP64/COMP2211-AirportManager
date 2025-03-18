@@ -16,7 +16,7 @@
         <!-- Title -->
         <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Welcome!" textAlignment="CENTER">
             <font>
-                <Font name="Inter Regular" size="47.0" />
+                <Font name="Inter Regular" size="60.0" />
             </font>
             <stroke>
                 <LinearGradient endX="1.0" endY="1.0">
@@ -57,29 +57,34 @@
             </stroke>
         </Text>
 
-        <!-- Username -->
-        <TextField fx:id="usernameField" promptText="Username">
-            <font>
-                <Font name="Inter Regular" size="22.0" />
-            </font>
-        </TextField>
+        <VBox spacing="10">
+            <!-- Username -->
+            <TextField fx:id="usernameField" promptText="Username" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 10px 0px 10px 0px; -fx-alignment: center;">
+                <font>
+                    <Font name="Inter Regular" size="22.0" />
+                </font>
+            </TextField>
 
-        <!-- Password -->
-        <PasswordField fx:id="passwordField" layoutX="190.0" layoutY="234.0" prefHeight="57.0" prefWidth="219.0" promptText="Password">
-            <font>
-                <Font name="Inter Regular" size="22.0" />
-            </font>
-        </PasswordField>
+            <!-- Password -->
+            <PasswordField fx:id="passwordField" promptText="Password" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 10px 0px 10px 0px; -fx-alignment: center;">
+                <font>
+                    <Font name="Inter Regular" size="22.0" />
+                </font>
+            </PasswordField>
+            <VBox.margin>
+                <Insets left="120.0" right="120.0" top="20"/>
+            </VBox.margin>
+        </VBox>
 
         <!-- Submit -->
-        <Button id="button" fx:id="loginButton" mnemonicParsing="false" onAction="#handleNextView" text="Submit">
+        <Button id="button" fx:id="loginButton" mnemonicParsing="false" onAction="#handleNextView" text="Submit" style="-fx-padding: 10px 0px 10px 0px;">
             <font>
-                <Font name="Inter Regular" size="21.0" />
+                <Font name="Inter Regular" size="31.0" />
             </font>
             <maxWidth>Infinity</maxWidth>
             <minWidth>0</minWidth>
             <VBox.margin>
-                <Insets left="120.0" right="120.0" />
+                <Insets left="100.0" right="100.0"/>
             </VBox.margin>
         </Button>
     </children>
