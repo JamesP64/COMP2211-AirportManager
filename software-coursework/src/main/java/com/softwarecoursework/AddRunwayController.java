@@ -214,6 +214,26 @@ public class AddRunwayController extends InputForm {
             return;
         }
 
+        // Check runway letters match up correctly L and R
+        if (letText1.equals("L") && !letText2.equals("R")) {
+            showAlert("Erorr: A left runway must be matched up with a right runway!");
+            return;
+        }
+
+        // Check runway letters match up correctly R and L
+        if (letText1.equals("R") && !letText2.equals("L")) {
+            showAlert("Error: A right runway must be matched up with a left runway!");
+            return;
+        }
+
+        // Check runway letters match up correctly C and C
+        if (letText1.equals("C") && !letText2.equals("C")) {
+            showAlert("Error: A centre runway must be matched up with a centre runway!");
+            return;
+        }
+
+
+
 
         System.out.println("airportName: " + airportName);
         System.out.println("Runway 1: " + "\n" + "Runway Number: " + num1 + "\n"
