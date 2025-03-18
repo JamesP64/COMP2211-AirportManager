@@ -209,7 +209,7 @@ public class AddRunwayController extends InputForm {
         int clearway2 = Integer.parseInt(clearwayText2);
 
         // Check num1 and num2 are opposite
-        if ((num1 + 18) % 36 == num2) {
+        if ((num1 + 18) % 36 != num2) {
             showAlert("Error: Runway 1 and 2 must be heading in the opposite direction!");
             return;
         }
