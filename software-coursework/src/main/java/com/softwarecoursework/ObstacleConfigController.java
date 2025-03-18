@@ -17,6 +17,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -53,6 +54,10 @@ public class ObstacleConfigController implements Initializable {
     @FXML private Text title;
     @FXML private VBox backButton;
     //@FXML private VBox addObstacleButton;
+
+    // Stages
+    private Stage editObstacleStage;
+    private Stage addObstacleStage;
 
 
     @Override
@@ -113,19 +118,25 @@ public class ObstacleConfigController implements Initializable {
     void addObstacleButtonClicked(ActionEvent event) {
         System.out.println("add obstacle button clicked");
 
+        // Check there is no window already open
+        if (addObstacleStage != null && addObstacleStage.isShowing()) {
+            addObstacleStage.toFront();
+            return;
+        }
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/addObstacle.fxml"));
             Parent root = loader.load();
             var addObstacleControl = (AddObstacleController) loader.getController();
             addObstacleControl.setObstacleConfigController(this);
-            Stage stage = new Stage();
-            stage.setTitle("Add Obstacle");
+            addObstacleStage = new Stage();
+            addObstacleStage.setTitle("Add Obstacle");
             Scene scene = new Scene(root);
             //stage.initModality(Modality.APPLICATION_MODAL);
             //stage.initStyle(StageStyle.TRANSPARENT);
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
+            addObstacleStage.setResizable(false);
+            addObstacleStage.setScene(scene);
+            addObstacleStage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
@@ -137,6 +148,13 @@ public class ObstacleConfigController implements Initializable {
         System.out.println("delete obstacle button clicked");
 
         Obstacle obstacle = obstacleTable.getSelectionModel().getSelectedItem();
+
+        // Check there is a valid obstacle selected
+        if (obstacle == null) {
+            showAlert("Error: Please select an obstacle to delete!");
+            return;
+        }
+
         removeObstacle(obstacle);
     }
 
@@ -146,21 +164,36 @@ public class ObstacleConfigController implements Initializable {
 
         Obstacle obstacle = obstacleTable.getSelectionModel().getSelectedItem();
 
+        // Check there is a valid obstacle selected
+        if (obstacle == null) {
+            showAlert("Error: Please select an obstacle to edit!");
+            return;
+        }
+
+        // Check there is no window already open
+        if (editObstacleStage != null && editObstacleStage.isShowing()) {
+            editObstacleStage.toFront();
+            return;
+        }
+
+        // Try edit it
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/editObstacle.fxml"));
             Parent root = loader.load();
             var editObstacleControl = (EditObstacleController) loader.getController();
             editObstacleControl.setObstacleConfigController(this);
             editObstacleControl.setObstacleToEdit(obstacle);
-            Stage stage = new Stage();
-            stage.setTitle("Edit Obstacle Obstacle");
+            editObstacleStage = new Stage();
+            editObstacleStage.setTitle("Edit Obstacle");
             Scene scene = new Scene(root);
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
+            editObstacleStage.setResizable(false);
+            editObstacleStage.setScene(scene);
+            editObstacleStage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
+
+
     }
 
     private void loadObstacleData() {
@@ -190,6 +223,15 @@ public class ObstacleConfigController implements Initializable {
         Obstacle obstacle = obstacleLst.getObstacle(oldObstacle.getName());
         obstacle.changeVals(newObstacle);
         obstacleTable.refresh();
+    }
+
+    // Shows an alert message if there is an error
+    protected void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Input Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }
