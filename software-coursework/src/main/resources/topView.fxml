@@ -20,9 +20,16 @@
 
         <HBox>
             <!-- Runway-->
-            <ImageView fx:id="runwayImageView">
-                <Image url="@Images/fullRunway.png" />
-            </ImageView>
+            <StackPane>
+                <TextArea fx:id="runwayLeftNum"
+                          editable="false"
+                          style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-alignment: center;"
+                          prefWidth="100" prefHeight="50">
+                </TextArea>
+                <ImageView fx:id="runwayImageView">
+                    <Image url="@Images/fullRunway.png" />
+                </ImageView>
+            </StackPane>
 
             <!-- Stuff on the right side -->
             <VBox fx:id="topRightBox" spacing="10">

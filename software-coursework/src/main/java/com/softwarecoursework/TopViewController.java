@@ -70,6 +70,8 @@ public class TopViewController implements Initializable {
   private VBox topRightBox;
   @FXML
   private VBox buttonsContainer;
+  @FXML
+  private TextArea runwayLeftNum;
 
   //Original Values Table
   @FXML
@@ -266,6 +268,7 @@ public class TopViewController implements Initializable {
         System.out.println("Selected Obstacle: " + obstacle.getName());
         obstacleDropdown.setText(obstacle.getName());
         selectedObstacle = obstacle;
+        runwayLeftNum.setText(selectedRunway.getName());
       });
       obstacleDropdown.getItems().add(item);
     }
