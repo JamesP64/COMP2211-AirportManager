@@ -7,7 +7,6 @@ import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
 import java.net.URL;
-import java.util.List;
 import java.util.ResourceBundle;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
@@ -57,7 +56,6 @@ public class TopViewController implements Initializable {
   @FXML
   private MenuButton obstacleDropdown;
   @FXML
-
 
   private ImageView runwayImageView;
   @FXML
@@ -307,50 +305,54 @@ public class TopViewController implements Initializable {
   @FXML
   void todaMIAction(ActionEvent event) {
     displayBreakdownTA("TODA");
+    parameterDropdown.setText("TODA");
   }
+
   @FXML
   void toraMIAction(ActionEvent event) {
     displayBreakdownTA("TORA");
+    parameterDropdown.setText("TORA");
   }
+
   @FXML
   void asdaMIAction(ActionEvent event) {
     displayBreakdownTA("ASDA");
+    parameterDropdown.setText("ASDA");
   }
+
   @FXML
   void ldaMIAction(ActionEvent event) {
     displayBreakdownTA("LDA");
+    parameterDropdown.setText("LDA");
   }
 
   private void displayBreakdown() {
-    breakdownTA.setText(
-        "Select Parameter");
+    breakdownTA.setText("Select Parameter");
     displayBreakdownTA(parameterDropdown.getText());
   }
 
   private void displayBreakdownTA(String parameter) {
-    switch (parameter) {
-      case "TODA" -> breakdownTA.setText(
-          calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n"
-              + calculator.getAwayBreakdown().getTODACalculation().getValue());
-      case "TORA" -> breakdownTA.setText(
-          calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n"
-              + calculator.getAwayBreakdown().getTORACalculation().getValue());
-      case "ASDA" -> breakdownTA.setText(
-          calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n"
-              + calculator.getAwayBreakdown().getASDACalculation().getValue());
-      case "LDA" -> breakdownTA.setText(
-          calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n"
-              + calculator.getAwayBreakdown().getLDACalculation().getValue());
-      case "None" -> breakdownTA.setText("No Object Selected");
-      default -> breakdownTA.setText("Select Parameter");
+    if (selectedObstacle != null) {
+      switch (parameter) {
+        case "TODA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+            + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
+            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+            .getTODACalculation().getValue());
+        case "TORA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+            + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
+            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+            .getTORACalculation().getValue());
+        case "ASDA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+            + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
+            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+            .getASDACalculation().getValue());
+        case "LDA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+            + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
+            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+            .getLDACalculation().getValue());
+        case "None" -> breakdownTA.setText("No Object Selected");
+        default -> breakdownTA.setText("Select Parameter");
+      }
     }
   }
 
