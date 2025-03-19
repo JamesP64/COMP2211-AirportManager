@@ -110,7 +110,7 @@ public class TopViewController implements Initializable {
   private MenuButton viewDropdown;
 
   private final String topView ="/Images/fullRunway.png";
-  private final String sideView ="/Images/fullSideView.jpg";
+  private final String sideView ="/Images/fullSideView.jpeg";
 
   private RunwayCalculator calculator;
   private Runway selectedRunway = null; //Selected runway from dropdown
