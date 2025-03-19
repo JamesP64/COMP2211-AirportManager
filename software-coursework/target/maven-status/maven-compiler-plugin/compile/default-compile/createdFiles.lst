@@ -20,3 +20,4 @@ com\softwarecoursework\View\MainView.class
 com\softwarecoursework\AddRunwayController.class
 com\softwarecoursework\Controller.class
 com\softwarecoursework\Model\Obstacle.class
+com\softwarecoursework\EditRunwayController.class

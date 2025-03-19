@@ -11,44 +11,44 @@ public class AddRunwayController extends InputForm {
 
     // The text field for the airport that the runway is in
     @FXML
-    private TextField airportNameField;
+    protected TextField airportNameField;
 
     // The text field for the number associated with the heading direction of each runway
     @FXML
-    private TextField numField1, numField2;
+    protected TextField numField1, numField2;
 
     // The text field for the letter used to distinguish between parallel runways
     @FXML
-    private TextField letField1, letField2;
+    protected TextField letField1, letField2;
 
     // The text field for the TORA of each runway
     @FXML
-    private TextField toraField1,toraField2;
+    protected TextField toraField1,toraField2;
 
     // The text field for the TODA of each runway
     @FXML
-    private TextField todaField1, todaField2;
+    protected TextField todaField1, todaField2;
 
     // The text field for the ASDA of each runway
     @FXML
-    private TextField asdaField1, asdaField2;
+    protected TextField asdaField1, asdaField2;
 
     // The text field for the LDA of each runway
     @FXML
-    private TextField ldaField1, ldaField2;
+    protected TextField ldaField1, ldaField2;
 
     // The text field for the displaced threshold of each runway
     @FXML
-    private TextField displaceThreshField1, displaceThreshField2;
+    protected TextField displaceThreshField1, displaceThreshField2;
 
     // The text field for the stopway of each runway
     @FXML
-    private TextField stopwayField1, stopwayField2;
+    protected TextField stopwayField1, stopwayField2;
 
     // The text field for the clearway of each runway
     @FXML
-    private TextField clearwayField1, clearwayField2;
-    private AirportConfigController airportConfigController;
+    protected TextField clearwayField1, clearwayField2;
+    protected AirportConfigController airportConfigController;
 
 
     @FXML
@@ -252,12 +252,13 @@ public class AddRunwayController extends InputForm {
         try {
             DirectedRunway runway1 = new DirectedRunway(airportName,num1+letText1,num1, letText1, tora1, toda1, asda1, lda1, displaceThresh1, stopway1, clearway1);
             DirectedRunway runway2 = new DirectedRunway(airportName,num2+letText1,num2, letText2, tora2, toda2, asda2, lda2, displaceThresh2, stopway2, clearway2);
+            runway1.setOtherRunway(runway2);
+            runway2.setOtherRunway(runway1);
             Runway runway = new Runway(numText1 + letText1 + " & " + numText2 + letText2, runway1, runway2);
             airportConfigController.addRunway(runway);
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
-
         closeWindow(event);
     }
 

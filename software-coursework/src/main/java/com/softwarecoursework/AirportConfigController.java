@@ -1,6 +1,7 @@
 package com.softwarecoursework;
 
 import com.softwarecoursework.Model.DirectedRunway;
+import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayList;
 import java.net.URL;
@@ -15,6 +16,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
@@ -59,8 +61,12 @@ public class AirportConfigController implements Initializable {
   @FXML
   private VBox backButton;
   @FXML
-  private VBox addRunwayButton;
+  //private VBox addRunwayButton;
   private final RunwayList runwayLst = RunwayList.getInstance();
+
+  // Stages
+  private Stage editRunwayStage;
+
 
   @Override
   public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -109,8 +115,8 @@ public class AirportConfigController implements Initializable {
     backButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
     backButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
-    addRunwayButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
-    addRunwayButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
+    //addRunwayButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
+    //addRunwayButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
     loadRunwayData();
   }
@@ -160,6 +166,101 @@ public class AirportConfigController implements Initializable {
     }
   }
 
+  @FXML
+  void deleteRunwayButtonClicked(ActionEvent event) {
+    System.out.println("delete runway button clicked");
+
+    DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+
+    // Check this directed runway is valid
+    if (runway1 == null) {
+      showAlert("Error: Please select a runway to delete!");
+      return;
+    }
+
+    DirectedRunway runway2 = runway1.getOtherRunway();
+
+    // Check the other runway is valid
+    if (runway2 == null) {
+      showAlert("Error: Runway doesn't have other runway!");
+      return;
+    }
+
+    Runway runway;
+
+    // Set runway correctly
+    if (runway1.getRunwayNum() < runway2.getRunwayNum()) runway = new Runway(runway1.getRunwayNum() + runway1.getRunwayLet() + " & " + runway2.getRunwayNum() + runway2.getRunwayLet(), runway1, runway2);
+    else runway = new Runway(runway2.getRunwayNum() + runway2.getRunwayLet() + " & " + runway1.getRunwayNum() + runway1.getRunwayLet(), runway2, runway1);
+
+
+
+    // Check the physical runway is valid
+    if (runway == null) {
+      showAlert("Error: Runway attempt failed!");
+      return;
+    }
+
+    removeRunway(runway);
+  }
+
+  @FXML
+  void editRunwayButtonClicked(ActionEvent event) {
+    System.out.println("edit runway button clicked");
+
+    DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+
+    // Check this directed runway is valid
+    if (runway1 == null) {
+      showAlert("Error: Please select a runway to edit!");
+      return;
+    }
+
+    DirectedRunway runway2 = runway1.getOtherRunway();
+
+    // Check the other runway is valid
+    if (runway2 == null) {
+      showAlert("Error: Runway doesn't have other runway!");
+      return;
+    }
+
+    Runway runway;
+
+    // Set runway correctly
+    if (runway1.getRunwayNum() < runway2.getRunwayNum()) runway = new Runway(runway1.getRunwayNum() + runway1.getRunwayLet() + " & " + runway2.getRunwayNum() + runway2.getRunwayLet(), runway1, runway2);
+    else runway = new Runway(runway2.getRunwayNum() + runway2.getRunwayLet() + " & " + runway1.getRunwayNum() + runway1.getRunwayLet(), runway2, runway1);
+
+    // Check the physical runway is valid
+    if (runway == null) {
+      showAlert("Error: Runway attempt failed!");
+      return;
+    }
+
+    // Check there is no window already open
+    if (editRunwayStage != null && editRunwayStage.isShowing()) {
+      editRunwayStage.toFront();
+      return;
+    }
+
+    // Try edit it
+    try {
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/editRunway.fxml"));
+      Parent root = loader.load();
+      var editRunwayControl = (EditRunwayController) loader.getController();
+      editRunwayControl.setAiportConfigController(this);
+      editRunwayControl.setRunwayToEdit(runway);
+      editRunwayStage = new Stage();
+      editRunwayStage.setTitle("Edit Runway");
+      Scene scene = new Scene(root);
+      editRunwayStage.setResizable(false);
+      editRunwayStage.setScene(scene);
+      editRunwayStage.show();
+    } catch (Exception e) {
+      System.err.println(e.getMessage());
+    }
+
+
+  }
+
   private void loadRunwayData() {
     System.out.println("Loading runway data");
     flattenedData.clear();
@@ -199,4 +300,36 @@ public class AirportConfigController implements Initializable {
     flattenedData.remove(runway.getRightRunway());
     airportTV.setItems(flattenedData);
   }
+
+  // Edit the runway with new values
+  public void editRunway(Runway oldRunway, Runway newRunway) {
+    System.out.println(oldRunway.getName());
+    Runway runway = runwayLst.getRunway(oldRunway.getName());
+
+    runway.setName(newRunway.getName());
+
+    System.out.println(runway.getName());
+
+    // Update the existing DirectedRunway entries in-place
+    for (DirectedRunway dr : flattenedData) {
+      if (dr.equals(runway.getLeftRunway())) {
+        dr.changeVals(newRunway.getLeftRunway());  // Assuming changeVals exists
+      }
+      if (dr.equals(runway.getRightRunway())) {
+        dr.changeVals(newRunway.getRightRunway());
+      }
+    }
+
+    airportTV.refresh();
+  }
+
+  // Shows an alert message if there is an error
+  protected void showAlert(String message) {
+    Alert alert = new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Input Error");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
+  }
+
 }

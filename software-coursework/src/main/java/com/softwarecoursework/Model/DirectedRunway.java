@@ -8,21 +8,23 @@ import javafx.beans.property.StringProperty;
 // This class holds the information about a directed runway which makes up the two direction in a single physical runway
 public class DirectedRunway {
 
-  private final StringProperty airportName;
-  private final StringProperty runwayName = new SimpleStringProperty();
-  private final int runwayNum; // Number which indicates the degree of heading direction from north for the runway
-  private final String runwayLet; // A letter which indicates position in case of parallel runways
+  private StringProperty airportName;
+  private StringProperty runwayName = new SimpleStringProperty();
+  private int runwayNum; // Number which indicates the degree of heading direction from north for the runway
+  private String runwayLet; // A letter which indicates position in case of parallel runways
 
-  private final int tora; // The length of runway available for take-off
-  private final int toda; // The length of runway plus any clearway, total distance aircraft can safely use for take-off and initial ascent
-  private final int asda; // The length of runway plus any stopway, total distance in case of aborted take-off
-  private final int lda; // The length of runway available for landing
+  private int tora; // The length of runway available for take-off
+  private int toda; // The length of runway plus any clearway, total distance aircraft can safely use for take-off and initial ascent
+  private int asda; // The length of runway plus any stopway, total distance in case of aborted take-off
+  private int lda; // The length of runway available for landing
 
   private int redTora, redToda, redAsda, redLda; // The reduced values given an obstacle is in the runway
 
-  private final int displaceThresh; // Threshold on point of runway, displaced portion can be used for take-off but not landing
-  private final int stopway; // The area beyond end of TORA, may be used in case of abandoned take-off so aircraft can stop safely
-  private final int clearway; // The area beyond end of TORA, may be used during aircraft's initial climb to specified height
+  private int displaceThresh; // Threshold on point of runway, displaced portion can be used for take-off but not landing
+  private int stopway; // The area beyond end of TORA, may be used in case of abandoned take-off so aircraft can stop safely
+  private int clearway; // The area beyond end of TORA, may be used during aircraft's initial climb to specified height
+
+  private DirectedRunway otherRunway; // The other directed runway from other heading direction
 
   // Constructor for the directed runway class
   public DirectedRunway(String airportName,String runwayName, int runwayNum, String runwayLet, int tora, int toda,
@@ -241,6 +243,25 @@ public class DirectedRunway {
 
   public IntegerProperty clearwayProperty() {
     return new SimpleIntegerProperty(clearway);
+  }
+
+  public DirectedRunway getOtherRunway() { return otherRunway; }
+
+  public void setOtherRunway(DirectedRunway otherRunway) { this.otherRunway = otherRunway; }
+
+  // Change the values of a runway if edited
+  public void changeVals(DirectedRunway runway) {
+    this.airportName.set(runway.getAirportName());
+    setRunwayName(runway.getRunwayName());
+    this.runwayNum = runway.getRunwayNum();
+    this.runwayLet = runway.getRunwayLet();
+    this.tora = runway.getTORA();
+    this.toda = runway.getTODA();
+    this.asda = runway.getASDA();
+    this.lda = runway.getLDA();
+    this.displaceThresh = runway.getDisplacedThreshold();
+    this.stopway = runway.getStopway();
+    this.clearway = runway.getClearway();
   }
 
 }

@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox style="-fx-background-color: #FFFFFF" fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" stylesheets="styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.AirportConfigController">
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.AirportConfigController">
     <!-- Title -->
     <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Airport Configuration Settings" textAlignment="CENTER">
         <font>
@@ -52,11 +58,15 @@
             <TableColumn fx:id="clearwayTC" text="Clearway (m)" />
         </columns>
     </TableView>
-
-    <!-- addRunway Button -->
-    <VBox fx:id="addRunwayButton" alignment="CENTER">
-        <Button alignment="CENTER" mnemonicParsing="false" onAction="#addRunwayButtonClicked" prefHeight="60.0" prefWidth="500.0" text="Add Runway" />
-    </VBox>
+   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+      <children>
+           <Button alignment="CENTER" mnemonicParsing="false" onAction="#addRunwayButtonClicked" prefHeight="60.0" prefWidth="500.0" text="Add Runway" />
+         <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+         <Button mnemonicParsing="false" onAction="#editRunwayButtonClicked" prefHeight="60.0" prefWidth="450.0" text="Edit Runway" HBox.hgrow="ALWAYS" />
+         <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+         <Button mnemonicParsing="false" onAction="#deleteRunwayButtonClicked" prefHeight="60.0" prefWidth="450.0" text="Delete Runway" HBox.hgrow="ALWAYS" />
+      </children>
+   </HBox>
 
     <!-- Back button -->
     <VBox fx:id="backButton" alignment="BOTTOM_LEFT">

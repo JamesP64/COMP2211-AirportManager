@@ -6,9 +6,9 @@ import javafx.beans.property.StringProperty;
 // This class holds the information for a given runway so that it can be used in calculations
 public class Runway {
 
-  private final StringProperty name; // Holds the name of the runway so that it can be referenced
-  private final DirectedRunway leftRunway;
-  private final DirectedRunway rightRunway; // Holds the two directed runways associated with this physical runway
+  private StringProperty name; // Holds the name of the runway so that it can be referenced
+  private DirectedRunway leftRunway;
+  private DirectedRunway rightRunway; // Holds the two directed runways associated with this physical runway
 
   // Constructor for the runway class
   public Runway(String name, DirectedRunway leftRunway,
@@ -39,4 +39,5 @@ public class Runway {
   public DirectedRunway getRightRunway() {
     return rightRunway;
   }
+
 }
