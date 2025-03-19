@@ -24,6 +24,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableColumn.SortType;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -56,7 +57,9 @@ public class TopViewController implements Initializable {
   @FXML
   private MenuButton obstacleDropdown;
   @FXML
+  private MenuButton viewDropdown;
 
+  @FXML
   private ImageView runwayImageView;
   @FXML
   private VBox rootContainer;
@@ -115,6 +118,7 @@ public class TopViewController implements Initializable {
     loadAirportDropdown();
     loadObstacleDropdown();
     loadAllRunwayDropdown();
+    loadViewDropdown();
 
     setupRecalculatedValuesTableInitial();
     setupOriginalValuesTableInitial();
@@ -251,6 +255,24 @@ public class TopViewController implements Initializable {
 
     runwayDropdown.getItems().add(runwayitem);
   }
+
+    private void loadViewDropdown() {
+        viewDropdown.getItems().clear();
+
+        MenuItem topDownItem = new MenuItem("Top-Down View");
+        topDownItem.setOnAction(event -> {
+            viewDropdown.setText("Top-Down View");
+            runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/fullRunway.png")));
+        });
+        viewDropdown.getItems().add(topDownItem);
+
+        MenuItem sideViewItem = new MenuItem("Side View");
+        sideViewItem.setOnAction(event -> {
+            viewDropdown.setText("Side View");
+            runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/sideView.png")));
+        });
+        viewDropdown.getItems().add(sideViewItem);
+    }
 
   private void loadObstacleDropdown() {
     obstacleDropdown.getItems().clear();
