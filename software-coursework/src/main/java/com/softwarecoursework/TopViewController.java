@@ -108,10 +108,9 @@ public class TopViewController implements Initializable {
   //change view dropdown box
   @FXML
   private MenuButton viewDropdown;
-  @FXML
-  private ImageView runwayImageView;
 
-  private final String topView ="/fullRunway";
+  private final String topView ="/Images/fullRunway.png";
+  private final String sideView ="/Images/fullSideView.jpg";
 
   private RunwayCalculator calculator;
   private Runway selectedRunway = null; //Selected runway from dropdown
@@ -119,9 +118,11 @@ public class TopViewController implements Initializable {
 
   @Override
   public void initialize(URL url, ResourceBundle resourceBundle) {
+    menuBoxSetup();
     loadAirportDropdown();
     loadObstacleDropdown();
     loadAllRunwayDropdown();
+
 
     runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
     runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
@@ -383,22 +384,22 @@ public class TopViewController implements Initializable {
 
 
   }
-
+@FXML
   //change runway view
   public void menuBoxSetup() {
     for(MenuItem item : viewDropdown.getItems()) {
       item.setOnAction(event -> handleViewSelection(item.getText()));
     }
-    runwayImageView.setImage(new Image("/fullRunway.png"));
+    runwayImageView.setImage(new Image(getClass().getResource(topView).toString()));
   }
-
+  @FXML
   void handleViewSelection(String selectedView) {
     switch (selectedView) {
       case "Top-Down View":
-        runwayImageView.setImage(new Image("/fullRunway.png"));
+        runwayImageView.setImage(new Image(getClass().getResource(topView).toString()));
         break;
-      case "side View":
-        runwayImageView.setImage(new Image());
+      case "Side View":
+        runwayImageView.setImage(new Image(getClass().getResource(sideView).toString()));
         break;
     }
   }
