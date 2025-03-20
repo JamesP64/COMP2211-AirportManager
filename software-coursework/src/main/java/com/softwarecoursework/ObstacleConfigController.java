@@ -2,11 +2,15 @@ package com.softwarecoursework;
 
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
+
+import java.io.File;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.Utils.ImportExportUtils;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -17,15 +21,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
+import javafx.stage.*;
 
 public class ObstacleConfigController implements Initializable {
 
@@ -58,6 +58,15 @@ public class ObstacleConfigController implements Initializable {
     // Stages
     private Stage editObstacleStage;
     private Stage addObstacleStage;
+
+    @FXML
+    private Button findFileButton;
+    @FXML
+    private Button setExportButton;
+    @FXML
+    private TextField importFilePathField;
+    @FXML
+    private TextField exportDirPathField;
 
 
     @Override
@@ -229,6 +238,74 @@ public class ObstacleConfigController implements Initializable {
     protected void showAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Input Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+
+    @FXML
+    private void handleFindFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select XML File to Import");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML Files", "*.xml"));
+        File selectedFile = fileChooser.showOpenDialog(null);
+
+        if (selectedFile != null) {
+            importFilePathField.setText(selectedFile.getAbsolutePath());
+            try {
+                List<Obstacle> importedObstacles = new ArrayList<>();
+                List<Runway> dummyRunways = new ArrayList<>(); // Do not import runway data
+                ImportExportUtils.importObstaclesAndRunways(selectedFile, importedObstacles, dummyRunways);
+
+                // Update obstacle list
+                obstacleLst.getObstacleList().clear();
+                obstacleLst.getObstacleList().addAll(importedObstacles);
+
+                // Refresh table
+                loadObstacleData();
+                showSuccessAlert("Successfully imported " + importedObstacles.size() + " obstacle records!");
+            } catch (Exception e) {
+                showErrorAlert("Import failed: " + e.getMessage());
+            }
+        }
+    }
+
+    @FXML
+    private void handleSetExport(ActionEvent event) {
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Select Export Directory");
+        File selectedDir = directoryChooser.showDialog(null);
+
+        if (selectedDir != null) {
+            exportDirPathField.setText(selectedDir.getAbsolutePath());
+            ImportExportUtils.setExportDirectory(selectedDir.getAbsolutePath());
+        }
+    }
+
+    @FXML
+    private void handleExport(ActionEvent event) {
+        try {
+            ImportExportUtils.exportObstacles(obstacleLst.getObstacleList());
+            showSuccessAlert("Successfully exported obstacle data!");
+        } catch (Exception e) {
+            showErrorAlert("Export failed: " + e.getMessage());
+        }
+    }
+
+    // Display success message
+    protected void showSuccessAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Success");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    // Display error message
+    protected void showErrorAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
