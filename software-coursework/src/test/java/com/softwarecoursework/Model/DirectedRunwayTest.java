@@ -12,7 +12,7 @@ class DirectedRunwayTest {
     void validDirectedRunway() throws Exception {
         System.out.println("-----Starting validDirectedRunway test-----");
 
-        DirectedRunway directedRunway = new DirectedRunway(9,"R",100,120,130,140,90,80,50);
+        DirectedRunway directedRunway = new DirectedRunway("test","9R",9,"R",100,120,130,140,90,80,50);
         System.out.println("DirectedRunway object created: " + directedRunway);
         System.out.println("");
 
@@ -69,7 +69,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a number above 36");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(40,"R",100,120,130,140,90,80,50);
+            new DirectedRunway("test","40R",40,"R",100,120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("runwayNum is invalid 40 and must be between 0 and 36", exception.getMessage());
@@ -83,7 +83,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a number below 0");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(-5,"R",100,120,130,140,90,80,50);
+            new DirectedRunway("test","-5R",-5,"R",100,120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("runwayNum is invalid -5 and must be between 0 and 36", exception.getMessage());
@@ -97,7 +97,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a null value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,null,100,120,130,140,90,80,50);
+            new DirectedRunway("test","9",9,null,100,120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("runwayLet is invalid as it is null and can only be either R, L or C", exception.getMessage());
@@ -111,7 +111,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with an empty value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"",100,120,130,140,90,80,50);
+            new DirectedRunway("test","9",9,"",100,120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("runwayLet is invalid as it is  and can only be either R, L or C", exception.getMessage()); //suggest we edit this one to look better
@@ -125,7 +125,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with an invalid direction");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"Y",100,120,130,140,90,80,50);
+            new DirectedRunway("test","9Y",9,"Y",100,120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("runwayLet is invalid as it is Y and can only be either R, L or C", exception.getMessage());
@@ -139,7 +139,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a negative TORA value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"R",-100,120,130,140,90,80,50);
+            new DirectedRunway("test","9R",9,"R",-100,120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("tora is negative", exception.getMessage());
@@ -153,7 +153,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a negative TODA value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"R",100,-120,130,140,90,80,50);
+            new DirectedRunway("test","9R",9,"R",100,-120,130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("toda is negative", exception.getMessage());
@@ -167,7 +167,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a negative ASDA value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"R",100,120,-130,140,90,80,50);
+            new DirectedRunway("test","9R",9,"R",100,120,-130,140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("asda is negative", exception.getMessage());
@@ -181,7 +181,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a negative LDA value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"R",100,120,130,-140,90,80,50);
+            new DirectedRunway("test","9R",9,"R",100,120,130,-140,90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("lda is negative", exception.getMessage());
@@ -195,7 +195,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a negative Displaced Threshold value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"R",100,120,130,140,-90,80,50);
+            new DirectedRunway("test","9R",9,"R",100,120,130,140,-90,80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("displaceThresh is negative", exception.getMessage());
@@ -209,7 +209,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a negative Stopway value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"R",100,120,130,140,90,-80,50);
+            new DirectedRunway("test","9R",9,"R",100,120,130,140,90,-80,50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("stopway is negative", exception.getMessage());
@@ -223,7 +223,7 @@ class DirectedRunwayTest {
 
         System.out.println("Creating a runway with a negative Clearway value");
         Exception exception = assertThrows(Exception.class,() ->{
-            new DirectedRunway(9,"R",100,120,130,140,90,80,-50);
+            new DirectedRunway("test","9R",9,"R",100,120,130,140,90,80,-50);
         });
         System.out.println("Caught exception: " + exception.getMessage());
         assertEquals("clearway is negative", exception.getMessage());

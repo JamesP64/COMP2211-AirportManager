@@ -42,8 +42,8 @@ class RunwayCalculatorTest {
     void scenarioOne()throws Exception {
         System.out.println("\n----- Testing first working scenario ------");
         System.out.println("Creating runways...");
-        DirectedRunway leftRunway = new DirectedRunway(9,"L",3902,3902,3902,3595,306,0,0);
-        DirectedRunway rightRunway = new DirectedRunway(27,"R",3884,3962,3884,3884,0,0,0);
+        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",3902,3902,3902,3595,306,0,0);
+        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",3884,3962,3884,3884,0,0,0);
         Runway runway = new Runway("09L/27R",leftRunway, rightRunway);
 
         System.out.println("Creating an obstacle");
@@ -93,8 +93,8 @@ class RunwayCalculatorTest {
     void scenarioTwo() throws Exception{
         System.out.println("\n----- Testing second working scenario ------");
         System.out.println("Creating runways...");
-        DirectedRunway runway09R = new DirectedRunway(9,"R",3660,3660,3660,3353,307,0,0);
-        DirectedRunway runway27L = new DirectedRunway(27,"L",3660,3660,3660,3660,0,0,0);
+        DirectedRunway runway09R = new DirectedRunway("test","9R",9,"R",3660,3660,3660,3353,307,0,0);
+        DirectedRunway runway27L = new DirectedRunway("test","27L",27,"L",3660,3660,3660,3660,0,0,0);
         Runway runway = new Runway("09R/27L",runway09R, runway27L);
 
         System.out.println("Creating an obstacle");
@@ -144,8 +144,8 @@ class RunwayCalculatorTest {
     void scenarioThree() throws Exception {
         System.out.println("\n----- Testing third working scenario ------");
         System.out.println("Creating runways...");
-        DirectedRunway runway09R = new DirectedRunway(9,"R",3660,3660,3660,3353,307,0,0);
-        DirectedRunway runway27L = new DirectedRunway(27,"L",3660,3660,3660,3660,0,0,0);
+        DirectedRunway runway09R = new DirectedRunway("test","9R",9,"R",3660,3660,3660,3353,307,0,0);
+        DirectedRunway runway27L = new DirectedRunway("test","27L",27,"L",3660,3660,3660,3660,0,0,0);
         Runway runway = new Runway("09R/27L",runway27L, runway09R);
 
         System.out.println("Creating an obstacle");
@@ -195,8 +195,8 @@ class RunwayCalculatorTest {
     void scenarioFour() throws Exception {
         System.out.println("\n----- Testing four working scenario ------");
         System.out.println("Creating runways...");
-        DirectedRunway runway09L = new DirectedRunway(9,"L",3902,3902,3902,3595,306,0,0);
-        DirectedRunway runway27R = new DirectedRunway(27,"R",3884,3962,3884,3884,0,0,78);
+        DirectedRunway runway09L = new DirectedRunway("test","9L",9,"L",3902,3902,3902,3595,306,0,0);
+        DirectedRunway runway27R = new DirectedRunway("test","27R",27,"R",3884,3962,3884,3884,0,0,78);
         Runway runway = new Runway("09R/27L",runway09L, runway27R);
 
         System.out.println("Creating an obstacle");
