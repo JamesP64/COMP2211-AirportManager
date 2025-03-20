@@ -29,7 +29,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-
 public class TopViewController implements Initializable {
 
   private final ObstacleList obstacleList = ObstacleList.getInstance();
@@ -108,7 +107,7 @@ public class TopViewController implements Initializable {
   @FXML
   private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
-  private RunwayCalculator calculator;
+  private RunwayCalculator calculator = RunwayCalculator.getInstance();
   private Runway selectedRunway = null; //Selected runway from dropdown
   private Obstacle selectedObstacle = null; //Selected runway from dropdown
   private String selectedAirport = null;
@@ -178,10 +177,14 @@ public class TopViewController implements Initializable {
     recalcValuesTable.sort();
   }
 
+  /*
   public void setCalculator(RunwayCalculator calculator) {
     this.calculator = calculator;
+}
+*/
 
-  }
+
+
 
   private void loadAirportDropdown() {
     airportDropdown.getItems().clear();
@@ -208,6 +211,10 @@ public class TopViewController implements Initializable {
       });
       airportDropdown.getItems().add(airportDropdownItem);
     }
+  }
+
+  private void clearBreakdown() {
+    breakdownTA.clear();
   }
 
   private void setupOriginalValuesTableAirport() {
@@ -319,6 +326,7 @@ public class TopViewController implements Initializable {
       System.out.println("No Obstacle selected");
       calculator.resetValues(selectedRunway);
       displayBreakdownTA("None");
+      clearBreakdown();
       setupOriginalValuesTableAirport();
       setupRecalculatedValuesTableAirport();
     } else {

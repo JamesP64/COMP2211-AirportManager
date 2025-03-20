@@ -11,13 +11,20 @@ public class RunwayCalculator extends Observable {
 
   private final RunwayList runways;
   private final ObstacleList obstacles;
-
+  private static RunwayCalculator instance;
 
   private CalculationBreakdown breakdownTowards, breakdownAway; // Handles the calculation breakdown for the two set of values for each direction of runway
 
   public RunwayCalculator(RunwayList runways, ObstacleList obstacles) {
     this.runways = runways;
     this.obstacles = obstacles;
+  }
+
+  public static RunwayCalculator getInstance() {
+    if (instance == null) {
+      instance = new RunwayCalculator(RunwayList.getInstance(), ObstacleList.getInstance());
+    }
+    return instance;
   }
 
   public RunwayList getRunways() {

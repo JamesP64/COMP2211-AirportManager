@@ -68,7 +68,6 @@ public class Main extends Application{
       Parent root = loader.load();
 
       LoginController loginController = loader.getController();
-      loginController.setCalculator(runwayCalculator);
 
       primaryStage.setTitle("Runway Management System - Login");
       Scene scene = new Scene(root, 1100, 700);
