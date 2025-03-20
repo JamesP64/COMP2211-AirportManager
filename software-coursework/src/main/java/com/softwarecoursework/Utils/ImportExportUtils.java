@@ -90,7 +90,8 @@ public class ImportExportUtils {
      
     private static Element createDirectedRunwayElement(Document doc, DirectedRunway dr, String tagName) {
         Element elem = doc.createElement(tagName);
-        
+
+        createTextElement(doc, elem, "airportName", dr.getAirportName());
         createTextElement(doc, elem, "runwayNum", String.valueOf(dr.getRunwayNum()));
         createTextElement(doc, elem, "runwayLet", dr.getRunwayLet());
         createTextElement(doc, elem, "TORA", String.valueOf(dr.getTORA()));
@@ -182,6 +183,7 @@ public class ImportExportUtils {
     //Parses a DirectedRunway from XML element
      
     private static DirectedRunway parseDirectedRunway(Element elem) throws Exception {
+        String airportName = getTextContent(elem, "airportName");
         int num = Integer.parseInt(getTextContent(elem, "runwayNum"));
         String let = getTextContent(elem, "runwayLet");
         int tora = Integer.parseInt(getTextContent(elem, "TORA"));
@@ -192,7 +194,7 @@ public class ImportExportUtils {
         int stopway = Integer.parseInt(getTextContent(elem, "stopway"));
         int clearway = Integer.parseInt(getTextContent(elem, "clearway"));
         
-        return new DirectedRunway("test",num+let,num, let, tora, toda, asda, lda, displace, stopway, clearway);
+        return new DirectedRunway(airportName,num+let,num, let, tora, toda, asda, lda, displace, stopway, clearway);
     }
 
     
