@@ -6,11 +6,13 @@ import com.softwarecoursework.Model.Runway;
 import org.w3c.dom.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.OutputKeys;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -18,7 +20,7 @@ import java.util.List;
  */
 public class ImportExportUtils {
 
-    
+    private static String exportDirectory;
     /**
      * Exports all obstacles and runways to XML with complete field data
      * @param outputFile Target XML file
@@ -73,6 +75,9 @@ public class ImportExportUtils {
 
             // Write to file
             Transformer transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+            transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "4");
+            transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
             transformer.transform(new DOMSource(doc), new StreamResult(outputFile));
             
         } catch (Exception e) {
@@ -121,7 +126,11 @@ public class ImportExportUtils {
                     .newDocumentBuilder().parse(xmlFile);
             doc.getDocumentElement().normalize();
 
-            // 1. Import Obstacles
+            // Clear the provided lists to avoid duplicate data
+            obstacles.clear();
+            runways.clear();
+
+            // Parse Obstacles
             NodeList obsNodes = doc.getElementsByTagName("Obstacle");
             for (int i = 0; i < obsNodes.getLength(); i++) {
                 Element obsElem = (Element) obsNodes.item(i);
@@ -129,16 +138,15 @@ public class ImportExportUtils {
                 obstacles.add(obs);
             }
 
-            // 2. Import Runways
+            // Parse Runways
             NodeList rwyNodes = doc.getElementsByTagName("Runway");
             for (int i = 0; i < rwyNodes.getLength(); i++) {
                 Element rwyElem = (Element) rwyNodes.item(i);
                 Runway rwy = parseRunway(rwyElem);
                 runways.add(rwy);
             }
-            
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException("XML parsing failed: " + e.getMessage(), e);
         }
     }
 
@@ -188,11 +196,35 @@ public class ImportExportUtils {
     }
 
     
-    //Helper: Safely get text content from XML element
+    //Safely get text content from XML element
      
     private static String getTextContent(Element parent, String tagName) {
         NodeList nodes = parent.getElementsByTagName(tagName);
         if (nodes.getLength() == 0) return "";
         return nodes.item(0).getTextContent();
+    }
+
+    // Set export directory
+    public static void setExportDirectory(String path) {
+        exportDirectory = path;
+    }
+
+    public static void exportRunways(List<Runway> runways) {
+        if (exportDirectory == null) {
+            throw new IllegalStateException("Please set the export directory first!");
+        }
+        // Generate a timestamped filename to avoid overwriting
+        String fileName = "runways_export_" + System.currentTimeMillis() + ".xml";
+        File outputFile = new File(exportDirectory + File.separator + fileName);
+        exportObstaclesAndRunways(outputFile, new ArrayList<>(), runways);
+    }
+
+    public static void exportObstacles(List<Obstacle> obstacles) {
+        if (exportDirectory == null) {
+            throw new IllegalStateException("Please set the export directory first!");
+        }
+        String fileName = "obstacles_export_" + System.currentTimeMillis() + ".xml";
+        File outputFile = new File(exportDirectory + File.separator + fileName);
+        exportObstaclesAndRunways(outputFile, obstacles, new ArrayList<>()); // Export obstacles only
     }
 }
