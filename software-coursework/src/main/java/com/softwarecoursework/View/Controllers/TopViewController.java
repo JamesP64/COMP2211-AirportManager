@@ -453,8 +453,10 @@ public class TopViewController implements Initializable {
               + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
               .getLDACalculation().getValue());
 
+
+
       String dateTimeString = getDateTimeString();
-      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA);
+      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable);
     }
 
     public static String getDateTimeString() {

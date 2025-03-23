@@ -5,12 +5,15 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
-
+import java.util.List;
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.BaseFont;
 import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
+import com.softwarecoursework.Model.DirectedRunway;
+import com.softwarecoursework.Model.RunwayList;
+import javafx.scene.control.TableView;
 
 public class ReportPDF {
 
@@ -39,7 +42,7 @@ public class ReportPDF {
     public ReportPDF() throws DocumentException, IOException {
     }
 
-    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA) {
+    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable) {
         try {
             System.out.println("Generating PDF");
             Document document = new Document();
@@ -47,6 +50,8 @@ public class ReportPDF {
             document.open();
             addTitlePage(document, time);
             addCalculationsPage(document, TODA, TORA, ASDA, LDA);
+            addTablePage(document,originalValuesTable,recalcValuesTable);
+
             document.close();
         } catch (Exception e) {
             e.printStackTrace();
@@ -115,6 +120,84 @@ public class ReportPDF {
 
         document.add(content);
         document.newPage();
+    }
+
+    private static void addTablePage(Document document, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable) throws DocumentException {
+        Paragraph content = new Paragraph();
+
+        //Page Title
+        Paragraph title = new Paragraph("Tables", subtitleFont);
+        title.setAlignment(Element.ALIGN_CENTER);
+        content.add(title);
+        addEmptyLine(content,1);
+
+        //Original values table
+        Paragraph tableTitle = new Paragraph("Original Values Table", subtitle2Font);
+        content.add(tableTitle);
+        addEmptyLine(content,1);
+        //Create table
+        PdfPTable pdfTable = setupTable();
+        //Populate table
+        List<DirectedRunway> runwayList = originalValuesTable.getItems();
+        for (DirectedRunway runway : runwayList) {
+            pdfTable.addCell(runway.getAirportName());
+            pdfTable.addCell(runway.getRunwayName());
+            pdfTable.addCell(String.valueOf(runway.getRunwayNum()));
+            pdfTable.addCell(runway.getRunwayLet());
+            pdfTable.addCell(String.valueOf(runway.getTORA()));
+            pdfTable.addCell(String.valueOf(runway.getTODA()));
+            pdfTable.addCell(String.valueOf(runway.getASDA()));
+            pdfTable.addCell(String.valueOf(runway.getLDA()));
+            pdfTable.addCell(String.valueOf(runway.getDisplacedThreshold()));
+            pdfTable.addCell(String.valueOf(runway.getStopway()));
+            pdfTable.addCell(String.valueOf(runway.getClearway()));
+        }
+        content.add(pdfTable);
+        addEmptyLine(content,1);
+
+        //Recalc values table
+        Paragraph recalcTableTitle = new Paragraph("Recalculated Values Table", subtitle2Font);
+        content.add(recalcTableTitle);
+        addEmptyLine(content,1);
+        //Create table
+        PdfPTable recalcPDFTable = setupTable();
+        //Populate table
+        List<DirectedRunway> recalcRunwayList = recalcValuesTable.getItems();
+        for (DirectedRunway runway : recalcRunwayList) {
+            recalcPDFTable.addCell(runway.getAirportName());
+            recalcPDFTable.addCell(runway.getRunwayName());
+            recalcPDFTable.addCell(String.valueOf(runway.getRunwayNum()));
+            recalcPDFTable.addCell(runway.getRunwayLet());
+            recalcPDFTable.addCell(String.valueOf(runway.getTORA()));
+            recalcPDFTable.addCell(String.valueOf(runway.getTODA()));
+            recalcPDFTable.addCell(String.valueOf(runway.getASDA()));
+            recalcPDFTable.addCell(String.valueOf(runway.getLDA()));
+            recalcPDFTable.addCell(String.valueOf(runway.getDisplacedThreshold()));
+            recalcPDFTable.addCell(String.valueOf(runway.getStopway()));
+            recalcPDFTable.addCell(String.valueOf(runway.getClearway()));
+        }
+        content.add(recalcPDFTable);
+
+        document.add(content);
+        document.newPage();
+    }
+
+    private static PdfPTable setupTable() {
+        float[] columnWidths = {1.3f, 1.4f, 0.8f, 0.8f, 1.1f, 1.1f, 1.1f, 1.1f, 1.3f, 1.4f, 1.4f};
+        PdfPTable pdfTable = new PdfPTable(columnWidths);
+        pdfTable.addCell("Airport");
+        pdfTable.addCell("Runway Name");
+        pdfTable.addCell("Num");
+        pdfTable.addCell("Let");
+        pdfTable.addCell("TORA");
+        pdfTable.addCell("TODA");
+        pdfTable.addCell("ASDA");
+        pdfTable.addCell("LDA");
+        pdfTable.addCell("Displace");
+        pdfTable.addCell("Stopway");
+        pdfTable.addCell("Clearway");
+        pdfTable.setWidthPercentage(97);
+        return pdfTable;
     }
 
     private static void addEmptyLine(Paragraph paragraph, int number) {
