@@ -11,8 +11,8 @@ class RunwayTest {
     void runwayConstructor() throws Exception{
         System.out.println("-----Starting runWayConstructor test-----");
 
-        DirectedRunway leftRunway = new DirectedRunway(9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway(27,"R",1200,1400,1300,1100,60,150,250);
+        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
+        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
         Runway runway = new Runway("Runway 09L/27R",leftRunway,rightRunway);
         System.out.println("Runway object created: " + runway);
 

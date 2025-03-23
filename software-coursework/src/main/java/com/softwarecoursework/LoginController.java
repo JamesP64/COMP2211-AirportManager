@@ -27,7 +27,6 @@ public class LoginController
 
     private CalculationBreakdown towardsBreakdown;
     private CalculationBreakdown awayBreakdown;
-    private RunwayCalculator calculator;
 
     @FXML
     private void handleNextView(ActionEvent event) throws IOException {
@@ -44,8 +43,6 @@ public class LoginController
             Parent root = loader.load();
 
             topViewController = loader.getController();
-
-            topViewController.setCalculator(calculator);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -69,9 +66,6 @@ public class LoginController
         this.awayBreakdown = awayBreakdown;
     }
 
-    public void setCalculator(RunwayCalculator calculator){
-        this.calculator = calculator;
-    }
 
     private boolean authenticate(String username, String password)
     {

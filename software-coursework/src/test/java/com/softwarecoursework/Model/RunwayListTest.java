@@ -13,8 +13,8 @@ class RunwayListTest {
         System.out.println("\n----- addRunway test -----");
 
         System.out.println("Creating a multidirectional runway...");
-        DirectedRunway leftRunway = new DirectedRunway(9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway(27,"R",1200,1400,1300,1100,60,150,250);
+        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
+        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
 
         System.out.println("Adding it to a runway list...");
         RunwayList runwayList = RunwayList.getInstance();
@@ -48,8 +48,8 @@ class RunwayListTest {
         System.out.println("\n----- getRunway test -----");
 
         System.out.println("Creating a multidirectional runway...");
-        DirectedRunway leftRunway = new DirectedRunway(9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway(27,"R",1200,1400,1300,1100,60,150,250);
+        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
+        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
 
         System.out.println("Adding it to a runway list...");
         RunwayList runwayList = RunwayList.getInstance();
@@ -73,8 +73,8 @@ class RunwayListTest {
         System.out.println("\n----- getRunwayNonexistent test -----");
 
         System.out.println("Creating a multidirectional runway...");
-        DirectedRunway leftRunway = new DirectedRunway(9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway(27,"R",1200,1400,1300,1100,60,150,250);
+        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
+        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
         RunwayList runwayList = RunwayList.getInstance();
         Runway runway = new Runway("09L/27R",leftRunway,rightRunway);
         runwayList.addRunway(runway);

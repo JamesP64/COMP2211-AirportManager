@@ -4,8 +4,14 @@ import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayList;
+
+import java.io.File;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+
+import com.softwarecoursework.Utils.ImportExportUtils;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -16,11 +22,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 public class AirportConfigController implements Initializable {
@@ -66,6 +72,16 @@ public class AirportConfigController implements Initializable {
 
   // Stages
   private Stage editRunwayStage;
+  @FXML
+  private Button findFileButton;
+  @FXML
+  private Button setExportButton;
+  @FXML
+  private TextField importFilePathField;
+  @FXML
+  private TextField exportDirPathField;
+  @FXML
+  private Button exportButton;
 
 
   @Override
@@ -264,18 +280,26 @@ public class AirportConfigController implements Initializable {
   private void loadRunwayData() {
     System.out.println("Loading runway data");
     flattenedData.clear();
+
     for (Runway runway : runwayLst.getRunways()) {
+      // Check if LeftRunway and RightRunway are null
+      if (runway.getLeftRunway() == null || runway.getRightRunway() == null) {
+        showAlert("Error: Imported runway data is incomplete!");
+        return;
+      }
+
       // Add left runway
       DirectedRunway left = runway.getLeftRunway();
-      left.setRunwayName(runway.getLeftRunway().getRunwayNum() + runway.getLeftRunway().getRunwayLet());
+      left.setRunwayName(left.getRunwayNum() + left.getRunwayLet());
       flattenedData.add(left);
 
       // Add right runway
       DirectedRunway right = runway.getRightRunway();
-      right.setRunwayName(runway.getRightRunway().getRunwayNum() + runway.getRightRunway().getRunwayLet());
+      right.setRunwayName(right.getRunwayNum() + right.getRunwayLet());
       flattenedData.add(right);
     }
-    // Populate the table with the flattened data
+
+    // Force set table data source
     airportTV.setItems(flattenedData);
   }
 
@@ -332,4 +356,79 @@ public class AirportConfigController implements Initializable {
     alert.showAndWait();
   }
 
+
+  // Handle "Find File" button click event
+  @FXML
+  private void handleFindFile(ActionEvent event) {
+    FileChooser fileChooser = new FileChooser();
+    fileChooser.setTitle("Select XML File to Import");
+    fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML Files", "*.xml"));
+    File selectedFile = fileChooser.showOpenDialog(null);
+
+    if (selectedFile != null) {
+      importFilePathField.setText(selectedFile.getAbsolutePath());
+      try {
+        // Clear old data and import new data
+        List<Runway> importedRunways = new ArrayList<>();
+        ImportExportUtils.importObstaclesAndRunways(
+                selectedFile,
+                new ArrayList<>(), // Pass an empty list if obstacles are not being imported
+                importedRunways
+        );
+
+        // Update the RunwayList instance
+        runwayLst.getRunways().clear();
+        runwayLst.getRunways().addAll(importedRunways);
+
+        // Force refresh the table
+        loadRunwayData();
+        airportTV.refresh(); // Explicitly refresh the table view
+
+        showSuccessAlert("Successfully imported " + importedRunways.size() + " runway records!");
+      } catch (Exception e) {
+        showErrorAlert("Import failed: " + e.getMessage());
+      }
+    }
+  }
+
+  // Handle the "Set Export Location" button click event
+  @FXML
+  private void handleSetExport(ActionEvent event) {
+    DirectoryChooser directoryChooser = new DirectoryChooser();
+    directoryChooser.setTitle("Select Export Directory");
+    File selectedDir = directoryChooser.showDialog(null);
+
+    if (selectedDir != null) {
+      exportDirPathField.setText(selectedDir.getAbsolutePath());
+      ImportExportUtils.setExportDirectory(selectedDir.getAbsolutePath());
+    }
+  }
+  @FXML
+  private void handleExport(ActionEvent event) {
+    try {
+      // Call a utility class to export data
+      ImportExportUtils.exportRunways(runwayLst.getRunways());
+      showSuccessAlert("Export completed successfully!");
+    } catch (Exception e) {
+      showErrorAlert("Export failed: " + e.getMessage());
+    }
+  }
+
+  // Display success message
+  protected void showSuccessAlert(String message) {
+    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+    alert.setTitle("Success");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
+  }
+
+  // Display error message
+  protected void showErrorAlert(String message) {
+    Alert alert = new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Error");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
+  }
 }

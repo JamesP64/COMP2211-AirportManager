@@ -13,9 +13,9 @@
 <VBox style="-fx-background-color: #FFFFFF" stylesheets="styles.css" fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.SettingsController">
     <children>
         <!-- Title -->
-        <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
+        <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Settings" textAlignment="CENTER">
             <font>
-                <Font name="Inter Regular" size="60.0" />
+                <Font name="Inter Regular" size="40.0" />
             </font>
         </Text>
 
