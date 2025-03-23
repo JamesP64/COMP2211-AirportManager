@@ -1,11 +1,9 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
 
 public class EditRunwayController extends AddRunwayController {
 

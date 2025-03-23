@@ -9,9 +9,10 @@
 
 <!-- Main VBox -->
 
-<VBox style="-fx-background-color: #FFFFFF" fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0" stylesheets="styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.TopViewController">
+<VBox style="-fx-background-color: #FFFFFF" fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0" stylesheets="styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.TopViewController">
     <children>
         <!-- Title -->
+        <Button id="button" onAction="#exportButtonClicked" prefWidth="Infinity" text="Export" />
         <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
             <font>
                 <Font name="Inter Regular" size="30.0" />
@@ -27,7 +28,7 @@
                           prefWidth="100" prefHeight="50">
                 </TextArea>
                 <ImageView fx:id="runwayImageView">
-                    <Image url="@Images/fullRunway.png" />
+                    <Image url="@../Images/fullRunway.png" />
                 </ImageView>
             </StackPane>
 

@@ -1,4 +1,4 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
@@ -6,8 +6,11 @@ import com.softwarecoursework.Model.ObstacleList;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
+
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.softwarecoursework.ReportPDF;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -411,7 +414,7 @@ public class TopViewController implements Initializable {
   void settingsButtonClicked(ActionEvent event) {
     System.out.println("settingsButtonClicked");
     try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
       Parent root = loader.load();
 
@@ -428,6 +431,11 @@ public class TopViewController implements Initializable {
     }
 
 
+  }
+
+  @FXML
+  void exportButtonClicked(ActionEvent event) {
+      ReportPDF.generatePDF();
   }
 
 

@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.control.TextField?>
 
-<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.AirportConfigController">
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.AirportConfigController">
     <!-- Title -->
     <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Airport Configuration Settings" textAlignment="CENTER">
         <font>
@@ -78,7 +78,7 @@
             <graphic>
                 <ImageView fitHeight="40.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@Images/backArrowWhite.png" />
+                        <Image url="@../Images/backArrowWhite.png" />
                     </image>
                 </ImageView>
             </graphic>

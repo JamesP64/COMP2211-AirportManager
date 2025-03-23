@@ -1,7 +1,7 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Controllers;
 
+import com.softwarecoursework.InputForm;
 import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
