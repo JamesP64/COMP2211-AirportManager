@@ -1,4 +1,4 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
@@ -106,7 +106,7 @@ public class ObstacleConfigController implements Initializable {
 
         // Try load the settings scene
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
@@ -134,7 +134,7 @@ public class ObstacleConfigController implements Initializable {
         }
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/addObstacle.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/addObstacle.fxml"));
             Parent root = loader.load();
             var addObstacleControl = (AddObstacleController) loader.getController();
             addObstacleControl.setObstacleConfigController(this);
@@ -187,7 +187,7 @@ public class ObstacleConfigController implements Initializable {
 
         // Try edit it
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/editObstacle.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/editObstacle.fxml"));
             Parent root = loader.load();
             var editObstacleControl = (EditObstacleController) loader.getController();
             editObstacleControl.setObstacleConfigController(this);

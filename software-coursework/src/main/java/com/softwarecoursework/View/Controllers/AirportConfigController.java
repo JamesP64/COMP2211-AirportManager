@@ -1,7 +1,6 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayList;
 
@@ -143,7 +142,7 @@ public class AirportConfigController implements Initializable {
 
     // Try load the settings scene
     try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/settings.fxml"));
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
       Parent root = loader.load();
 
@@ -165,7 +164,7 @@ public class AirportConfigController implements Initializable {
     System.out.println("add runway button clicked");
 
     try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/addRunway.fxml"));
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/addRunway.fxml"));
       Parent root = loader.load();
       var addRunwayControl = (AddRunwayController) loader.getController();
       addRunwayControl.setAiportConfigController(this);
@@ -259,7 +258,7 @@ public class AirportConfigController implements Initializable {
 
     // Try edit it
     try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/editRunway.fxml"));
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/editRunway.fxml"));
       Parent root = loader.load();
       var editRunwayControl = (EditRunwayController) loader.getController();
       editRunwayControl.setAiportConfigController(this);

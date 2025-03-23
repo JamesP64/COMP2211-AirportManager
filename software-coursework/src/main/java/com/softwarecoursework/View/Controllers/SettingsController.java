@@ -1,4 +1,4 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Controllers;
 
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
@@ -11,9 +11,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.text.Text;
-
-import java.net.URL;
-import java.util.ResourceBundle;
 
 public class SettingsController {
 
@@ -47,7 +44,7 @@ public class SettingsController {
 
         // Try load the top view scene
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/topView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
@@ -71,7 +68,7 @@ public class SettingsController {
 
         // Try load the airport settings scene
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/airportConfig.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/airportConfig.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
@@ -95,7 +92,7 @@ public class SettingsController {
 
         // Try load the obstacle settings scene
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/obstacleConfig.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/obstacleConfig.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 

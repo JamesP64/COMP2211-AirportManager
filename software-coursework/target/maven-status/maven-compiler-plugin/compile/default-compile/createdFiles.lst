@@ -6,6 +6,7 @@ com\softwarecoursework\LoginController.class
 com\softwarecoursework\Model\RunwayCalculator.class
 com\softwarecoursework\AirportConfigController.class
 com\softwarecoursework\Model\RunwayList.class
+com\softwarecoursework\ReportPDF.class
 com\softwarecoursework\Utils\ImportExportUtils.class
 com\softwarecoursework\Model\CalculationBreakdown.class
 com\softwarecoursework\View\App.class

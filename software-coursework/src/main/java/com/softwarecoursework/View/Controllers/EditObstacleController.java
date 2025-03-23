@@ -1,4 +1,4 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Model.Obstacle;
 import javafx.fxml.FXML;

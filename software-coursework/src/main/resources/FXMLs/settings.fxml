@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.geometry.Insets?>
-<VBox style="-fx-background-color: #FFFFFF" stylesheets="styles.css" fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.SettingsController">
+<VBox style="-fx-background-color: #FFFFFF" stylesheets="styles.css" fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.SettingsController">
     <children>
         <!-- Title -->
         <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Settings" textAlignment="CENTER">
@@ -51,7 +51,7 @@
             <!-- Toggle -->
             <ImageView fx:id="toggleImage" fitHeight="80.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true">
                 <image>
-                    <Image url="@Images/togglableTrue.png" />
+                    <Image url="@../Images/togglableTrue.png" />
                 </image></ImageView>
         </HBox>
 
@@ -62,7 +62,7 @@
                 <graphic>
                     <ImageView fitHeight="40.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
                         <image>
-                            <Image url="@Images/backArrowWhite.png" />
+                            <Image url="@../Images/backArrowWhite.png" />
                         </image>
                     </ImageView>
                 </graphic>

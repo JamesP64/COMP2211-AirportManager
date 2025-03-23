@@ -1,11 +1,8 @@
 package com.softwarecoursework;
 
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.List;
-
 import com.softwarecoursework.Model.*;
 
+import com.softwarecoursework.View.Controllers.LoginController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -64,7 +61,7 @@ public class Main extends Application{
 
       RunwayCalculator runwayCalculator = new RunwayCalculator(scenario1RunwayList,obstacle1List);
 
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/login.fxml"));
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/login.fxml"));
       Parent root = loader.load();
 
       LoginController loginController = loader.getController();
