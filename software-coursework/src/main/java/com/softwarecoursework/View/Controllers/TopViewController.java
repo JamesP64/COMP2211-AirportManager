@@ -8,6 +8,9 @@ import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
 
 import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import com.softwarecoursework.ReportPDF;
@@ -185,9 +188,6 @@ public class TopViewController implements Initializable {
     this.calculator = calculator;
 }
 */
-
-
-
 
   private void loadAirportDropdown() {
     airportDropdown.getItems().clear();
@@ -429,14 +429,51 @@ public class TopViewController implements Initializable {
     } catch (Exception e) {
       System.err.println(e.getMessage());
     }
-
-
   }
 
-  @FXML
-  void exportButtonClicked(ActionEvent event) {
-      ReportPDF.generatePDF();
-  }
+    @FXML
+    void exportButtonClicked(ActionEvent event) {
+      String TODA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+              + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
+              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+              .getTODACalculation().getValue());
+
+      String TORA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+              + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
+              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+              .getTORACalculation().getValue());
+
+      String ASDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+              + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
+              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+              .getASDACalculation().getValue());
+
+      String LDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+              + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
+              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+              .getLDACalculation().getValue());
+
+      String dateTimeString = getDateTimeString();
+      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA);
+    }
+
+    public static String getDateTimeString() {
+        LocalDateTime now = LocalDateTime.now();
+        int day = now.getDayOfMonth();
+        String suffix;
+        if (day == 1 || day == 21 || day == 31) {
+            suffix = "st";
+        } else if (day == 2 || day == 22) {
+            suffix = "nd";
+        } else if (day == 3 || day == 23) {
+            suffix = "rd";
+        } else {
+            suffix = "th";
+        }
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE d'" + suffix + "' MMMM yyyy h:mma", Locale.ENGLISH);
+        return now.format(formatter);
+    }
 
 
 }
