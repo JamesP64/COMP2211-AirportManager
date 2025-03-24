@@ -301,7 +301,6 @@ public class TopViewController implements Initializable {
         System.out.println("Selected Obstacle: " + obstacle.getName());
         obstacleDropdown.setText(obstacle.getName());
         selectedObstacle = obstacle;
-        runwayLeftNum.setText(selectedRunway.getName());
       });
       obstacleDropdown.getItems().add(item);
     }
