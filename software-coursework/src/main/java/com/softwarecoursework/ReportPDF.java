@@ -42,15 +42,17 @@ public class ReportPDF {
     public ReportPDF() throws DocumentException, IOException {
     }
 
-    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable) {
+    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport, Boolean isObstacle) {
         try {
             System.out.println("Generating PDF");
             Document document = new Document();
             PdfWriter.getInstance(document, new FileOutputStream(FILE));
             document.open();
             addTitlePage(document, time);
-            addCalculationsPage(document, TODA, TORA, ASDA, LDA);
-            addTablePage(document,originalValuesTable,recalcValuesTable);
+            if (isObstacle) {
+                addCalculationsPage(document, TODA, TORA, ASDA, LDA);
+            }
+            addTablePage(document,originalValuesTable,recalcValuesTable, obstacle, airport);
 
             document.close();
         } catch (Exception e) {
@@ -118,11 +120,17 @@ public class ReportPDF {
         Paragraph lda = new Paragraph(LDA, normalFont);
         content.add(lda);
 
+        String image1Path = "src/main/resources/Images/ReportStyleTriangles.png";
+        Image image1 = Image.getInstance(image1Path);
+        image1.setAbsolutePosition(-40,-60);
+        image1.scaleAbsolute(400,400);
+        content.add(image1);
+
         document.add(content);
         document.newPage();
     }
 
-    private static void addTablePage(Document document, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable) throws DocumentException {
+    private static void addTablePage(Document document, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport) throws DocumentException, IOException {
         Paragraph content = new Paragraph();
 
         //Page Title
@@ -130,6 +138,11 @@ public class ReportPDF {
         title.setAlignment(Element.ALIGN_CENTER);
         content.add(title);
         addEmptyLine(content,1);
+
+        Paragraph obstacleInfo = new Paragraph("Selected obstacle: " + obstacle, subtitle2Font);
+        content.add(obstacleInfo);
+        Paragraph airportInfo = new Paragraph("Selected airport: " + airport, subtitle2Font);
+        content.add(airportInfo);
 
         //Original values table
         Paragraph tableTitle = new Paragraph("Original Values Table", subtitle2Font);
@@ -178,12 +191,18 @@ public class ReportPDF {
         }
         content.add(recalcPDFTable);
 
+        String image1Path = "src/main/resources/Images/ReportStyleTriangles.png";
+        Image image1 = Image.getInstance(image1Path);
+        image1.setAbsolutePosition(-40,-60);
+        image1.scaleAbsolute(400,400);
+        content.add(image1);
+
         document.add(content);
         document.newPage();
     }
 
     private static PdfPTable setupTable() {
-        float[] columnWidths = {1.3f, 1.4f, 0.8f, 0.8f, 1.1f, 1.1f, 1.1f, 1.1f, 1.3f, 1.4f, 1.4f};
+        float[] columnWidths = {1.5f, 1.4f, 0.8f, 0.8f, 1.1f, 1.1f, 1.1f, 1.1f, 1.3f, 1.4f, 1.4f};
         PdfPTable pdfTable = new PdfPTable(columnWidths);
         pdfTable.addCell("Airport");
         pdfTable.addCell("Runway Name");

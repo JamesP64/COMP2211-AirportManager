@@ -118,6 +118,12 @@ public class TopViewController implements Initializable {
   private Obstacle selectedObstacle = null; //Selected runway from dropdown
   private String selectedAirport = null;
 
+  String TORA;
+  String TODA;
+  String ASDA;
+  String LDA;
+  Boolean isObstacle = false;
+
   @Override
   public void initialize(URL url, ResourceBundle resourceBundle) {
     loadAirportDropdown();
@@ -182,12 +188,6 @@ public class TopViewController implements Initializable {
     recalcValuesTable.getSortOrder().add(rColRunwayDesignator);
     recalcValuesTable.sort();
   }
-
-  /*
-  public void setCalculator(RunwayCalculator calculator) {
-    this.calculator = calculator;
-}
-*/
 
   private void loadAirportDropdown() {
     airportDropdown.getItems().clear();
@@ -266,7 +266,7 @@ public class TopViewController implements Initializable {
     runwayDropdown.getItems().add(runwayitem);
   }
 
-    private void loadViewDropdown() {
+  private void loadViewDropdown() {
         viewDropdown.getItems().clear();
 
         MenuItem topDownItem = new MenuItem("Top-Down View");
@@ -285,6 +285,7 @@ public class TopViewController implements Initializable {
     }
 
   private void loadObstacleDropdown() {
+    selectedObstacle = null;
     obstacleDropdown.getItems().clear();
 
     MenuItem selectItem = new MenuItem("None");
@@ -433,30 +434,55 @@ public class TopViewController implements Initializable {
 
     @FXML
     void exportButtonClicked(ActionEvent event) {
-      String TODA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-              .getTODACalculation().getValue());
 
-      String TORA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-              .getTORACalculation().getValue());
+      if (selectedAirport == null) {
+          Alert alert = new Alert(AlertType.ERROR);
+          alert.setTitle("Error");
+          alert.setHeaderText(null);alert.setContentText("Input Error: Select an option for airport");
+          alert.showAndWait();
+      }else if (selectedObstacle == null && obstacleDropdown.getText() != "None"){
+          Alert alert = new Alert(AlertType.ERROR);
+          alert.setTitle("Error");
+          alert.setHeaderText(null);
+          alert.setContentText("Input Error: Select an option for obstacle");
+          alert.showAndWait();
+      }
 
-      String ASDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-              .getASDACalculation().getValue());
+      if (selectedObstacle != null) {
+          isObstacle = true;
+          TODA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                  + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
+                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                  .getTODACalculation().getValue());
 
-      String LDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-              + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
-              + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-              .getLDACalculation().getValue());
+          TORA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                  + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
+                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                  .getTORACalculation().getValue());
 
+          ASDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                  + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
+                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                  .getASDACalculation().getValue());
 
-
+          LDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                  + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
+                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                  .getLDACalculation().getValue());
+      }else {
+          isObstacle = false;
+      }
       String dateTimeString = getDateTimeString();
-      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable);
+
+      String selectedObstacleReport;
+      if (selectedObstacle == null) {
+          selectedObstacleReport = "None";
+      }else {
+          selectedObstacleReport = selectedObstacle.getName();
+      }
+
+      System.out.println(selectedAirport);
+      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
     }
 
     public static String getDateTimeString() {
