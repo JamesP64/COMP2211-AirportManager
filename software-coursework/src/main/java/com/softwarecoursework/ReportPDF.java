@@ -7,7 +7,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
 import java.util.regex.Pattern;
-
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.BaseFont;
 import com.itextpdf.text.pdf.PdfPCell;
@@ -41,14 +40,15 @@ public class ReportPDF {
     private static Font subtitle2Font = new Font(interBaseFont, 15, Font.BOLD);
     private static Font normalFont = new Font(interBaseFont, 12);
 
+
     public ReportPDF() throws DocumentException, IOException {
     }
 
-    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport, Boolean isObstacle, int selectedFormat) {
+    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport, Boolean isObstacle) {
         if (!validateTime(time)) {
             throw new IllegalArgumentException("Time format invalid");
         }
-        
+
         try {
             System.out.println("Generating PDF");
             Document document = new Document();
@@ -64,6 +64,7 @@ public class ReportPDF {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
     }
 
     private static Boolean validateTime(String time) {
