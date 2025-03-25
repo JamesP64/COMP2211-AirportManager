@@ -2,6 +2,7 @@ package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.InputForm;
 import com.softwarecoursework.Model.Obstacle;
+import com.softwarecoursework.Model.ObstacleList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
@@ -19,8 +20,11 @@ public class AddObstacleController extends InputForm {
 
     @FXML
     protected TextField rightThresholdField;
+    @FXML
+    protected TextField centrelineField;
 
     protected ObstacleConfigController obstacleConfigController;
+    private ObstacleList obstacleList = ObstacleList.getInstance();
 
     @FXML
     protected void cancelButtonClicked(ActionEvent event) {
@@ -31,15 +35,24 @@ public class AddObstacleController extends InputForm {
     private void addButtonClicked(ActionEvent event) {
 
         // Get text field inputs
-        String name = obstacleNameField.getText();
+        String inputname = obstacleNameField.getText();
         String heightText = heightField.getText();
         String leftThreshText = leftThresholdField.getText();
         String rightThreshText = rightThresholdField.getText();
+        String centrelineText = centrelineField.getText();
+
+        //Parameter Checking
 
         // Check it has a valid name
-        if (name.trim().isEmpty()) {
+        if (inputname.trim().isEmpty()) {
             showAlert("Error: Name can't be empty!");
             return;
+        }
+
+        for (Obstacle obs : obstacleList.getObstacleList()) {
+          if (obs.getName().equalsIgnoreCase(inputname)) {
+            showAlert("Error: Name already exists!");
+          }
         }
 
         // Check the height is a positive integer
@@ -60,15 +73,21 @@ public class AddObstacleController extends InputForm {
             return;
         }
 
+      if (!isInt(centrelineText)) {
+        showAlert("Error: Centre line distance must be an integer!");
+        return;
+      }
+
         // Convert to valid inputs
         int height = Integer.parseInt(heightText);
         int leftThreshold = Integer.parseInt(leftThreshText);
         int rightThreshold = Integer.parseInt(rightThreshText);
+        int centreline = Integer.parseInt(centrelineText);
 
-        System.out.println("Obstacle Name: " + name + "\n" + "Height: " + height + "\n" + "Left Threshold Distance: " + leftThreshold + "\n" + "Right Threshold Distance: " + rightThreshold);
+        System.out.println("Obstacle Name: " + inputname + "\n" + "Height: " + height + "\n" + "Left Threshold Distance: " + leftThreshold + "\n" + "Right Threshold Distance: " + rightThreshold + "\n" + "Centre Line Distance: " + centreline);
 
         try {
-            Obstacle obstacle = new Obstacle(name, height, leftThreshold, rightThreshold);
+            Obstacle obstacle = new Obstacle(inputname, height, leftThreshold, rightThreshold,centreline);
             obstacleConfigController.addObstacle(obstacle);
         } catch (Exception e){
             System.err.println(e.getMessage());

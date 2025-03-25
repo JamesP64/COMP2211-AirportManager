@@ -1,18 +1,7 @@
 package com.softwarecoursework.View.Controllers;
 
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.Model.RunwayCalculator;
-import com.softwarecoursework.Utils.ImportExportUtils;
-import com.softwarecoursework.View1;
-
-import java.io.File; 
-import java.io.IOException;
-import java.util.Objects;
-
-public class Controller {
-
+public class OldController {
+/*
   private final RunwayCalculator model;
   private final View1 view;
 
@@ -205,4 +194,6 @@ private void handleExportCommand(String[] parts) {
       System.err.println("Export failed: " + e.getMessage());
   }
 }
+
+ */
 }

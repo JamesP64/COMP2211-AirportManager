@@ -16,10 +16,10 @@ public class ObstacleList {
     if (instance == null) {
         try {
             instance = new ObstacleList(new ArrayList<>(List.of(
-                    new Obstacle("o1", 12, -50, 3646),
-                    new Obstacle("o2", 25, 500, 2853),
-                    new Obstacle("o3", 15, 3203, 150),
-                    new Obstacle("o4", 20, 3546, 50)
+                    new Obstacle("o1", 12, -50, 3646,0),
+                    new Obstacle("o2", 25, 500, 2853,-20),
+                    new Obstacle("o3", 15, 3203, 150,60),
+                    new Obstacle("o4", 20, 3546, 50,20)
             )));
         } catch (Exception e) {
             throw new RuntimeException(e);

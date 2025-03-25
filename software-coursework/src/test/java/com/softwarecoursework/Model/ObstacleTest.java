@@ -50,9 +50,7 @@ class ObstacleTest {
     System.out.println("\n-----Starting obstacleInvalidHeight test-----");
 
     System.out.println("Creating an obstacle with negative height");
-    IOException exception = assertThrows(IOException.class, () -> {
-      new Obstacle("aircraft", -10000, -200, 300, 10);
-    });
+    IOException exception = assertThrows(IOException.class, () -> new Obstacle("aircraft", -10000, -200, 300, 10));
     System.out.println("Caught exception: " + exception.getMessage());
     assertEquals("Negative Height", exception.getMessage());
   }
@@ -63,9 +61,7 @@ class ObstacleTest {
     System.out.println("\n-----Starting obstacleInvalidNameNull test-----");
 
     System.out.println("Creating an obstacle with a null name");
-    IOException exception = assertThrows(IOException.class, () -> {
-      new Obstacle(null, 10000, -200, 300, 19);
-    });
+    IOException exception = assertThrows(IOException.class, () -> new Obstacle(null, 10000, -200, 300, 19));
     System.out.println("Caught exception: " + exception.getMessage());
     assertEquals("Empty Name or Null", exception.getMessage());
   }
@@ -76,9 +72,7 @@ class ObstacleTest {
     System.out.println("\n-----Starting obstacleInvalidNameEmpty test-----");
 
     System.out.println("Creating an obstacle with an empty name");
-    IOException exception = assertThrows(IOException.class, () -> {
-      new Obstacle("", 10000, -200, 300, 10);
-    });
+    IOException exception = assertThrows(IOException.class, () -> new Obstacle("", 10000, -200, 300, 10));
     System.out.println("Caught exception: " + exception.getMessage());
     assertEquals("Empty Name or Null", exception.getMessage());
   }

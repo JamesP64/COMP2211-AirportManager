@@ -46,6 +46,7 @@ public class ImportExportUtils {
                 createTextElement(doc, obsElem, "height", String.valueOf(obs.getHeight()));
                 createTextElement(doc, obsElem, "leftThresholdDist", String.valueOf(obs.getLeftThresholdDistance()));
                 createTextElement(doc, obsElem, "rightThresholdDist", String.valueOf(obs.getRightThresholdDistance()));
+                createTextElement(doc, obsElem, "centrelineDist", String.valueOf(obs.getCentreLineDistance()));
                 
                 obstaclesElem.appendChild(obsElem);
             }
@@ -159,7 +160,8 @@ public class ImportExportUtils {
         int height = Integer.parseInt(getTextContent(elem, "height"));
         int leftDist = Integer.parseInt(getTextContent(elem, "leftThresholdDist"));
         int rightDist = Integer.parseInt(getTextContent(elem, "rightThresholdDist"));
-        return new Obstacle(name, height, leftDist, rightDist);
+        int centreline = Integer.parseInt(getTextContent(elem, "centrelineDist"));
+        return new Obstacle(name, height, leftDist, rightDist,centreline);
     }
 
     
