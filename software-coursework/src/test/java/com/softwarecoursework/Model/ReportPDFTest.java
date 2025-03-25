@@ -4,6 +4,7 @@ import com.softwarecoursework.ReportPDF;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.scene.control.TableView;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,9 +21,13 @@ public class ReportPDFTest {
     private String testASDA;
     private String testLDA;
 
+    @BeforeAll
+    void javaFXSetUP() {
+        Platform.startup(() -> {});
+    }
+
     @BeforeEach
     void setUp() {
-        Platform.startup(() -> {});
         originalValuesTable = new TableView<>(FXCollections.observableArrayList());
         recalcValuesTable = new TableView<>(FXCollections.observableArrayList());
         testTODA = "9R\n" +
@@ -63,7 +68,7 @@ public class ReportPDFTest {
     @Test
     void testGeneratePDF_CreatesFileSuccessfully() {
         System.out.println("Generating a new PDF...");
-        assertDoesNotThrow(() -> ReportPDF.generatePDF("Test Time", testTODA, testTORA, testASDA, testLDA, originalValuesTable, recalcValuesTable, "Obstacle1", "Airport1", true));
+        assertDoesNotThrow(() -> ReportPDF.generatePDF("Tuesday 25th March 2025 12:40PM", testTODA, testTORA, testASDA, testLDA, originalValuesTable, recalcValuesTable, "Obstacle1", "Airport1", true));
 
         File file = new File(testFile);
         assertTrue(file.exists(), "PDF file was not created");
@@ -72,7 +77,7 @@ public class ReportPDFTest {
     }
 
     @Test
-    void testGeneratePDF_invalidTime() {
+    void testGeneratePDF_invalidTime()  {
         System.out.println("Generating a new PDF with invalid time format...");
 
         String invalidTime = "March 25th 2025 12:40PM";
