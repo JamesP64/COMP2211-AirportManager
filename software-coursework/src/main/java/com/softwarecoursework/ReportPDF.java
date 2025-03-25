@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
+import java.util.regex.Pattern;
+
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.BaseFont;
 import com.itextpdf.text.pdf.PdfPCell;
@@ -43,6 +45,10 @@ public class ReportPDF {
     }
 
     public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport, Boolean isObstacle) {
+        if (!validateTime(time)) {
+            throw new IllegalArgumentException("Time format invalid");
+        }
+        
         try {
             System.out.println("Generating PDF");
             Document document = new Document();
@@ -58,6 +64,17 @@ public class ReportPDF {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private static Boolean validateTime(String time) {
+        Pattern DATE_PATTERN = Pattern.compile(
+                "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\s"
+                        + "(\\d{1,2})(st|nd|rd|th)\\s"
+                        + "(January|February|March|April|May|June|July|August|September|October|November|December)\\s"
+                        + "(\\d{4})\\s"
+                        + "((0?[1-9]|1[0-2]):[0-5][0-9])(AM|PM)$"
+        );
+        return DATE_PATTERN.matcher(time).matches();
     }
 
     private static void addTitlePage(Document document, String time) throws DocumentException, IOException {
