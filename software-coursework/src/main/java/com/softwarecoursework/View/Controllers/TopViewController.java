@@ -477,11 +477,7 @@ public class TopViewController implements Initializable {
       }
 
       int selectedFormat = SettingsController.getFormat();
-      if (selectedFormat == 1) {
-          ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
-      }else {
-          ReportDOCX.generateDOCX(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
-      }
+      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
     }
 
     public static String getDateTimeString() {

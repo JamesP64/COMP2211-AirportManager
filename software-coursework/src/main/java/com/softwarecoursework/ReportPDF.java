@@ -40,10 +40,6 @@ public class ReportPDF {
     private static Font subtitle2Font = new Font(interBaseFont, 15, Font.BOLD);
     private static Font normalFont = new Font(interBaseFont, 12);
 
-
-    public ReportPDF() throws DocumentException, IOException {
-    }
-
     public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport, Boolean isObstacle) {
         if (!validateTime(time)) {
             throw new IllegalArgumentException("Time format invalid");
@@ -65,17 +61,6 @@ public class ReportPDF {
             e.printStackTrace();
         }
 
-    }
-
-    private static Boolean validateTime(String time) {
-        Pattern DATE_PATTERN = Pattern.compile(
-                "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\s"
-                        + "(\\d{1,2})(st|nd|rd|th)\\s"
-                        + "(January|February|March|April|May|June|July|August|September|October|November|December)\\s"
-                        + "(\\d{4})\\s"
-                        + "((0?[1-9]|1[0-2]):[0-5][0-9])(AM|PM)$"
-        );
-        return DATE_PATTERN.matcher(time).matches();
     }
 
     private static void addTitlePage(Document document, String time) throws DocumentException, IOException {
@@ -137,12 +122,6 @@ public class ReportPDF {
         content.add(new Paragraph("LDA:", subtitle2Font));
         Paragraph lda = new Paragraph(LDA, normalFont);
         content.add(lda);
-
-        String image1Path = "src/main/resources/Images/ReportStyleTriangles.png";
-        Image image1 = Image.getInstance(image1Path);
-        image1.setAbsolutePosition(-40,-60);
-        image1.scaleAbsolute(400,400);
-        content.add(image1);
 
         document.add(content);
         document.newPage();
@@ -209,12 +188,6 @@ public class ReportPDF {
         }
         content.add(recalcPDFTable);
 
-        String image1Path = "src/main/resources/Images/ReportStyleTriangles.png";
-        Image image1 = Image.getInstance(image1Path);
-        image1.setAbsolutePosition(-40,-60);
-        image1.scaleAbsolute(400,400);
-        content.add(image1);
-
         document.add(content);
         document.newPage();
     }
@@ -241,6 +214,17 @@ public class ReportPDF {
         for (int i = 0; i < number; i++) {
             paragraph.add(new Paragraph(" "));
         }
+    }
+
+    private static Boolean validateTime(String time) {
+        Pattern DATE_PATTERN = Pattern.compile(
+                "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\s"
+                        + "(\\d{1,2})(st|nd|rd|th)\\s"
+                        + "(January|February|March|April|May|June|July|August|September|October|November|December)\\s"
+                        + "(\\d{4})\\s"
+                        + "((0?[1-9]|1[0-2]):[0-5][0-9])(AM|PM)$"
+        );
+        return DATE_PATTERN.matcher(time).matches();
     }
 
 
