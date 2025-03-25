@@ -8,6 +8,24 @@
     -fx-font-family: Inter;
 }
 
+.button:hover {
+    -fx-background-color: #444444;
+}
+
+.dropdown {
+    -fx-background-color: #919191;
+    -fx-text-fill: black;
+    -fx-font-size: 25px;
+    -fx-padding: 5px 10px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-font-family: Inter;
+}
+
+.dropdown:hover {
+    -fx-background-color: #a0a0a0;
+}
+
 .calculateButton {
     -fx-background-color: #2C2C2C;
     -fx-text-fill: white;
@@ -16,10 +34,6 @@
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-font-family: Inter;
-}
-
-.button:hover {
-    -fx-background-color: #444444;
 }
 
 .compass-title {
