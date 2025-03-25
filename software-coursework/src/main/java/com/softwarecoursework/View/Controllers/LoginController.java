@@ -67,6 +67,7 @@ public class LoginController
 
     private boolean authenticate(String username, String password)
     {
-        return Authenticator.authenticate(username,password);
+        //TODO: call authenticator, need database setup first
+        return true;
     }
 }
