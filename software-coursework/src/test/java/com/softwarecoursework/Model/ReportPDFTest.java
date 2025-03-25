@@ -22,7 +22,7 @@ public class ReportPDFTest {
     private String testLDA;
 
     @BeforeAll
-    void javaFXSetUP() {
+    static void javaFXSetUP() {
         Platform.startup(() -> {});
     }
 
