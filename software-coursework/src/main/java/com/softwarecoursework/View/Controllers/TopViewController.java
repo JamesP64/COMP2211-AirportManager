@@ -439,12 +439,6 @@ public class TopViewController implements Initializable {
           alert.setTitle("Error");
           alert.setHeaderText(null);alert.setContentText("Input Error: Select an option for airport");
           alert.showAndWait();
-      }else if (selectedObstacle == null && obstacleDropdown.getText() != "None"){
-          Alert alert = new Alert(AlertType.ERROR);
-          alert.setTitle("Error");
-          alert.setHeaderText(null);
-          alert.setContentText("Input Error: Select an option for obstacle");
-          alert.showAndWait();
       }
 
       if (selectedObstacle != null) {
