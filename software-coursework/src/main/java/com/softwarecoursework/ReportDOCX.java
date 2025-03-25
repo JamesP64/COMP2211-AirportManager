@@ -3,6 +3,8 @@ package com.softwarecoursework;
 import com.itextpdf.text.Document;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.pdf.PdfWriter;
+import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
+import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.apache.poi.xwpf.usermodel.XWPFTable;
@@ -13,6 +15,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.regex.Pattern;
+import java.io.*;
+import java.util.*;
+import org.apache.poi.util.IOUtils;
+import org.apache.poi.xwpf.usermodel.*;
 
 public class ReportDOCX {
 
@@ -43,7 +49,22 @@ public class ReportDOCX {
         }
     }
 
-    private static void addTitlePage(XWPFDocument document, String time) throws DocumentException, IOException {
+    private static void addTitlePage(XWPFDocument document, String time) throws DocumentException, IOException, InvalidFormatException {
+        //Images
+        XWPFParagraph par = document.createParagraph();
+        XWPFRun run = par.createRun();
+
+        File image1 = new File("src/main/resources/Images/ReportStyleTriangles.png");
+        FileInputStream image1Data = new FileInputStream(image1);
+        int image1Type = XWPFDocument.PICTURE_TYPE_JPEG;
+        String image1FileName = image1.getName();
+        int image1Width = 400;
+        int image1Height = 400;
+        run.addPicture(image1Data, image1Type, image1FileName,
+                Units.toEMU(image1Width),
+                Units.toEMU(image1Height));
+
+
         // Add title and other text
         XWPFParagraph title = document.createParagraph();
         title.createRun().setText("Airport Runway Redeclaration Report");
