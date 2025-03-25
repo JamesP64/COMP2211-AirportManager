@@ -9,6 +9,7 @@ com\softwarecoursework\Model\CalculationBreakdown.class
 com\softwarecoursework\View\App.class
 com\softwarecoursework\View\Controllers\EditObstacleController.class
 com\softwarecoursework\Model\DirectedRunway.class
+com\softwarecoursework\ReportDOCX.class
 com\softwarecoursework\View\Controllers\TopViewController.class
 com\softwarecoursework\View\Controllers\EditRunwayController.class
 com\softwarecoursework\Model\Obstacle.class

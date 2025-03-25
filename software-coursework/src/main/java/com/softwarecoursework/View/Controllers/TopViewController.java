@@ -7,12 +7,14 @@ import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
 
+import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import com.softwarecoursework.ReportDOCX;
 import com.softwarecoursework.ReportPDF;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
@@ -432,7 +434,7 @@ public class TopViewController implements Initializable {
   }
 
     @FXML
-    void exportButtonClicked(ActionEvent event) {
+    void exportButtonClicked(ActionEvent event) throws IOException {
 
       if (selectedAirport == null) {
           Alert alert = new Alert(AlertType.ERROR);
@@ -475,7 +477,11 @@ public class TopViewController implements Initializable {
       }
 
       int selectedFormat = SettingsController.getFormat();
-      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle, selectedFormat);
+      if (selectedFormat == 1) {
+          ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
+      }else {
+          ReportDOCX.generateDOCX(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
+      }
     }
 
     public static String getDateTimeString() {
