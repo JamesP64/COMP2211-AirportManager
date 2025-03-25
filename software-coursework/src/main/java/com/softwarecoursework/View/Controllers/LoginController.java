@@ -1,5 +1,6 @@
 package com.softwarecoursework.View.Controllers;
 
+import com.softwarecoursework.Authenticator;
 import com.softwarecoursework.Model.CalculationBreakdown;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -55,7 +56,7 @@ public class LoginController
         }
     }
 
-
+    //TODO: Dont think we need these setters
     public void setTowardsBreakdown(CalculationBreakdown towardsBreakdown){
         this.towardsBreakdown = towardsBreakdown;
     }
@@ -64,9 +65,8 @@ public class LoginController
         this.awayBreakdown = awayBreakdown;
     }
 
-
     private boolean authenticate(String username, String password)
     {
-        return username.equals("") && password.equals("");
+        return Authenticator.authenticate(username,password);
     }
 }
