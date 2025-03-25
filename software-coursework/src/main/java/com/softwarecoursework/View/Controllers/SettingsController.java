@@ -20,6 +20,9 @@ public class SettingsController {
     @FXML private Text compassDescription;
     @FXML private ImageView toggleImage;
 
+    // 1 == pdf, 2 == docx
+    private static int format = 1;
+
     public void initialize() {
         title.styleProperty().bind(
                 Bindings.concat("-fx-font-size: ", rootContainer.widthProperty().divide(15).asString(), ";")
@@ -107,6 +110,20 @@ public class SettingsController {
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
+    }
+
+    @FXML
+    void pdfAction(ActionEvent event) {
+        format = 1;
+    }
+
+    @FXML
+    void docxAction(ActionEvent event) {
+        format = 2;
+    }
+
+    public static int getFormat() {
+        return format;
     }
 
 }

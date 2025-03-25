@@ -68,7 +68,7 @@ public class ReportPDFTest {
     @Test
     void testGeneratePDF_CreatesFileSuccessfully() {
         System.out.println("Generating a new PDF...");
-        assertDoesNotThrow(() -> ReportPDF.generatePDF("Tuesday 25th March 2025 12:40PM", testTODA, testTORA, testASDA, testLDA, originalValuesTable, recalcValuesTable, "Obstacle1", "Airport1", true));
+        assertDoesNotThrow(() -> ReportPDF.generatePDF("Tuesday 25th March 2025 12:40PM", testTODA, testTORA, testASDA, testLDA, originalValuesTable, recalcValuesTable, "Obstacle1", "Airport1", true, 1));
 
         File file = new File(testFile);
         assertTrue(file.exists(), "PDF file was not created");
@@ -83,7 +83,7 @@ public class ReportPDFTest {
         String invalidTime = "March 25th 2025 12:40PM";
 
         assertThrows(IllegalArgumentException.class, () ->
-                ReportPDF.generatePDF(invalidTime, "testTODA", "testTORA", "testASDA", "testLDA", null, null, "Obstacle1", "Airport1", true)
+                ReportPDF.generatePDF(invalidTime, "testTODA", "testTORA", "testASDA", "testLDA", null, null, "Obstacle1", "Airport1", true, 1)
         );
         System.out.println("Illegal Argument Exception successfully thrown");
     }
