@@ -44,7 +44,7 @@ public class ReportPDF {
     public ReportPDF() throws DocumentException, IOException {
     }
 
-    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport, Boolean isObstacle) {
+    public static void generatePDF(String time, String TODA, String TORA, String ASDA, String LDA, TableView<DirectedRunway> originalValuesTable, TableView<DirectedRunway> recalcValuesTable, String obstacle, String airport, Boolean isObstacle, int selectedFormat) {
         if (!validateTime(time)) {
             throw new IllegalArgumentException("Time format invalid");
         }

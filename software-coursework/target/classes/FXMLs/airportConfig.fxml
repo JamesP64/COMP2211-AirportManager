@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.control.TextField?>
 
-<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.AirportConfigController">
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.AirportConfigController">
     <!-- Title -->
     <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Airport Configuration Settings" textAlignment="CENTER">
         <font>

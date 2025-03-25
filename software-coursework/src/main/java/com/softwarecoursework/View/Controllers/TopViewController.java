@@ -474,8 +474,8 @@ public class TopViewController implements Initializable {
           selectedObstacleReport = selectedObstacle.getName();
       }
 
-      System.out.println(selectedAirport);
-      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
+      int selectedFormat = SettingsController.getFormat();
+      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle, selectedFormat);
     }
 
     public static String getDateTimeString() {
