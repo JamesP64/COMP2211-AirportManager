@@ -25,6 +25,10 @@ public class Obstacle {
       throw new IOException("Empty Name or Null");
     }
 
+    if (centreLineDist > 75 || centreLineDist < -75) {
+      throw new IOException("Obstacle is not within 75m of centreline, therefore is not needed");
+    }
+
     this.name = name;
     this.height = height;
     this.leftThresholdDist = leftThresholdDist;

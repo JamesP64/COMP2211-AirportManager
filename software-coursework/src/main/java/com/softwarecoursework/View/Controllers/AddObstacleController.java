@@ -90,6 +90,7 @@ public class AddObstacleController extends InputForm {
             Obstacle obstacle = new Obstacle(inputname, height, leftThreshold, rightThreshold,centreline);
             obstacleConfigController.addObstacle(obstacle);
         } catch (Exception e){
+            showAlert("Error: " + e.getMessage());
             System.err.println(e.getMessage());
         }
 

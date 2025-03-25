@@ -72,6 +72,7 @@ public class EditObstacleController extends AddObstacleController {
             obstacleConfigController.editObstacle(obstacle, newObstacle);
         } catch (Exception e){
             System.err.println(e.getMessage());
+            showAlert("Error: " + e.getMessage());
         }
 
         closeWindow(event);
