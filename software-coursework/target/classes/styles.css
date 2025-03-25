@@ -21,3 +21,15 @@
 .button:hover {
     -fx-background-color: #444444;
 }
+
+.compass-title {
+    -fx-text-fill: black;
+    -fx-font-size: 13px;
+    -fx-font-family: Inter;
+}
+
+.compass-subtitle {
+    -fx-text-fill: #919191;
+    -fx-font-size: 10px;
+    -fx-font-family: Inter;
+}
