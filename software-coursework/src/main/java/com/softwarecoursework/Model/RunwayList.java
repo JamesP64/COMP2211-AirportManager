@@ -2,84 +2,85 @@ package com.softwarecoursework.Model;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 // This class stores the runways into a List so that users are able to select different runways
 public class RunwayList {
 
-  private static RunwayList instance;
-  private final ObservableList<Runway> runwayList;
+    private static RunwayList instance;
+    private final ObservableList<Runway> runwayList;
 
-  public RunwayList(List<Runway> runwayList) {
-    this.runwayList = FXCollections.observableArrayList(runwayList);
-  }
-
-  public static RunwayList getInstance() {
-    if (instance == null) {
-      try {
-        DirectedRunway runway1L = new DirectedRunway("Heathrow", "9L", 9, "L", 3902, 3902, 3902, 3595, 306, 0, 0);
-        DirectedRunway runway1R = new DirectedRunway("Heathrow", "27R", 27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
-        runway1L.setOtherRunway(runway1R);
-        runway1R.setOtherRunway(runway1L);
-
-        DirectedRunway runway2R = new DirectedRunway("Gatwick", "9R", 9, "R", 123, 123, 123, 123, 123, 123, 123);
-        DirectedRunway runway2L = new DirectedRunway("Gatwick", "27L", 27, "L", 345, 345, 345, 345, 345, 345, 345);
-        runway2R.setOtherRunway(runway2L);
-        runway2L.setOtherRunway(runway2R);
-
-        DirectedRunway runway3C1 = new DirectedRunway("Gatwick", "9C", 9, "C", 123, 123, 123, 123, 123, 123, 123);
-        DirectedRunway runway3C2 = new DirectedRunway("Gatwick", "27C", 27, "C", 345, 345, 345, 345, 345, 345, 345);
-        runway3C1.setOtherRunway(runway3C2);
-        runway3C2.setOtherRunway(runway3C1);
-
-
-        instance = new RunwayList(new ArrayList<>(List.of(
-            new Runway("9L & 27R", runway1L, runway1R),
-            new Runway("9R & 27L", runway2R, runway2L),
-            new Runway("9C & 27C", runway3C1, runway3C2))));
-      } catch (Exception e) {
-        throw new RuntimeException(e);
-      }
+    public RunwayList(List<Runway> runwayList) {
+        this.runwayList = FXCollections.observableArrayList(runwayList);
     }
-    return instance;
-  }
 
-  //Runway r1 9 L 3902 3902 3902 3595 306 0 0 ; 27 R 3884 3962 3884 3884 0 0 0
+    public static RunwayList getInstance() {
+        if (instance == null) {
+            try {
+                DirectedRunway runway1L = new DirectedRunway("Heathrow", "9L", 9, "L", 3902, 3902, 3902, 3595, 306, 0, 0);
+                DirectedRunway runway1R = new DirectedRunway("Heathrow", "27R", 27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
+                runway1L.setOtherRunway(runway1R);
+                runway1R.setOtherRunway(runway1L);
 
-  public void addRunway(Runway runway) {
-    runwayList.add(runway);
-  }
+                DirectedRunway runway2R = new DirectedRunway("Gatwick", "9R", 9, "R", 123, 123, 123, 123, 123, 123, 123);
+                DirectedRunway runway2L = new DirectedRunway("Gatwick", "27L", 27, "L", 345, 345, 345, 345, 345, 345, 345);
+                runway2R.setOtherRunway(runway2L);
+                runway2L.setOtherRunway(runway2R);
 
-  public List<Runway> getRunways() {
-    return runwayList;
-  }
+                DirectedRunway runway3C1 = new DirectedRunway("Gatwick", "9C", 9, "C", 123, 123, 123, 123, 123, 123, 123);
+                DirectedRunway runway3C2 = new DirectedRunway("Gatwick", "27C", 27, "C", 345, 345, 345, 345, 345, 345, 345);
+                runway3C1.setOtherRunway(runway3C2);
+                runway3C2.setOtherRunway(runway3C1);
 
-  public Runway getRunway(String runwayName) {
-    for (Runway runway : runwayList) {
-      if (runway.getName().equals(runwayName)) {
-        return runway;
-      }
+
+                instance = new RunwayList(new ArrayList<>(List.of(
+                        new Runway("9L & 27R", runway1L, runway1R),
+                        new Runway("9R & 27L", runway2R, runway2L),
+                        new Runway("9C & 27C", runway3C1, runway3C2))));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return instance;
     }
-    return null;
-  }
 
-  public boolean isEmpty() {
-    return runwayList.isEmpty();
-  }
+    //Runway r1 9 L 3902 3902 3902 3595 306 0 0 ; 27 R 3884 3962 3884 3884 0 0 0
 
-  public void removeRunway(Runway runway) {
-    runwayList.remove(runway);
-  }
-
-  public ArrayList<String> getAirportList() {
-    ArrayList<String> airportList = new ArrayList<>();
-    for (Runway runway : runwayList) {
-      String airportName = (runway.getLeftRunway().getAirportName());
-      if (!airportList.contains(airportName)) {
-        airportList.add(airportName);
-      }
+    public void addRunway(Runway runway) {
+        runwayList.add(runway);
     }
-    return airportList;
-  }
+
+    public List<Runway> getRunways() {
+        return runwayList;
+    }
+
+    public Runway getRunway(String runwayName) {
+        for (Runway runway : runwayList) {
+            if (runway.getName().equals(runwayName)) {
+                return runway;
+            }
+        }
+        return null;
+    }
+
+    public boolean isEmpty() {
+        return runwayList.isEmpty();
+    }
+
+    public void removeRunway(Runway runway) {
+        runwayList.remove(runway);
+    }
+
+    public ArrayList<String> getAirportList() {
+        ArrayList<String> airportList = new ArrayList<>();
+        for (Runway runway : runwayList) {
+            String airportName = (runway.getLeftRunway().getAirportName());
+            if (!airportList.contains(airportName)) {
+                airportList.add(airportName);
+            }
+        }
+        return airportList;
+    }
 }

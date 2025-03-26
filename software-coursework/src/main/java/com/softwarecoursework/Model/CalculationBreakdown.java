@@ -4,8 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 // Handles the calculation breakdown so the user can compare the results to the paper results
-public class CalculationBreakdown 
-{
+public class CalculationBreakdown {
     private StringProperty toraCalculation;
     private StringProperty todaCalculation;
     private StringProperty asdaCalculation;
@@ -16,8 +15,7 @@ public class CalculationBreakdown
     private DirectedRunway runway;
 
     // Constructor for calculation breakdown class
-    public CalculationBreakdown(RunwayCalculator calculator, DirectedRunway runway, Obstacle obstacle, int distFromThreshold, Boolean isTOALO)
-    {
+    public CalculationBreakdown(RunwayCalculator calculator, DirectedRunway runway, Obstacle obstacle, int distFromThreshold, Boolean isTOALO) {
         toraCalculation = new SimpleStringProperty();
         todaCalculation = new SimpleStringProperty();
         asdaCalculation = new SimpleStringProperty();
@@ -28,102 +26,107 @@ public class CalculationBreakdown
         this.runway = runway;
 
         // Is it a TOALO calculation breakdown or TOTLT
-        if (isTOALO)
-        {
+        if (isTOALO) {
             // TORA calculation breakdown
-            if (runway.getDisplacedThreshold() != 0)
-            {
+            if (runway.getDisplacedThreshold() != 0) {
                 toraCalculation.set("TORA = Original TORA - Blast Protection - Distance from Threshold - Displaced Threshold\n"
-                              + "     = " + runway.getTORA() + " - " + calculator.getBlastProtection() + " - " + distFromThreshold + " - " + runway.getDisplacedThreshold() + "\n"
-                              + "     = " + runway.getReducedTora());
-            }
-            else // Displaced threshold not included
+                        + "     = " + runway.getTORA() + " - " + calculator.getBlastProtection() + " - " + distFromThreshold + " - " + runway.getDisplacedThreshold() + "\n"
+                        + "     = " + runway.getReducedTora());
+            } else // Displaced threshold not included
             {
                 toraCalculation.set("TORA = Original TORA - Blast Protection - Distance from Threshold\n"
-                              + "     = " + runway.getTORA() + " - " + calculator.getBlastProtection() + " - " + distFromThreshold + "\n"
-                              + "     = " + runway.getReducedTora());
+                        + "     = " + runway.getTORA() + " - " + calculator.getBlastProtection() + " - " + distFromThreshold + "\n"
+                        + "     = " + runway.getReducedTora());
             }
-            
+
 
             // ASDA calculation breakdown
-            if (runway.getStopway() != 0)
-            {
+            if (runway.getStopway() != 0) {
                 asdaCalculation.set("ASDA = (R) TORA + STOPWAY\n"
-                              + "     = " + runway.getReducedTora() + " + " + runway.getStopway() + "\n"
-                              + "     = " + runway.getReducedAsda());
-            }
-            else // Stopway not included
+                        + "     = " + runway.getReducedTora() + " + " + runway.getStopway() + "\n"
+                        + "     = " + runway.getReducedAsda());
+            } else // Stopway not included
             {
                 asdaCalculation.set("ASDA = (R) TORA\n"
-                              + "     = " + runway.getReducedAsda());
+                        + "     = " + runway.getReducedAsda());
             }
-            
+
             // TODA calculation breakdown
             if (runway.getClearway() != 0) // Clearway included
             {
                 todaCalculation.set("TODA = (R) TORA + CLEARWAY\n"
-                              + "     = " + runway.getReducedTora() + " + " + runway.getClearway() + "\n"
-                              + "     = " + runway.getReducedToda());
-            }
-            else // Clearway not included
+                        + "     = " + runway.getReducedTora() + " + " + runway.getClearway() + "\n"
+                        + "     = " + runway.getReducedToda());
+            } else // Clearway not included
             {
                 todaCalculation.set("TODA = (R) TORA\n"
-                              + "     = " + runway.getReducedToda());
+                        + "     = " + runway.getReducedToda());
             }
-            
+
             // LDA calculation breakdown
             ldaCalculation.set("LDA = Original LDA - Distance From Threshold - Strip End - ALS\n"
-                             + "    = " + runway.getLDA() + " - " + distFromThreshold + " - " + calculator.getStripEnd() + " - " + Math.max(obstacle.getSlopCalc(), calculator.getRESA()) + "\n"
-                             + "    = " + runway.getReducedLda());
-        }
-        else // TOTLT breakdown
+                    + "    = " + runway.getLDA() + " - " + distFromThreshold + " - " + calculator.getStripEnd() + " - " + Math.max(obstacle.getSlopCalc(), calculator.getRESA()) + "\n"
+                    + "    = " + runway.getReducedLda());
+        } else // TOTLT breakdown
         {
             // TORA calculation breakdown
-            if (runway.getDisplacedThreshold() != 0)
-            {
+            if (runway.getDisplacedThreshold() != 0) {
                 toraCalculation.set("TORA = Distance From Threshold + Displaced Threshold - TOCS - Strip End\n"
-                              + "     = " + distFromThreshold + " + " + runway.getDisplacedThreshold() + " - " + Math.max(obstacle.getSlopCalc(), calculator.getRESA()) + " - " + calculator.getStripEnd() + "\n"
-                              + "     = " + runway.getReducedTora());
-            } 
-            else // Displaced threshold not included
+                        + "     = " + distFromThreshold + " + " + runway.getDisplacedThreshold() + " - " + Math.max(obstacle.getSlopCalc(), calculator.getRESA()) + " - " + calculator.getStripEnd() + "\n"
+                        + "     = " + runway.getReducedTora());
+            } else // Displaced threshold not included
             {
                 toraCalculation.set("TORA = Distance From Threshold - TOCS - Strip End\n"
-                              + "     = " + distFromThreshold + " - " + Math.max(obstacle.getSlopCalc(), calculator.getRESA()) + " - " + calculator.getStripEnd() + "\n"
-                              + "     = " + runway.getReducedTora());
+                        + "     = " + distFromThreshold + " - " + Math.max(obstacle.getSlopCalc(), calculator.getRESA()) + " - " + calculator.getStripEnd() + "\n"
+                        + "     = " + runway.getReducedTora());
             }
-            
+
             // ASDA calculation breakdown
             asdaCalculation.set("ASDA = (R) TORA\n"
-                              + "     = " + runway.getReducedAsda());
+                    + "     = " + runway.getReducedAsda());
 
             // TODA calculation breakdown
             todaCalculation.set("TODA = (R) TORA\n"
-                              + "     = " + runway.getReducedAsda());
+                    + "     = " + runway.getReducedAsda());
 
             // LDA calculation breakdown
             ldaCalculation.set("LDA = Distance From Threshold - RESA - Strip End\n"
-                             + "    = " + distFromThreshold + " - " + calculator.getRESA() + " - " + calculator.getStripEnd() + "\n"
-                             + "    = " + runway.getReducedLda());
+                    + "    = " + distFromThreshold + " - " + calculator.getRESA() + " - " + calculator.getStripEnd() + "\n"
+                    + "    = " + runway.getReducedLda());
         }
     }
 
     // Get TORA Calculation
-    public StringProperty getTORACalculation() { return toraCalculation; }
+    public StringProperty getTORACalculation() {
+        return toraCalculation;
+    }
 
     // Get TODA Calculation
-    public StringProperty getTODACalculation() { return todaCalculation; }
+    public StringProperty getTODACalculation() {
+        return todaCalculation;
+    }
 
     // Get ASDA Calculation
-    public StringProperty getASDACalculation() { return asdaCalculation; }
+    public StringProperty getASDACalculation() {
+        return asdaCalculation;
+    }
 
     // Get LDA Calculation
-    public StringProperty getLDACalculation() { return ldaCalculation; }
+    public StringProperty getLDACalculation() {
+        return ldaCalculation;
+    }
 
     // Get runway number for breakdown
-    public int getRunwayNum() { return runwayNum; }
+    public int getRunwayNum() {
+        return runwayNum;
+    }
 
     // Get runway name for breakdown
-    public String getRunwayName() { return runwayName; }
+    public String getRunwayName() {
+        return runwayName;
+    }
 
-  public DirectedRunway getRunway() {return runway;}
+    public DirectedRunway getRunway() {
+        return runway;
+    }
 }
