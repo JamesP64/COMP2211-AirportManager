@@ -1,5 +1,7 @@
 package com.softwarecoursework.View.Controllers;
 
+import com.softwarecoursework.Model.Obstacle;
+import com.softwarecoursework.Model.Runway;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,6 +21,11 @@ public class SettingsController {
     @FXML private Text title;
     @FXML private Text compassDescription;
     @FXML private ImageView toggleImage;
+
+    // To remember what is in the dropdowns
+    private Runway selectedRunway;
+    private Obstacle selectedObstacle;
+    private String selectedAirport;
 
     // 1 == pdf, 2 == docx
     private static int format = 1;
@@ -50,6 +57,12 @@ public class SettingsController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
+
+            // To remember what is in the dropdowns
+            TopViewController topViewController = loader.getController();
+            topViewController.setSelectedAirport(selectedAirport);
+            topViewController.setSelectedObstacle(selectedObstacle);
+            topViewController.setSelectedRunway(selectedRunway);
 
             stage.setTitle("Runway Management System");
             Scene scene = new Scene(root, 1100, 700);
@@ -124,6 +137,21 @@ public class SettingsController {
 
     public static int getFormat() {
         return format;
+    }
+
+    //--------------------------------------------------------------------------------------------------------------
+    // Setters
+
+    public void setSelectedAirport(String _airport) {
+        this.selectedAirport = _airport;
+    }
+
+    public void setSelectedRunway(Runway _runway) {
+        this.selectedRunway = _runway;
+    }
+
+    public void setSelectedObstacle(Obstacle _obstacle) {
+        this.selectedObstacle = _obstacle;
     }
 
 }

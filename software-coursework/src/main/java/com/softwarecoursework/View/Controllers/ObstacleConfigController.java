@@ -50,9 +50,12 @@ public class ObstacleConfigController implements Initializable {
     private ObstacleList obstacleLst = ObstacleList.getInstance();
 
     //For the UI Design
-    @FXML private VBox rootContainer;
-    @FXML private Text title;
-    @FXML private VBox backButton;
+    @FXML
+    private VBox rootContainer;
+    @FXML
+    private Text title;
+    @FXML
+    private VBox backButton;
     //@FXML private VBox addObstacleButton;
 
     // Stages
@@ -67,6 +70,11 @@ public class ObstacleConfigController implements Initializable {
     private TextField importFilePathField;
     @FXML
     private TextField exportDirPathField;
+
+    // To remember what is in the dropdowns
+    private Runway selectedRunway;
+    private Obstacle selectedObstacle;
+    private String selectedAirport;
 
 
     @Override
@@ -109,6 +117,12 @@ public class ObstacleConfigController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
+
+            // To remember what is in the dropdowns
+            SettingsController settingsController = loader.getController();
+            settingsController.setSelectedAirport(selectedAirport);
+            settingsController.setSelectedObstacle(selectedObstacle);
+            settingsController.setSelectedRunway(selectedRunway);
 
             stage.setTitle("Runway Management System - Settings");
             Scene scene = new Scene(root, 1100, 700);
@@ -309,6 +323,21 @@ public class ObstacleConfigController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    //--------------------------------------------------------------------------------------------------------------
+    // Setters
+
+    public void setSelectedAirport(String _airport) {
+        this.selectedAirport = _airport;
+    }
+
+    public void setSelectedRunway(Runway _runway) {
+        this.selectedRunway = _runway;
+    }
+
+    public void setSelectedObstacle(Obstacle _obstacle) {
+        this.selectedObstacle = _obstacle;
     }
 
 }
