@@ -46,14 +46,6 @@ public class TopViewController implements Initializable {
   @FXML
   private MenuButton parameterDropdown;
   @FXML
-  private MenuItem todaMI;
-  @FXML
-  private MenuItem toraMI;
-  @FXML
-  private MenuItem ldaMI;
-  @FXML
-  private MenuItem asdaMI;
-  @FXML
   private TextArea breakdownTA;
 
   //Calculator Dropdown Selection
@@ -65,7 +57,6 @@ public class TopViewController implements Initializable {
   private MenuButton obstacleDropdown;
   @FXML
   private MenuButton viewDropdown;
-
   @FXML
   private ImageView runwayImageView;
   @FXML
@@ -80,8 +71,6 @@ public class TopViewController implements Initializable {
   private VBox topRightBox;
   @FXML
   private VBox buttonsContainer;
-  @FXML
-  private TextArea runwayLeftNum;
 
   //Original Values Table
   @FXML
@@ -116,8 +105,8 @@ public class TopViewController implements Initializable {
   private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
   private RunwayCalculator calculator = RunwayCalculator.getInstance();
-  private Runway selectedRunway = null; //Selected runway from dropdown
-  private Obstacle selectedObstacle = null; //Selected runway from dropdown
+  private Runway selectedRunway = null;
+  private Obstacle selectedObstacle = null;
   private String selectedAirport = null;
 
   String TORA;
@@ -155,6 +144,9 @@ public class TopViewController implements Initializable {
     breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
   }
 
+  //--------------------------------------------------------------------------------------------------------------
+  // Tables
+
   private void setupOriginalValuesTableInitial() {
     colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
         cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
@@ -191,37 +183,6 @@ public class TopViewController implements Initializable {
     recalcValuesTable.sort();
   }
 
-  private void loadAirportDropdown() {
-    airportDropdown.getItems().clear();
-
-    MenuItem selectItem = new MenuItem("None");
-    selectItem.setOnAction(event -> {
-      airportDropdown.setText("None");
-      selectedAirport = null;
-      loadAllRunwayDropdown();
-      setupOriginalValuesTableInitial();
-      setupRecalculatedValuesTableInitial();
-    });
-    airportDropdown.getItems().add(selectItem);
-
-    for (String airport : runwayList.getAirportList()) {
-      MenuItem airportDropdownItem = new MenuItem(airport);
-      airportDropdownItem.setOnAction(event -> {
-        System.out.println("Airport selected: " + airport);
-        airportDropdown.setText(airport);
-        selectedAirport = airport;
-        loadAirportRunwaysDropdown(airport);
-        setupOriginalValuesTableAirport();
-        setupRecalculatedValuesTableAirport();
-      });
-      airportDropdown.getItems().add(airportDropdownItem);
-    }
-  }
-
-  private void clearBreakdown() {
-    breakdownTA.clear();
-  }
-
   private void setupOriginalValuesTableAirport() {
     System.out.println("Changing the Original Values for: " + selectedAirport);
     originalValuesTable.getItems().clear(); // Clear the table before adding new items
@@ -243,6 +204,9 @@ public class TopViewController implements Initializable {
       }
     }
   }
+
+  //--------------------------------------------------------------------------------------------------------------
+  //Dropdowns
 
   private void loadAirportRunwaysDropdown(String airport) {
     runwayDropdown.getItems().clear();
@@ -317,28 +281,36 @@ public class TopViewController implements Initializable {
 
   }
 
-  @FXML
-  void calculateButtonPressed(ActionEvent event) {
-    System.out.println("calculate button pressed");
+  private void loadAirportDropdown() {
+        airportDropdown.getItems().clear();
 
-    if (selectedRunway != null && selectedObstacle != null) {
-      System.out.println("Runway and Obstacle selected");
-      calculator.recalculateValues(selectedRunway, selectedObstacle);
-      displayBreakdown();
-      setupOriginalValuesTableAirport();
-      setupRecalculatedValuesTableAirport();
-    } else if (selectedRunway != null) {
-      System.out.println("No Obstacle selected");
-      calculator.resetValues(selectedRunway);
-      displayBreakdownTA("None");
-      clearBreakdown();
-      setupOriginalValuesTableAirport();
-      setupRecalculatedValuesTableAirport();
-    } else {
-      System.out.println("No runway or obstacle selected");
-      displayError(selectedRunway, selectedObstacle);
+        MenuItem selectItem = new MenuItem("None");
+        selectItem.setOnAction(event -> {
+            airportDropdown.setText("None");
+            selectedAirport = null;
+            loadAllRunwayDropdown();
+            setupOriginalValuesTableInitial();
+            setupRecalculatedValuesTableInitial();
+        });
+        airportDropdown.getItems().add(selectItem);
+
+        for (String airport : runwayList.getAirportList()) {
+            MenuItem airportDropdownItem = new MenuItem(airport);
+            airportDropdownItem.setOnAction(event -> {
+                System.out.println("Airport selected: " + airport);
+                airportDropdown.setText(airport);
+                selectedAirport = airport;
+                loadAirportRunwaysDropdown(airport);
+                setupOriginalValuesTableAirport();
+                setupRecalculatedValuesTableAirport();
+            });
+            airportDropdown.getItems().add(airportDropdownItem);
+        }
     }
-  }
+
+
+  //--------------------------------------------------------------------------------------------------------------
+  //Breakdown
 
   @FXML
   void todaMIAction(ActionEvent event) {
@@ -407,6 +379,14 @@ public class TopViewController implements Initializable {
     }
   }
 
+  private void clearBreakdown() {
+        breakdownTA.clear();
+    }
+
+
+  //--------------------------------------------------------------------------------------------------------------
+  //Buttons
+
   @FXML
   void helpButtonClicked(ActionEvent event) {
     System.out.println("helpButtonClicked");
@@ -433,8 +413,31 @@ public class TopViewController implements Initializable {
     }
   }
 
-    @FXML
-    void exportButtonClicked(ActionEvent event) throws IOException {
+  @FXML
+  void calculateButtonPressed(ActionEvent event) {
+        System.out.println("calculate button pressed");
+
+        if (selectedRunway != null && selectedObstacle != null) {
+            System.out.println("Runway and Obstacle selected");
+            calculator.recalculateValues(selectedRunway, selectedObstacle);
+            displayBreakdown();
+            setupOriginalValuesTableAirport();
+            setupRecalculatedValuesTableAirport();
+        } else if (selectedRunway != null) {
+            System.out.println("No Obstacle selected");
+            calculator.resetValues(selectedRunway);
+            displayBreakdownTA("None");
+            clearBreakdown();
+            setupOriginalValuesTableAirport();
+            setupRecalculatedValuesTableAirport();
+        } else {
+            System.out.println("No runway or obstacle selected");
+            displayError(selectedRunway, selectedObstacle);
+        }
+    }
+
+  @FXML
+  void exportButtonClicked(ActionEvent event) throws IOException {
 
       if (selectedAirport == null) {
           Alert alert = new Alert(AlertType.ERROR);
@@ -480,7 +483,7 @@ public class TopViewController implements Initializable {
       ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
     }
 
-    public static String getDateTimeString() {
+  public static String getDateTimeString() {
         LocalDateTime now = LocalDateTime.now();
         int day = now.getDayOfMonth();
         String suffix;
