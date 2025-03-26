@@ -8,260 +8,278 @@ import javafx.beans.property.StringProperty;
 // This class holds the information about a directed runway which makes up the two direction in a single physical runway
 public class DirectedRunway {
 
-  private StringProperty airportName;
-  private StringProperty runwayName = new SimpleStringProperty();
-  private int runwayNum; // Number which indicates the degree of heading direction from north for the runway
-  private String runwayLet; // A letter which indicates position in case of parallel runways
+    private StringProperty airportName;
+    private StringProperty runwayName = new SimpleStringProperty();
+    private int runwayNum; // Number which indicates the degree of heading direction from north for the runway
+    private String runwayLet; // A letter which indicates position in case of parallel runways
 
-  private int tora; // The length of runway available for take-off
-  private int toda; // The length of runway plus any clearway, total distance aircraft can safely use for take-off and initial ascent
-  private int asda; // The length of runway plus any stopway, total distance in case of aborted take-off
-  private int lda; // The length of runway available for landing
+    private int tora; // The length of runway available for take-off
+    private int toda; // The length of runway plus any clearway, total distance aircraft can safely use for take-off and initial ascent
+    private int asda; // The length of runway plus any stopway, total distance in case of aborted take-off
+    private int lda; // The length of runway available for landing
 
-  private int redTora, redToda, redAsda, redLda; // The reduced values given an obstacle is in the runway
+    private int redTora, redToda, redAsda, redLda; // The reduced values given an obstacle is in the runway
 
-  private int displaceThresh; // Threshold on point of runway, displaced portion can be used for take-off but not landing
-  private int stopway; // The area beyond end of TORA, may be used in case of abandoned take-off so aircraft can stop safely
-  private int clearway; // The area beyond end of TORA, may be used during aircraft's initial climb to specified height
+    private int displaceThresh; // Threshold on point of runway, displaced portion can be used for take-off but not landing
+    private int stopway; // The area beyond end of TORA, may be used in case of abandoned take-off so aircraft can stop safely
+    private int clearway; // The area beyond end of TORA, may be used during aircraft's initial climb to specified height
 
-  private DirectedRunway otherRunway; // The other directed runway from other heading direction
+    private DirectedRunway otherRunway; // The other directed runway from other heading direction
 
-  // Constructor for the directed runway class
-  public DirectedRunway(String airportName,String runwayName, int runwayNum, String runwayLet, int tora, int toda,
-      int asda, int lda, int displaceThresh, int stopway, int clearway) throws Exception {
+    // Constructor for the directed runway class
+    public DirectedRunway(String airportName, String runwayName, int runwayNum, String runwayLet, int tora, int toda,
+                          int asda, int lda, int displaceThresh, int stopway, int clearway) throws Exception {
 
-    //Error Messages for invalid inputs for Runway
-    if (runwayNum < 0 || runwayNum > 36) {
-      throw new IllegalArgumentException(
-          "runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
-    } else if (runwayLet == null || runwayLet.isEmpty() || !runwayLet.matches("[LCR]")) {
-      throw new IllegalArgumentException(
-          "runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
-    } else if (tora < 0) {
-      throw new Exception("tora is negative");
-    } else if (toda < 0) {
-      throw new Exception("toda is negative");
-    } else if (asda < 0) {
-      throw new Exception("asda is negative");
-    } else if (lda < 0) {
-      throw new Exception("lda is negative");
-    } else if (displaceThresh < 0) {
-      throw new Exception("displaceThresh is negative");
-    } else if (stopway < 0) {
-      throw new Exception("stopway is negative");
-    } else if (clearway < 0) {
-      throw new Exception("clearway is negative");
+        //Error Messages for invalid inputs for Runway
+        if (runwayNum < 0 || runwayNum > 36) {
+            throw new IllegalArgumentException(
+                    "runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
+        } else if (runwayLet == null || runwayLet.isEmpty() || !runwayLet.matches("[LCR]")) {
+            throw new IllegalArgumentException(
+                    "runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
+        } else if (tora < 0) {
+            throw new Exception("tora is negative");
+        } else if (toda < 0) {
+            throw new Exception("toda is negative");
+        } else if (asda < 0) {
+            throw new Exception("asda is negative");
+        } else if (lda < 0) {
+            throw new Exception("lda is negative");
+        } else if (displaceThresh < 0) {
+            throw new Exception("displaceThresh is negative");
+        } else if (stopway < 0) {
+            throw new Exception("stopway is negative");
+        } else if (clearway < 0) {
+            throw new Exception("clearway is negative");
+        }
+
+        // Just set the values for now
+        this.airportName = new SimpleStringProperty(airportName);
+        setRunwayName(runwayName);
+        this.runwayNum = runwayNum;
+        this.runwayLet = runwayLet;
+        this.tora = tora;
+        this.toda = toda;
+        this.asda = asda;
+        this.lda = lda;
+        this.displaceThresh = displaceThresh;
+        this.stopway = stopway;
+        this.clearway = clearway;
+
+        // Set reduced values to default and change if needed
+        redTora = tora;
+        redToda = toda;
+        redAsda = asda;
+        redLda = lda;
     }
 
-    // Just set the values for now
-    this.airportName = new SimpleStringProperty(airportName);
-    setRunwayName(runwayName);
-    this.runwayNum = runwayNum;
-    this.runwayLet = runwayLet;
-    this.tora = tora;
-    this.toda = toda;
-    this.asda = asda;
-    this.lda = lda;
-    this.displaceThresh = displaceThresh;
-    this.stopway = stopway;
-    this.clearway = clearway;
+    //--------------------------------------------------------------------------------------------------------------
+    // Getters
 
-    // Set reduced values to default and change if needed
-    redTora = tora;
-    redToda = toda;
-    redAsda = asda;
-    redLda = lda;
-  }
-
-  //Get airport name
-  public String getAirportName() {
-    return airportName.get();
-  }
-
-  //Get runway name
-  public String getRunwayName() {
-    return runwayName.get();
-  }
-
-  // Get the runway number
-
-  public void setRunwayName(String runwayName) {
-    this.runwayName.set(runwayName);
-  }
-  // Get the runway letter
-
-  public int getRunwayNum() {
-    return runwayNum;
-  }
-  // Get the TORA
-
-  public String getRunwayLet() {
-    return runwayLet;
-  }
-  // Get the TODA
-
-  public int getTORA() {
-    return tora;
-  }
-  // Get the ASDA
-
-  public int getTODA() {
-    return toda;
-  }
-  // Get the LDA
-
-  public int getASDA() {
-    return asda;
-  }
-  // Get the displaced threshold
-
-  public int getLDA() {
-    return lda;
-  }
-  // Get the stopway
-
-  public int getDisplacedThreshold() {
-    return displaceThresh;
-  }
-  // Get the clearway
-
-  public int getStopway() {
-    return stopway;
-  }
-  // Get the reduced TORA
-
-  public int getClearway() {
-    return clearway;
-  }
-  // Get the reduced TODA
-
-  public int getReducedTora() {
-    return redTora;
-  }
-  // Get the reduced ASDA
-
-  public void setReducedTora(int redTora) throws Exception {
-    if (redTora < 0) {
-      throw new Exception("TORA can't be negative");
+    //Get airport name
+    public String getAirportName() {
+        return airportName.get();
     }
-    this.redTora = redTora;
-  }
-  // Get the reduced LDA
 
-  public int getReducedToda() {
-    return redToda;
-  }
-  // Set the reduced TORA
-
-  public void setReducedToda(int redToda) throws Exception {
-    if (redToda < 0) {
-      throw new Exception("TODA can't be negative");
+    //Get other runway
+    public DirectedRunway getOtherRunway() {
+        return otherRunway;
     }
-    this.redToda = redToda;
-  }
-  // Set the reduced TODA
 
-  public int getReducedAsda() {
-    return redAsda;
-  }
-  // Set the reduced ASDA
-
-  public void setReducedAsda(int redAsda) throws Exception {
-    if (redAsda < 0) {
-      throw new Exception("ASDA can't be negative");
+    //Get runway name
+    public String getRunwayName() {
+        return runwayName.get();
     }
-    this.redAsda = redAsda;
-  }
-  // Set the reduced LDA
 
-  public int getReducedLda() {
-    return redLda;
-  }
-
-  public void setReducedLda(int redLda) throws Exception {
-    if (redLda < 0) {
-      throw new Exception("LDA can't be negative");
+    // Get the runway letter
+    public String getRunwayLet() {
+        return runwayLet;
     }
-    this.redLda = redLda;
-  }
 
-  public StringProperty airportNameProperty() {
-    return airportName;
-  }
+    // Get the runway number
+    public int getRunwayNum() {
+        return runwayNum;
+    }
 
-  public StringProperty runwayNameProperty() {
-    return runwayName;
-  }
+    // Get the TORA
+    public int getTORA() {
+        return tora;
+    }
 
-  public IntegerProperty runwayNumProperty() {
-    return new SimpleIntegerProperty(runwayNum);
-  }
+    // Get the TODA
+    public int getTODA() {
+        return toda;
+    }
 
-  public StringProperty runwayLetProperty() {
-    return new SimpleStringProperty(runwayLet);
-  }
+    // Get the ASDA
+    public int getASDA() {
+        return asda;
+    }
 
-  public IntegerProperty toraProperty() {
-    return new SimpleIntegerProperty(tora);
-  }
+    // Get the LDA
+    public int getLDA() {
+        return lda;
+    }
 
-  public IntegerProperty todaProperty() {
-    return new SimpleIntegerProperty(toda);
-  }
+    // Get the displaced threshold
+    public int getDisplacedThreshold() {
+        return displaceThresh;
+    }
 
-  public IntegerProperty asdaProperty() {
-    return new SimpleIntegerProperty(asda);
-  }
+    // Get the stopway
+    public int getStopway() {
+        return stopway;
+    }
 
-  public IntegerProperty ldaProperty() {
-    return new SimpleIntegerProperty(lda);
-  }
+    // Get the clearway
+    public int getClearway() {
+        return clearway;
+    }
 
-  public IntegerProperty toraPropertyReduced() {
-    return new SimpleIntegerProperty(redTora);
-  }
+    // Get the reduced TORA
+    public int getReducedTora() {
+        return redTora;
+    }
 
-  public IntegerProperty todaPropertyReduced() {
-    return new SimpleIntegerProperty(redToda);
-  }
+    // Get the reduced TODA
+    public int getReducedToda() {
+        return redToda;
+    }
 
-  public IntegerProperty asdaPropertyReduced() {
-    return new SimpleIntegerProperty(redAsda);
-  }
+    // Get the reduced ASDA
+    public int getReducedAsda() {
+        return redAsda;
+    }
 
-  public IntegerProperty ldaPropertyReduced() {
-    return new SimpleIntegerProperty(redLda);
-  }
+    // Get the reduced LDA
+    public int getReducedLda() {
+        return redLda;
+    }
 
-  public IntegerProperty displaceThreshProperty() {
-    return new SimpleIntegerProperty(displaceThresh);
-  }
+    //--------------------------------------------------------------------------------------------------------------
+    // Setters
 
-  public IntegerProperty stopwayProperty() {
-    return new SimpleIntegerProperty(stopway);
-  }
+    // Set the runway name
+    public void setRunwayName(String runwayName) {
+        this.runwayName.set(runwayName);
+    }
 
-  public IntegerProperty clearwayProperty() {
-    return new SimpleIntegerProperty(clearway);
-  }
+    // Set the reduced TORA
+    public void setReducedTora(int redTora) throws Exception {
+        if (redTora < 0) {
+            throw new Exception("TORA can't be negative");
+        }
+        this.redTora = redTora;
+    }
 
-  public DirectedRunway getOtherRunway() { return otherRunway; }
+    // Set the reduced TODA
+    public void setReducedToda(int redToda) throws Exception {
+        if (redToda < 0) {
+            throw new Exception("TODA can't be negative");
+        }
+        this.redToda = redToda;
+    }
 
-  public void setOtherRunway(DirectedRunway otherRunway) { this.otherRunway = otherRunway; }
+    // Set the reduced ASDA
+    public void setReducedAsda(int redAsda) throws Exception {
+        if (redAsda < 0) {
+            throw new Exception("ASDA can't be negative");
+        }
+        this.redAsda = redAsda;
+    }
 
-  // Change the values of a runway if edited
-  public void changeVals(DirectedRunway runway) {
-    this.airportName.set(runway.getAirportName());
-    setRunwayName(runway.getRunwayName());
-    this.runwayNum = runway.getRunwayNum();
-    this.runwayLet = runway.getRunwayLet();
-    this.tora = runway.getTORA();
-    this.toda = runway.getTODA();
-    this.asda = runway.getASDA();
-    this.lda = runway.getLDA();
-    this.displaceThresh = runway.getDisplacedThreshold();
-    this.stopway = runway.getStopway();
-    this.clearway = runway.getClearway();
-  }
+    // Set the reduced LDA
+    public void setReducedLda(int redLda) throws Exception {
+        if (redLda < 0) {
+            throw new Exception("LDA can't be negative");
+        }
+        this.redLda = redLda;
+    }
+
+    // Set the other runway
+    public void setOtherRunway(DirectedRunway otherRunway) {
+        this.otherRunway = otherRunway;
+    }
+
+    //--------------------------------------------------------------------------------------------------------------
+    // Properties
+
+    public StringProperty airportNameProperty() {
+        return airportName;
+    }
+
+    public StringProperty runwayNameProperty() {
+        return runwayName;
+    }
+
+    public IntegerProperty runwayNumProperty() {
+        return new SimpleIntegerProperty(runwayNum);
+    }
+
+    public StringProperty runwayLetProperty() {
+        return new SimpleStringProperty(runwayLet);
+    }
+
+    public IntegerProperty toraProperty() {
+        return new SimpleIntegerProperty(tora);
+    }
+
+    public IntegerProperty todaProperty() {
+        return new SimpleIntegerProperty(toda);
+    }
+
+    public IntegerProperty asdaProperty() {
+        return new SimpleIntegerProperty(asda);
+    }
+
+    public IntegerProperty ldaProperty() {
+        return new SimpleIntegerProperty(lda);
+    }
+
+    public IntegerProperty toraPropertyReduced() {
+        return new SimpleIntegerProperty(redTora);
+    }
+
+    public IntegerProperty todaPropertyReduced() {
+        return new SimpleIntegerProperty(redToda);
+    }
+
+    public IntegerProperty asdaPropertyReduced() {
+        return new SimpleIntegerProperty(redAsda);
+    }
+
+    public IntegerProperty ldaPropertyReduced() {
+        return new SimpleIntegerProperty(redLda);
+    }
+
+    public IntegerProperty displaceThreshProperty() {
+        return new SimpleIntegerProperty(displaceThresh);
+    }
+
+    public IntegerProperty stopwayProperty() {
+        return new SimpleIntegerProperty(stopway);
+    }
+
+    public IntegerProperty clearwayProperty() {
+        return new SimpleIntegerProperty(clearway);
+    }
+
+    //--------------------------------------------------------------------------------------------------------------
+    // Misc
+
+    // Change the values of a runway if edited
+    public void changeVals(DirectedRunway runway) {
+        this.airportName.set(runway.getAirportName());
+        setRunwayName(runway.getRunwayName());
+        this.runwayNum = runway.getRunwayNum();
+        this.runwayLet = runway.getRunwayLet();
+        this.tora = runway.getTORA();
+        this.toda = runway.getTODA();
+        this.asda = runway.getASDA();
+        this.lda = runway.getLDA();
+        this.displaceThresh = runway.getDisplacedThreshold();
+        this.stopway = runway.getStopway();
+        this.clearway = runway.getClearway();
+    }
 
 }
