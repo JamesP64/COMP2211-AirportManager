@@ -39,200 +39,200 @@ import javafx.stage.Stage;
 
 public class TopViewController implements Initializable {
 
-  private final ObstacleList obstacleList = ObstacleList.getInstance();
-  private final RunwayList runwayList = RunwayList.getInstance();
+    private final ObstacleList obstacleList = ObstacleList.getInstance();
+    private final RunwayList runwayList = RunwayList.getInstance();
 
-  //Parameter Dropdown
-  @FXML
-  private MenuButton parameterDropdown;
-  @FXML
-  private TextArea breakdownTA;
+    //Parameter Dropdown
+    @FXML
+    private MenuButton parameterDropdown;
+    @FXML
+    private TextArea breakdownTA;
 
-  //Calculator Dropdown Selection
-  @FXML
-  private MenuButton airportDropdown;
-  @FXML
-  private MenuButton runwayDropdown;
-  @FXML
-  private MenuButton obstacleDropdown;
-  @FXML
-  private MenuButton viewDropdown;
-  @FXML
-  private ImageView runwayImageView;
-  @FXML
-  private VBox rootContainer;
-  @FXML
-  private VBox dropdownBox;
-  @FXML
-  private VBox dropdownBox2;
-  @FXML
-  private VBox breakdownBox;
-  @FXML
-  private VBox topRightBox;
-  @FXML
-  private VBox buttonsContainer;
+    //Calculator Dropdown Selection
+    @FXML
+    private MenuButton airportDropdown;
+    @FXML
+    private MenuButton runwayDropdown;
+    @FXML
+    private MenuButton obstacleDropdown;
+    @FXML
+    private MenuButton viewDropdown;
+    @FXML
+    private ImageView runwayImageView;
+    @FXML
+    private VBox rootContainer;
+    @FXML
+    private VBox dropdownBox;
+    @FXML
+    private VBox dropdownBox2;
+    @FXML
+    private VBox breakdownBox;
+    @FXML
+    private VBox topRightBox;
+    @FXML
+    private VBox buttonsContainer;
 
-  //Original Values Table
-  @FXML
-  private TableView<DirectedRunway> originalValuesTable;
-  @FXML
-  private TableColumn<DirectedRunway, String> colRunwayDesignator;
-  @FXML
-  private TableColumn<DirectedRunway, String> colTORA;
-  @FXML
-  private TableColumn<DirectedRunway, String> colTODA;
-  @FXML
-  private TableColumn<DirectedRunway, String> colASDA;
-  @FXML
-  private TableColumn<DirectedRunway, String> colLDA;
-  @FXML
-  private TableColumn<DirectedRunway, String> colDisplacedThreshold;
+    //Original Values Table
+    @FXML
+    private TableView<DirectedRunway> originalValuesTable;
+    @FXML
+    private TableColumn<DirectedRunway, String> colRunwayDesignator;
+    @FXML
+    private TableColumn<DirectedRunway, String> colTORA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colTODA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colASDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colLDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> colDisplacedThreshold;
 
-  //Recalculated Values Table
-  @FXML
-  private TableView<DirectedRunway> recalcValuesTable;
-  @FXML
-  private TableColumn<DirectedRunway, String> rColRunwayDesignator;
-  @FXML
-  private TableColumn<DirectedRunway, String> rColTORA;
-  @FXML
-  private TableColumn<DirectedRunway, String> rColTODA;
-  @FXML
-  private TableColumn<DirectedRunway, String> rColASDA;
-  @FXML
-  private TableColumn<DirectedRunway, String> rColLDA;
-  @FXML
-  private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
+    //Recalculated Values Table
+    @FXML
+    private TableView<DirectedRunway> recalcValuesTable;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColRunwayDesignator;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColTORA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColTODA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColASDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColLDA;
+    @FXML
+    private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
-  private RunwayCalculator calculator = RunwayCalculator.getInstance();
-  private Runway selectedRunway = null;
-  private Obstacle selectedObstacle = null;
-  private String selectedAirport = null;
+    private RunwayCalculator calculator = RunwayCalculator.getInstance();
+    private Runway selectedRunway;
+    private Obstacle selectedObstacle;
+    private String selectedAirport;
 
-  String TORA;
-  String TODA;
-  String ASDA;
-  String LDA;
-  Boolean isObstacle = false;
+    String TORA;
+    String TODA;
+    String ASDA;
+    String LDA;
+    Boolean isObstacle = false;
 
-  @Override
-  public void initialize(URL url, ResourceBundle resourceBundle) {
-    loadAirportDropdown();
-    loadObstacleDropdown();
-    loadAllRunwayDropdown();
-    loadViewDropdown();
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        loadAirportDropdown();
+        loadObstacleDropdown();
+        loadAllRunwayDropdown();
+        loadViewDropdown();
 
-    setupRecalculatedValuesTableInitial();
-    setupOriginalValuesTableInitial();
+        setupRecalculatedValuesTableInitial();
+        setupOriginalValuesTableInitial();
 
-    runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
-    runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
+        runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
+        runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
 
-    topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
-    topRightBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
+        topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
+        topRightBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
 
-    buttonsContainer.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.2));
-    buttonsContainer.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.2));
+        buttonsContainer.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.2));
+        buttonsContainer.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.2));
 
-    dropdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
-    dropdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
+        dropdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        dropdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
 
-    dropdownBox2.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
-    dropdownBox2.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
+        dropdownBox2.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
+        dropdownBox2.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
 
-    breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
-    breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
-  }
-
-  //--------------------------------------------------------------------------------------------------------------
-  // Tables
-
-  private void setupOriginalValuesTableInitial() {
-    colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
-        cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
-    colTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
-    colTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
-    colASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
-    colLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
-    colDisplacedThreshold.setCellValueFactory(
-        cellData -> cellData.getValue().displaceThreshProperty().asString());
-    originalValuesTable.getItems().clear(); // Clear the table before adding new items
-
-    for (Runway runway : runwayList.getRunways()) {
-      originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
+        breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
+        breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
     }
 
-    colRunwayDesignator.setSortType(SortType.ASCENDING);
-    originalValuesTable.getSortOrder().add(colRunwayDesignator);
-    originalValuesTable.sort();
-  }
+    //--------------------------------------------------------------------------------------------------------------
+    // Tables
 
-  private void setupRecalculatedValuesTableInitial() {
-    rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
-        cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
-    rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraPropertyReduced().asString());
-    rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaPropertyReduced().asString());
-    rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaPropertyReduced().asString());
-    rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaPropertyReduced().asString());
-    rColDisplacedThreshold.setCellValueFactory(
-        cellData -> cellData.getValue().displaceThreshProperty().asString());
-    recalcValuesTable.getItems().clear(); // Clear the table before adding new items
+    private void setupOriginalValuesTableInitial() {
+        colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
+                cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+        colTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
+        colTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
+        colASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
+        colLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
+        colDisplacedThreshold.setCellValueFactory(
+                cellData -> cellData.getValue().displaceThreshProperty().asString());
+        originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
-    colRunwayDesignator.setSortType(SortType.ASCENDING);
-    recalcValuesTable.getSortOrder().add(rColRunwayDesignator);
-    recalcValuesTable.sort();
-  }
+        for (Runway runway : runwayList.getRunways()) {
+            originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
+        }
 
-  private void setupOriginalValuesTableAirport() {
-    System.out.println("Changing the Original Values for: " + selectedAirport);
-    originalValuesTable.getItems().clear(); // Clear the table before adding new items
-
-    for (Runway runway : runwayList.getRunways()) {
-      if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
-        originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
-      }
+        colRunwayDesignator.setSortType(SortType.ASCENDING);
+        originalValuesTable.getSortOrder().add(colRunwayDesignator);
+        originalValuesTable.sort();
     }
-  }
 
-  private void setupRecalculatedValuesTableAirport() {
-    System.out.println("Changing the Recalculated Values for: " + selectedAirport);
-    recalcValuesTable.getItems().clear(); // Clear the table before adding new items
+    private void setupRecalculatedValuesTableInitial() {
+        rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
+                cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+        rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraPropertyReduced().asString());
+        rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaPropertyReduced().asString());
+        rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaPropertyReduced().asString());
+        rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaPropertyReduced().asString());
+        rColDisplacedThreshold.setCellValueFactory(
+                cellData -> cellData.getValue().displaceThreshProperty().asString());
+        recalcValuesTable.getItems().clear(); // Clear the table before adding new items
 
-    for (Runway runway : runwayList.getRunways()) {
-      if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
-        recalcValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
-      }
+        colRunwayDesignator.setSortType(SortType.ASCENDING);
+        recalcValuesTable.getSortOrder().add(rColRunwayDesignator);
+        recalcValuesTable.sort();
     }
-  }
 
-  //--------------------------------------------------------------------------------------------------------------
-  //Dropdowns
+    private void setupOriginalValuesTableAirport() {
+        System.out.println("Changing the Original Values for: " + selectedAirport);
+        originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
-  private void loadAirportRunwaysDropdown(String airport) {
-    runwayDropdown.getItems().clear();
-
-    for (Runway runway : runwayList.getRunways()) {
-      if (runway.getLeftRunway().getAirportName().equals(airport)) {
-        createRunwayMenuItems(runway);
-      }
+        for (Runway runway : runwayList.getRunways()) {
+            if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
+                originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
+            }
+        }
     }
-  }
 
-  private void createRunwayMenuItems(Runway runway) {
-    //Create MenuItem for each left runway
-    MenuItem runwayitem = new MenuItem(
-        runway.getLeftRunway().getAirportName() + " " + runway.getName());
-    runwayitem.setOnAction(event -> {
-      System.out.println("Selected Runway: " + runway.getLeftRunway().getRunwayName());
-      runwayDropdown.setText(
-          runway.getLeftRunway().getAirportName() + " " + runway.getLeftRunway().getRunwayName());
-      selectedRunway = runway;
-    });
+    private void setupRecalculatedValuesTableAirport() {
+        System.out.println("Changing the Recalculated Values for: " + selectedAirport);
+        recalcValuesTable.getItems().clear(); // Clear the table before adding new items
 
-    runwayDropdown.getItems().add(runwayitem);
-  }
+        for (Runway runway : runwayList.getRunways()) {
+            if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
+                recalcValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
+            }
+        }
+    }
 
-  private void loadViewDropdown() {
+    //--------------------------------------------------------------------------------------------------------------
+    //Dropdowns
+
+    private void loadAirportRunwaysDropdown(String airport) {
+        runwayDropdown.getItems().clear();
+
+        for (Runway runway : runwayList.getRunways()) {
+            if (runway.getLeftRunway().getAirportName().equals(airport)) {
+                createRunwayMenuItems(runway);
+            }
+        }
+    }
+
+    private void createRunwayMenuItems(Runway runway) {
+        //Create MenuItem for each left runway
+        MenuItem runwayitem = new MenuItem(
+                runway.getLeftRunway().getAirportName() + " " + runway.getName());
+        runwayitem.setOnAction(event -> {
+            System.out.println("Selected Runway: " + runway.getLeftRunway().getRunwayName());
+            runwayDropdown.setText(
+                    runway.getLeftRunway().getAirportName() + " " + runway.getLeftRunway().getRunwayName());
+            setSelectedRunway(runway);
+        });
+
+        runwayDropdown.getItems().add(runwayitem);
+    }
+
+    private void loadViewDropdown() {
         viewDropdown.getItems().clear();
 
         MenuItem topDownItem = new MenuItem("Top-Down View");
@@ -250,40 +250,41 @@ public class TopViewController implements Initializable {
         viewDropdown.getItems().add(sideViewItem);
     }
 
-  private void loadObstacleDropdown() {
-    selectedObstacle = null;
-    obstacleDropdown.getItems().clear();
+    private void loadObstacleDropdown() {
+        obstacleDropdown.getItems().clear();
 
-    MenuItem selectItem = new MenuItem("None");
-    selectItem.setOnAction(event -> {
-      obstacleDropdown.setText("None");
-      selectedObstacle = null;
-    });
-    obstacleDropdown.getItems().add(selectItem);
+        MenuItem selectItem = new MenuItem("None");
+        selectItem.setOnAction(event -> {
+            obstacleDropdown.setText("None");
+            selectedObstacle = null;
+        });
+        obstacleDropdown.getItems().add(selectItem);
 
-    for (Obstacle obstacle : obstacleList.getObstacleList()) {
-      MenuItem item = new MenuItem(obstacle.getName());
-      item.setOnAction(event -> {
-        System.out.println("Selected Obstacle: " + obstacle.getName());
-        obstacleDropdown.setText(obstacle.getName());
-        selectedObstacle = obstacle;
-      });
-      obstacleDropdown.getItems().add(item);
-    }
-  }
-
-  private void loadAllRunwayDropdown() {
-    runwayDropdown.getItems().clear();
-
-    for (Runway runway : runwayList.getRunways()) {
-      createRunwayMenuItems(runway);
+        for (Obstacle obstacle : obstacleList.getObstacleList()) {
+            MenuItem item = new MenuItem(obstacle.getName());
+            item.setOnAction(event -> {
+                System.out.println("Selected Obstacle: " + obstacle.getName());
+                obstacleDropdown.setText(obstacle.getName());
+                setSelectedObstacle(obstacle);
+            });
+            obstacleDropdown.getItems().add(item);
+        }
     }
 
-  }
+    private void loadAllRunwayDropdown() {
+        runwayDropdown.getItems().clear();
 
-  private void loadAirportDropdown() {
-        airportDropdown.getItems().clear();
+        for (Runway runway : runwayList.getRunways()) {
+            createRunwayMenuItems(runway);
+        }
 
+    }
+
+    private void loadAirportDropdown() {
+        System.out.println(selectedAirport);
+        if (selectedAirport != null) {
+            airportDropdown.setText(selectedAirport);
+        }
         MenuItem selectItem = new MenuItem("None");
         selectItem.setOnAction(event -> {
             airportDropdown.setText("None");
@@ -299,7 +300,7 @@ public class TopViewController implements Initializable {
             airportDropdownItem.setOnAction(event -> {
                 System.out.println("Airport selected: " + airport);
                 airportDropdown.setText(airport);
-                selectedAirport = airport;
+                setSelectedAirport(airport);
                 loadAirportRunwaysDropdown(airport);
                 setupOriginalValuesTableAirport();
                 setupRecalculatedValuesTableAirport();
@@ -309,112 +310,118 @@ public class TopViewController implements Initializable {
     }
 
 
-  //--------------------------------------------------------------------------------------------------------------
-  //Breakdown
+    //--------------------------------------------------------------------------------------------------------------
+    //Breakdown
 
-  @FXML
-  void todaMIAction(ActionEvent event) {
-    displayBreakdownTA("TODA");
-    parameterDropdown.setText("TODA");
-  }
-
-  @FXML
-  void toraMIAction(ActionEvent event) {
-    displayBreakdownTA("TORA");
-    parameterDropdown.setText("TORA");
-  }
-
-  @FXML
-  void asdaMIAction(ActionEvent event) {
-    displayBreakdownTA("ASDA");
-    parameterDropdown.setText("ASDA");
-  }
-
-  @FXML
-  void ldaMIAction(ActionEvent event) {
-    displayBreakdownTA("LDA");
-    parameterDropdown.setText("LDA");
-  }
-
-  private void displayBreakdown() {
-    breakdownTA.setText("Select Parameter");
-    displayBreakdownTA(parameterDropdown.getText());
-  }
-
-  private void displayBreakdownTA(String parameter) {
-    if (selectedObstacle != null) {
-      switch (parameter) {
-        case "TODA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
-            + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
-            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-            .getTODACalculation().getValue());
-        case "TORA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
-            + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
-            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-            .getTORACalculation().getValue());
-        case "ASDA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
-            + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
-            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-            .getASDACalculation().getValue());
-        case "LDA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
-            + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
-            + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-            .getLDACalculation().getValue());
-        case "None" -> breakdownTA.setText("No Object Selected");
-        default -> breakdownTA.setText("Select Parameter");
-      }
+    @FXML
+    void todaMIAction(ActionEvent event) {
+        displayBreakdownTA("TODA");
+        parameterDropdown.setText("TODA");
     }
-  }
 
-  //Display Alert Message when user presses 'Calculate' but hasn't filled in the dropdowns
-  private void displayError(Runway runway, Obstacle obstacle) {
-    System.out.println("Display error message");
-    Alert alert = new Alert(AlertType.ERROR);
-    alert.setTitle("Error");
-    alert.setHeaderText(null);
-    if (runway == null) {
-      alert.setContentText("Input Error: Select an option for runway");
-
-      alert.showAndWait();
+    @FXML
+    void toraMIAction(ActionEvent event) {
+        displayBreakdownTA("TORA");
+        parameterDropdown.setText("TORA");
     }
-  }
 
-  private void clearBreakdown() {
+    @FXML
+    void asdaMIAction(ActionEvent event) {
+        displayBreakdownTA("ASDA");
+        parameterDropdown.setText("ASDA");
+    }
+
+    @FXML
+    void ldaMIAction(ActionEvent event) {
+        displayBreakdownTA("LDA");
+        parameterDropdown.setText("LDA");
+    }
+
+    private void displayBreakdown() {
+        breakdownTA.setText("Select Parameter");
+        displayBreakdownTA(parameterDropdown.getText());
+    }
+
+    private void displayBreakdownTA(String parameter) {
+        if (selectedObstacle != null) {
+            switch (parameter) {
+                case "TODA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                        + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
+                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                        .getTODACalculation().getValue());
+                case "TORA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                        + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
+                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                        .getTORACalculation().getValue());
+                case "ASDA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                        + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
+                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                        .getASDACalculation().getValue());
+                case "LDA" -> breakdownTA.setText(calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                        + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
+                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                        .getLDACalculation().getValue());
+                case "None" -> breakdownTA.setText("No Object Selected");
+                default -> breakdownTA.setText("Select Parameter");
+            }
+        }
+    }
+
+    //Display Alert Message when user presses 'Calculate' but hasn't filled in the dropdowns
+    private void displayError(Runway runway, Obstacle obstacle) {
+        System.out.println("Display error message");
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        if (runway == null) {
+            alert.setContentText("Input Error: Select an option for runway");
+
+            alert.showAndWait();
+        }
+    }
+
+    private void clearBreakdown() {
         breakdownTA.clear();
     }
 
 
-  //--------------------------------------------------------------------------------------------------------------
-  //Buttons
+    //--------------------------------------------------------------------------------------------------------------
+    //Buttons
 
-  @FXML
-  void helpButtonClicked(ActionEvent event) {
-    System.out.println("helpButtonClicked");
-  }
-
-  @FXML
-  void settingsButtonClicked(ActionEvent event) {
-    System.out.println("settingsButtonClicked");
-    try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-      Parent root = loader.load();
-
-      stage.setTitle("Runway Management System - Settings");
-      Scene scene = new Scene(root, 1100, 700);
-
-      stage.setScene(scene);
-      stage.setMinWidth(400);
-      stage.setMinHeight(300);
-      stage.setResizable(true);
-      stage.show();
-    } catch (Exception e) {
-      System.err.println(e.getMessage());
+    @FXML
+    void helpButtonClicked(ActionEvent event) {
+        System.out.println("helpButtonClicked");
     }
-  }
 
-  @FXML
-  void calculateButtonPressed(ActionEvent event) {
+    @FXML
+    void settingsButtonClicked(ActionEvent event) {
+        System.out.println("settingsButtonClicked");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Parent root = loader.load();
+
+            // To remember what is in the dropdowns
+            SettingsController settingsController = loader.getController();
+            settingsController.setSelectedAirport(selectedAirport);
+            settingsController.setSelectedObstacle(selectedObstacle);
+            settingsController.setSelectedRunway(selectedRunway);
+
+            stage.setTitle("Runway Management System - Settings");
+            Scene scene = new Scene(root, 1100, 700);
+
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
+            stage.show();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+    @FXML
+    void calculateButtonPressed(ActionEvent event) {
         System.out.println("calculate button pressed");
 
         if (selectedRunway != null && selectedObstacle != null) {
@@ -436,54 +443,55 @@ public class TopViewController implements Initializable {
         }
     }
 
-  @FXML
-  void exportButtonClicked(ActionEvent event) throws IOException {
+    @FXML
+    void exportButtonClicked(ActionEvent event) throws IOException {
 
-      if (selectedAirport == null) {
-          Alert alert = new Alert(AlertType.ERROR);
-          alert.setTitle("Error");
-          alert.setHeaderText(null);alert.setContentText("Input Error: Select an option for airport");
-          alert.showAndWait();
-      }
+        if (selectedAirport == null) {
+            Alert alert = new Alert(AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Input Error: Select an option for airport");
+            alert.showAndWait();
+        }
 
-      if (selectedObstacle != null) {
-          isObstacle = true;
-          TODA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                  + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
-                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                  .getTODACalculation().getValue());
+        if (selectedObstacle != null) {
+            isObstacle = true;
+            TODA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                    + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
+                    + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                    .getTODACalculation().getValue());
 
-          TORA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                  + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
-                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                  .getTORACalculation().getValue());
+            TORA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                    + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
+                    + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                    .getTORACalculation().getValue());
 
-          ASDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                  + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
-                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                  .getASDACalculation().getValue());
+            ASDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                    + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
+                    + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                    .getASDACalculation().getValue());
 
-          LDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                  + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
-                  + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                  .getLDACalculation().getValue());
-      }else {
-          isObstacle = false;
-      }
-      String dateTimeString = getDateTimeString();
+            LDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
+                    + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
+                    + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
+                    .getLDACalculation().getValue());
+        } else {
+            isObstacle = false;
+        }
+        String dateTimeString = getDateTimeString();
 
-      String selectedObstacleReport;
-      if (selectedObstacle == null) {
-          selectedObstacleReport = "None";
-      }else {
-          selectedObstacleReport = selectedObstacle.getName();
-      }
+        String selectedObstacleReport;
+        if (selectedObstacle == null) {
+            selectedObstacleReport = "None";
+        } else {
+            selectedObstacleReport = selectedObstacle.getName();
+        }
 
-      int selectedFormat = SettingsController.getFormat();
-      ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
+        int selectedFormat = SettingsController.getFormat();
+        ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
     }
 
-  public static String getDateTimeString() {
+    public static String getDateTimeString() {
         LocalDateTime now = LocalDateTime.now();
         int day = now.getDayOfMonth();
         String suffix;
@@ -501,5 +509,32 @@ public class TopViewController implements Initializable {
         return now.format(formatter);
     }
 
+    //--------------------------------------------------------------------------------------------------------------
+    // Setters
 
+
+    public void setSelectedAirport(String _airport) {
+        this.selectedAirport = _airport;
+        if (airportDropdown != null) {
+            airportDropdown.setText(_airport);
+        }
+    }
+
+    public void setSelectedRunway(Runway _runway) {
+        this.selectedRunway = _runway;
+        if (runwayDropdown != null && _runway != null) {
+            runwayDropdown.setText(_runway.getLeftRunway().getAirportName() + " " + _runway.getLeftRunway().getRunwayName());
+        }
+    }
+
+    public void setSelectedObstacle(Obstacle _obstacle) {
+        this.selectedObstacle = _obstacle;
+        if (obstacleDropdown != null) {
+            if (_obstacle == null) {
+                obstacleDropdown.setText("None");
+            } else {
+                obstacleDropdown.setText(_obstacle.getName());
+            }
+        }
+    }
 }
