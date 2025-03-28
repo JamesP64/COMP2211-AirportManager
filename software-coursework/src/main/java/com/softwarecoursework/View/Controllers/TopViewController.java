@@ -74,6 +74,10 @@ public class TopViewController implements Initializable {
     private VBox topRightBox;
     @FXML
     private VBox buttonsContainer;
+    @FXML
+    private VBox oValsBox;
+    @FXML
+    private VBox reValsBox;
 
     //Original Values Table
     @FXML
@@ -145,6 +149,12 @@ public class TopViewController implements Initializable {
 
         breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
         breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
+
+        oValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
+        oValsBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.3));
+
+        reValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
+        reValsBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.3));
     }
 
     //--------------------------------------------------------------------------------------------------------------
