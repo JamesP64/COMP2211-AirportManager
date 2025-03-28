@@ -125,19 +125,19 @@ public class SettingsController {
         }
     }
 
-    @FXML
-    void pdfAction(ActionEvent event) {
-        format = 1;
-    }
-
-    @FXML
-    void docxAction(ActionEvent event) {
-        format = 2;
-    }
-
-    public static int getFormat() {
-        return format;
-    }
+//    @FXML
+//    void pdfAction(ActionEvent event) {
+//        format = 1;
+//    }
+//
+//    @FXML
+//    void docxAction(ActionEvent event) {
+//        format = 2;
+//    }
+//
+//    public static int getFormat() {
+//        return format;
+//    }
 
     //--------------------------------------------------------------------------------------------------------------
     // Setters
