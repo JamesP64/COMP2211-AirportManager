@@ -7,6 +7,7 @@ import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
@@ -36,6 +37,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import java.awt.Desktop;
+
 
 public class TopViewController implements Initializable {
 
@@ -389,8 +392,10 @@ public class TopViewController implements Initializable {
     //Buttons
 
     @FXML
-    void helpButtonClicked(ActionEvent event) {
+    void helpButtonClicked(ActionEvent event) throws IOException {
         System.out.println("helpButtonClicked");
+        File helpdoc = new File("src/main/resources/helpDocumentation.pdf");
+        Desktop.getDesktop().open(helpdoc);
     }
 
     @FXML
