@@ -191,7 +191,7 @@
         <!-- Tables -->
         <HBox spacing="50">
             <!-- Original Values -->
-            <VBox>
+            <VBox fx:id="oValsBox">
                 <Text text="Original Values" />
                 <TableView fx:id="originalValuesTable">
                     <columns>
@@ -206,7 +206,7 @@
             </VBox>
 
             <!-- Recalculated Values -->
-            <VBox>
+            <VBox fx:id="reValsBox">
                 <Text text="Recalculated Values" />
                 <TableView fx:id="recalcValuesTable">
                     <columns>
