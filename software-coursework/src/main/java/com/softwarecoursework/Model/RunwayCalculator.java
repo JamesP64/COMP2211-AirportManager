@@ -27,6 +27,7 @@ public class RunwayCalculator extends Observable {
         return instance;
     }
 
+    // Gets the list of runways
     public RunwayList getRunways() {
         return runways;
     }
