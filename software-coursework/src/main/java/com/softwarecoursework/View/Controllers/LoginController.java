@@ -12,9 +12,13 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.util.Pair;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Optional;
 
 public class LoginController
 {
@@ -24,9 +28,6 @@ public class LoginController
     private PasswordField passwordField;
     @FXML
     private TopViewController topViewController;
-
-    private CalculationBreakdown towardsBreakdown;
-    private CalculationBreakdown awayBreakdown;
 
     private Authenticator authenticator = new Authenticator();
 
@@ -68,10 +69,79 @@ public class LoginController
     }
 
     @FXML
-    private void addUser(ActionEvent event) throws IOException, SQLException {
-        String username = usernameField.getText();
-        String password = passwordField.getText();
+    private void addUser(ActionEvent event) {
+        Dialog<Pair<String, String>> dialog = new Dialog<>();
+        dialog.setTitle("Add User");
+        dialog.setHeaderText("Enter username and password");
 
-        authenticator.addUser(username,password,"admin");
+        ButtonType addButtonType = new ButtonType("Add", ButtonType.OK.getButtonData());
+        dialog.getDialogPane().getButtonTypes().addAll(addButtonType, ButtonType.CANCEL);
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+
+        TextField usernameField = new TextField();
+        usernameField.setPromptText("Username");
+        PasswordField passwordField = new PasswordField();
+        passwordField.setPromptText("Password");
+
+        grid.add(new Label("Username:"), 0, 0);
+        grid.add(usernameField, 1, 0);
+        grid.add(new Label("Password:"), 0, 1);
+        grid.add(passwordField, 1, 1);
+
+        javafx.scene.Node addButton = dialog.getDialogPane().lookupButton(addButtonType);
+        addButton.setDisable(true);
+
+        usernameField.textProperty().addListener((observable, oldValue, newValue) -> {
+            addButton.setDisable(newValue.trim().isEmpty() || passwordField.getText().trim().isEmpty());
+        });
+
+        passwordField.textProperty().addListener((observable, oldValue, newValue) -> {
+            addButton.setDisable(newValue.trim().isEmpty() || usernameField.getText().trim().isEmpty());
+        });
+
+        dialog.getDialogPane().setContent(grid);
+
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == addButtonType) {
+                return new Pair<>(usernameField.getText(), passwordField.getText());
+            }
+            return null;
+        });
+
+        Optional<Pair<String, String>> result = dialog.showAndWait();
+
+        result.ifPresent(usernamePassword -> {
+            String username = usernamePassword.getKey();
+            String password = usernamePassword.getValue();
+
+            try {
+                boolean added = authenticator.addUser(username, password, "admin");
+
+                if (added) {
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("User Added");
+                    alert.setHeaderText(null);
+                    alert.setContentText("User '" + username + "' added successfully.");
+                    alert.showAndWait();
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Error");
+                    alert.setHeaderText("User not added");
+                    alert.setContentText("Username already exists or an error occurred.");
+                    alert.showAndWait();
+                }
+
+            } catch (SQLException e) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Database Error");
+                alert.setHeaderText("Database Error");
+                alert.setContentText("An error occurred while accessing the database: " + e.getMessage());
+                alert.showAndWait();
+                e.printStackTrace();
+            }
+        });
     }
 }
