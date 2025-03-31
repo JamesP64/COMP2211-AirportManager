@@ -87,6 +87,17 @@
                 <Insets left="100.0" right="100.0"/>
             </VBox.margin>
         </Button>
+
+        <Button id="button" fx:id="addUserButton" mnemonicParsing="false" onAction="#addUser" text="Add User" style="-fx-padding: 10px 0px 10px 0px;">
+            <font>
+                <Font name="Inter Regular" size="31.0" />
+            </font>
+            <maxWidth>Infinity</maxWidth>
+            <minWidth>0</minWidth>
+            <VBox.margin>
+                <Insets left="100.0" right="100.0"/>
+            </VBox.margin>
+        </Button>
     </children>
     <padding>
         <Insets left="200.0" right="200.0" />
