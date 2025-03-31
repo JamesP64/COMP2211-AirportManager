@@ -12,9 +12,9 @@ import org.mindrot.jbcrypt.BCrypt;
 
 public class Authenticator {
 
-    private static final String URL = "jdbc:mysql://127.0.0.1:3306/authentication?user=root";
-    private static final String USER = "root";
-    private static final String PASSWORD = "password";
+    private static final String URL = "jdbc:mysql://grp38db.c1oq84coih42.eu-north-1.rds.amazonaws.com:3306/authentication";
+    private static final String USER = "admin";
+    private static final String PASSWORD = "ef1bg.7464[;[;";
 
     public Boolean authenticate(String username, String password) throws SQLException {
         try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
@@ -25,7 +25,7 @@ public class Authenticator {
 
             if (resultSet.next()) {
                 String storedHash = resultSet.getString("password_hash");
-                return verifyPassword(password, storedHash);
+                return BCrypt.checkpw(password, storedHash);
             } else {
                 return false;
             }
@@ -36,17 +36,12 @@ public class Authenticator {
         }
     }
 
-    private boolean verifyPassword(String password, String storedHash) {
-        String hashedPassword = hashPassword(password);
-        return hashedPassword != null && hashedPassword.equals(storedHash);
-    }
-
     public boolean addUser(String username, String password, String userType) throws SQLException {
         try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement preparedStatement = connection.prepareStatement(
                      "INSERT INTO users (username, password_hash, user_type) VALUES (?, ?, ?)")) {
 
-            String hashedPassword = hashPassword(password);
+            String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, hashedPassword);
@@ -64,9 +59,5 @@ public class Authenticator {
             System.err.println("Database error: " + e.getMessage());
             throw e;
         }
-    }
-
-    private String hashPassword(String password) {
-        return BCrypt.hashpw(password, BCrypt.gensalt());
     }
 }

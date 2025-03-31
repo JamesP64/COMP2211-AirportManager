@@ -14,6 +14,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class LoginController
 {
@@ -27,47 +28,50 @@ public class LoginController
     private CalculationBreakdown towardsBreakdown;
     private CalculationBreakdown awayBreakdown;
 
+    private Authenticator authenticator = new Authenticator();
+
     @FXML
     private void handleNextView(ActionEvent event) throws IOException {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        if (!authenticate(username, password)) {
+        try {
+            if (!authenticator.authenticate(username, password)) {
+                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                errorAlert.setHeaderText("Input not valid");
+                errorAlert.setContentText("Username or password is incorrect");
+                errorAlert.showAndWait();
+            } else {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
+                Parent root = loader.load();
+
+                topViewController = loader.getController();
+
+                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+                stage.setTitle("Runway Management System");
+                Scene scene = new Scene(root, 1100, 700);
+
+                stage.setScene(scene);
+                stage.setMinWidth(400);
+                stage.setMinHeight(300);
+                stage.setResizable(true);
+                stage.show();
+            }
+        } catch (SQLException e) {
             Alert errorAlert = new Alert(Alert.AlertType.ERROR);
-            errorAlert.setHeaderText("Input not valid");
-            errorAlert.setContentText("Username or password is incorrect");
+            errorAlert.setHeaderText("Database Error");
+            errorAlert.setContentText("An error occurred while accessing the database.");
             errorAlert.showAndWait();
-        } else {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
-            Parent root = loader.load();
-
-            topViewController = loader.getController();
-
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-            stage.setTitle("Runway Management System");
-            Scene scene = new Scene(root, 1100, 700);
-
-            stage.setScene(scene);
-            stage.setMinWidth(400);
-            stage.setMinHeight(300);
-            stage.setResizable(true);
-            stage.show();
+            e.printStackTrace();
         }
     }
 
-    //TODO: Dont think we need these setters
-    public void setTowardsBreakdown(CalculationBreakdown towardsBreakdown){
-        this.towardsBreakdown = towardsBreakdown;
-    }
+    @FXML
+    private void addUser(ActionEvent event) throws IOException, SQLException {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
 
-    public void setAwayBreakdown(CalculationBreakdown awayBreakdown){
-        this.awayBreakdown = awayBreakdown;
-    }
-
-    private boolean authenticate(String username, String password)
-    {
-        //TODO: call authenticator, need database setup first
-        return true;
+        authenticator.addUser(username,password,"admin");
     }
 }
