@@ -118,7 +118,7 @@ public class LoginController
             String password = usernamePassword.getValue();
 
             try {
-                boolean added = authenticator.addUser(username, password, "admin");
+                boolean added = authenticator.addUser(username, password, "Viewer");
 
                 if (added) {
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
