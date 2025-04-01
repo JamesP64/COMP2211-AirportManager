@@ -257,6 +257,7 @@ public class AddRunwayController extends InputForm {
             Runway runway = new Runway(numText1 + letText1 + " & " + numText2 + letText2, runway1, runway2);
             airportConfigController.addRunway(runway);
         } catch (Exception e) {
+            showAlert("Error: " + e.getMessage());
             System.err.println(e.getMessage());
         }
         closeWindow(event);

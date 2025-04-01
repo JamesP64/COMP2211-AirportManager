@@ -49,6 +49,11 @@ public class RunwayList {
     //Runway r1 9 L 3902 3902 3902 3595 306 0 0 ; 27 R 3884 3962 3884 3884 0 0 0
 
     public void addRunway(Runway runway) {
+        for (Runway rw : runwayList) {
+            if (rw.getName().equals(runway.getName())) {
+                throw new RuntimeException("Runway already exists " + runway.getName());
+            }
+        }
         runwayList.add(runway);
     }
 
