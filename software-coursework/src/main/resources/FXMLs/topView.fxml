@@ -9,7 +9,7 @@
 
 <!-- Main VBox -->
 
-<VBox style="-fx-background-color: #FFFFFF" fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.TopViewController">
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0" style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.TopViewController">
     <children>
         <!-- Title -->
         <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
@@ -18,21 +18,11 @@
             </font>
         </Text>
 
-        <HBox>
-            <!-- Runway-->
-            <StackPane>
-                <TextArea fx:id="runwayLeftNum"
-                          editable="false"
-                          style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-alignment: center;"
-                          prefWidth="100" prefHeight="50">
-                </TextArea>
-                <ImageView fx:id="runwayImageView">
-                    <Image url="@../Images/fullRunway.png" />
-                </ImageView>
-            </StackPane>
+        <HBox fx:id="topHBox" minHeight="50.0" minWidth="50.0">
+            <Pane fx:id="runwayPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
 
             <!-- Stuff on the right side -->
-            <VBox fx:id="topRightBox" spacing="10">
+            <VBox fx:id="topRightBox" spacing="10" HBox.hgrow="ALWAYS">
                 <!-- Buttons and Key -->
                 <HBox prefWidth="Infinity" spacing="5">
                     <!-- Key -->

@@ -1,5 +1,6 @@
 package com.softwarecoursework.View.Controllers;
 
+import com.softwarecoursework.CalculationOverlay;
 import com.softwarecoursework.GeneratePNG;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
@@ -7,6 +8,14 @@ import com.softwarecoursework.Model.ObstacleList;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
+import com.softwarecoursework.View.TopView;
+import javafx.application.Platform;
+import javafx.scene.Group;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Line;
 
 import java.io.File;
 import java.io.IOException;
@@ -56,8 +65,6 @@ public class TopViewController implements Initializable {
     @FXML
     private MenuButton viewDropdown;
     @FXML
-    private ImageView runwayImageView;
-    @FXML
     private VBox rootContainer;
     @FXML
     private VBox dropdownBox;
@@ -106,10 +113,20 @@ public class TopViewController implements Initializable {
     @FXML
     private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
+    private CalculationOverlay calcOverlay;
     private RunwayCalculator calculator = RunwayCalculator.getInstance();
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
     private String selectedAirport;
+
+    @FXML
+    private HBox topHBox;
+
+    @FXML
+    private Pane runwayPane;
+
+    @FXML
+    private Group overlayGroup;
 
     // 1 == TopView, 2 == SideView
     // Defaults to TopView
@@ -131,8 +148,8 @@ public class TopViewController implements Initializable {
         setupRecalculatedValuesTableInitial();
         setupOriginalValuesTableInitial();
 
-        runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
-        runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
+//        runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
+//        runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
 
         topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
         topRightBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
@@ -148,6 +165,15 @@ public class TopViewController implements Initializable {
 
         breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
         breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
+
+        runwayPane.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.75));
+        topRightBox.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.25));
+        runwayPane.prefHeightProperty().bind(runwayPane.prefWidthProperty().divide(16.0 / 9.0));
+
+        // Test stuff for overlay
+        TopView topView = new TopView(runwayPane);
+        calcOverlay = new CalculationOverlay(runwayPane, topView);
+        //calcOverlay.newArrow();
 
         oValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
         oValsBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.3));
@@ -250,7 +276,7 @@ public class TopViewController implements Initializable {
         MenuItem topDownItem = new MenuItem("Top-Down View");
         topDownItem.setOnAction(event -> {
             viewDropdown.setText("Top-Down View");
-            runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/fullRunway.png")));
+            //runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/fullRunway.png")));
             selectedView = 1;
         });
         viewDropdown.getItems().add(topDownItem);
@@ -258,7 +284,7 @@ public class TopViewController implements Initializable {
         MenuItem sideViewItem = new MenuItem("Side View");
         sideViewItem.setOnAction(event -> {
             viewDropdown.setText("Side View");
-            runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/sideView.png")));
+            //runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/sideView.png")));
             selectedView = 1;
         });
         viewDropdown.getItems().add(sideViewItem);
@@ -446,6 +472,7 @@ public class TopViewController implements Initializable {
             displayBreakdown();
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
+            showCalcOverlay(selectedRunway);
         } else if (selectedRunway != null) {
             System.out.println("No Obstacle selected");
             calculator.resetValues(selectedRunway);
@@ -454,9 +481,15 @@ public class TopViewController implements Initializable {
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
         } else {
+            showCalcOverlay(selectedRunway);
             System.out.println("No runway or obstacle selected");
             displayError(selectedRunway, selectedObstacle);
         }
+    }
+
+    // Display the calculation overlay for the runway
+    private void showCalcOverlay(Runway runway) {
+        calcOverlay.addOverlay(runway);
     }
 
     @FXML
