@@ -183,6 +183,9 @@ public class TopView {
     // Get y pos of bottom of runway
     public double getBottomRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight(); }
 
+    // Get y pos of centre of runway
+    public double getCentreRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight() / 2; }
+
     // Get x pos of start of runway
     public double getStartRunway() { return runwayStrip.getLayoutX(); }
 

@@ -106,10 +106,11 @@ public class CalculationOverlay {
             Guideline guideR = new Guideline(arrow, false);
 
             boolean isAbove = arrow.getYPos() >= 0;
-            double yPos = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            //double yPos = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            double centreY = topView.getCentreRunway();
 
-            attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), yPos, guideL, isAbove);
-            attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), yPos, guideR, isAbove);
+            attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), centreY, guideL, isAbove);
+            attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), centreY, guideR, isAbove);
         }
 
         // Handle window resizing
@@ -178,7 +179,8 @@ public class CalculationOverlay {
             double x = guideline.isLeft() ? arrow.getStartX() : arrow.getEndX();
 
             double yStart = arrow.getStartY();
-            double yEnd = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            //double yEnd = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            double yEnd = topView.getCentreRunway();
 
             guideline.setStartX(x);
             guideline.setEndX(x);
