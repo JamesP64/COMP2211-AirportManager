@@ -1,6 +1,6 @@
 package com.softwarecoursework.View.Controllers;
 
-import com.softwarecoursework.CalculationOverlay;
+import com.softwarecoursework.View.Overlay.CalculationOverlay;
 import com.softwarecoursework.GeneratePNG;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
@@ -13,9 +13,6 @@ import javafx.application.Platform;
 import javafx.scene.Group;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
 
 import java.io.File;
 import java.io.IOException;
@@ -24,7 +21,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-import com.softwarecoursework.ReportDOCX;
 import com.softwarecoursework.ReportPDF;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
@@ -37,8 +33,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TableColumn.SortType;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.awt.Desktop;
@@ -113,8 +107,10 @@ public class TopViewController implements Initializable {
     @FXML
     private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
+    private TopView topView;
     private CalculationOverlay calcOverlay;
     private RunwayCalculator calculator = RunwayCalculator.getInstance();
+
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
     private String selectedAirport;
@@ -171,7 +167,7 @@ public class TopViewController implements Initializable {
         runwayPane.prefHeightProperty().bind(runwayPane.prefWidthProperty().divide(16.0 / 9.0));
 
         // Test stuff for overlay
-        TopView topView = new TopView(runwayPane);
+        topView = new TopView(runwayPane);
         calcOverlay = new CalculationOverlay(runwayPane, topView);
         //calcOverlay.newArrow();
 
@@ -472,7 +468,7 @@ public class TopViewController implements Initializable {
             displayBreakdown();
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
-            showCalcOverlay(selectedRunway);
+            showCalculation(selectedRunway);
         } else if (selectedRunway != null) {
             System.out.println("No Obstacle selected");
             calculator.resetValues(selectedRunway);
@@ -480,15 +476,19 @@ public class TopViewController implements Initializable {
             clearBreakdown();
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
+            showCalculation(selectedRunway);
         } else {
-            showCalcOverlay(selectedRunway);
             System.out.println("No runway or obstacle selected");
             displayError(selectedRunway, selectedObstacle);
         }
     }
 
-    // Display the calculation overlay for the runway
-    private void showCalcOverlay(Runway runway) {
+    // Display the correct runway, obstacle and overlaid calculations
+    private void showCalculation(Runway runway) {
+
+        // Set the view runway, if different than current, change it
+        topView.setRunway(runway);
+
         calcOverlay.addOverlay(runway);
     }
 

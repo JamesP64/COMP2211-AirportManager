@@ -1,6 +1,5 @@
-package com.softwarecoursework.View;
+package com.softwarecoursework.View.Overlay;
 
-import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 

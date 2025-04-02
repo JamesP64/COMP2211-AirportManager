@@ -1,16 +1,12 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Overlay;
 
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.View.Arrow;
-import com.softwarecoursework.View.Guideline;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
-import javafx.scene.Node;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -87,7 +83,7 @@ public class CalculationOverlay {
 
         Arrow todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda/currentLength, 0.2);
         Arrow asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda/currentLength, 0.4);
-        Arrow toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.PURPLE, "TORA", tora, tora/currentLength, 0.6);
+        Arrow toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora/currentLength, 0.6);
         Arrow ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda/currentLength, 0.8);
 
         arrowList.add(todaArrow);
