@@ -49,7 +49,7 @@ public class TopView {
 
         // Set default value for height and width
         this.width = 1000;
-        this.height = width / 8;
+        this.height = 350;
 
         initView();
     }
@@ -69,11 +69,10 @@ public class TopView {
 
 
         // Initialise shapes
-        runwayStrip = new RunwayStrip();
+        runwayStrip = new RunwayStrip(0.15, 0.85, 10);
         gradedArea = new Polygon();
         clearedArea = new Rectangle();
 
-        runwayStrip.setFill(Color.GREY);
         gradedArea.setFill(Color.DARKBLUE);
         clearedArea.setFill(Color.PURPLE);
 
@@ -150,12 +149,20 @@ public class TopView {
                 0.0, paneHeight / 2 + cgEdgeNearHeight * paneHeight
         );
 
+        /*
         runwayStrip.setWidth(paneWidth - 2 * stripEnd * paneWidth);
         runwayStrip.setHeight(runwayWidth * paneHeight);
         runwayStrip.setX(stripEnd * paneWidth);
         runwayStrip.setY((paneHeight - (runwayWidth * paneHeight)) / 2);
+         */
+
+        runwayStrip.setPrefWidth(paneWidth - 2 * stripEnd * paneWidth);
+        runwayStrip.setPrefHeight(runwayWidth * paneHeight);
+        runwayStrip.setLayoutX(stripEnd * paneWidth);
+        runwayStrip.setLayoutY((paneHeight - (runwayWidth * paneHeight)) / 2);
     }
 
+    /*
     // Get y pos of top of runway
     public double getTopRunway() { return runwayStrip.getY(); }
 
@@ -167,6 +174,20 @@ public class TopView {
 
     // Get x pos of end of runway
     public double getEndRunway() { return runwayStrip.getX() + runwayStrip.getWidth(); }
+
+     */
+
+    // Get y pos of top of runway
+    public double getTopRunway() { return runwayStrip.getLayoutY(); }
+
+    // Get y pos of bottom of runway
+    public double getBottomRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight(); }
+
+    // Get x pos of start of runway
+    public double getStartRunway() { return runwayStrip.getLayoutX(); }
+
+    // Get x pos of end of runway
+    public double getEndRunway() { return runwayStrip.getLayoutX() + runwayStrip.getPrefWidth(); }
 
     // Get the runway which the view is constructed from
     public Runway getRunway() { return runway; }
