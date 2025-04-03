@@ -29,6 +29,7 @@ public class TopView {
     private double runwayWidth;
     private double cgEdgeNearHeight;
     private double cgEdgeFarHeight;
+    private double clearedWidth;
 
     /* Constructor for top view, will initialise the view
     public TopView(Pane pane, double height, double width) {
@@ -49,15 +50,13 @@ public class TopView {
 
         // Set default value for height and width
         this.width = 1000;
-        this.height = 350;
+        this.height = 400;
 
         initView();
     }
 
     // Initialise the view
     private void initView() {
-
-
 
         // Initialise various values based on there relative size to the arbitrary height and width in metres
         stripEnd = 60 / width; // strip end is 60m
@@ -66,6 +65,7 @@ public class TopView {
         runwayWidth = 50 / height; // runway width is 50m
         cgEdgeNearHeight = 75 / height; // distance from centre line to lowest edge of cleared and graded area is 75m
         cgEdgeFarHeight = 105 / height; // distance from centre line to highest edge of cleared and graded area is 105m
+        clearedWidth = 300 / height; // distance from centre line to edge of cleared area is 150m so 300m total
 
 
         // Initialise shapes
@@ -75,6 +75,8 @@ public class TopView {
 
         gradedArea.setFill(Color.DARKBLUE);
         clearedArea.setFill(Color.PURPLE);
+
+        pane.setStyle("-fx-background-color: green;");
 
         pane.getChildren().addAll(clearedArea, gradedArea, runwayStrip);
 
@@ -107,8 +109,10 @@ public class TopView {
         double paneWidth = pane.getWidth();
         double paneHeight = pane.getHeight();
 
+        /* OLD cleared area
         clearedArea.setWidth(paneWidth);
         clearedArea.setHeight(paneHeight);
+         */
 
             /* OLD graded area points
             gradedArea.getPoints().setAll(
@@ -133,6 +137,12 @@ public class TopView {
             runway.setX(0.05 * paneWidth);
             runway.setY(0.375 * paneHeight);
              */
+
+        clearedArea.setWidth(paneWidth);
+        clearedArea.setHeight(clearedWidth * paneHeight);
+        //clearedArea.setY()
+        //clearedArea.setX(0);
+        clearedArea.setY((paneHeight - (clearedWidth * paneHeight)) / 2);
 
         gradedArea.getPoints().setAll(
                 0.0, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
