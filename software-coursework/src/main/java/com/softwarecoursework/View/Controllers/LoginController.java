@@ -2,6 +2,7 @@ package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Authenticator;
 import com.softwarecoursework.Model.CalculationBreakdown;
+import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -94,13 +95,12 @@ public class LoginController
         javafx.scene.Node addButton = dialog.getDialogPane().lookupButton(addButtonType);
         addButton.setDisable(true);
 
-        usernameField.textProperty().addListener((observable, oldValue, newValue) -> {
-            addButton.setDisable(newValue.trim().isEmpty() || passwordField.getText().trim().isEmpty());
-        });
-
-        passwordField.textProperty().addListener((observable, oldValue, newValue) -> {
-            addButton.setDisable(newValue.trim().isEmpty() || usernameField.getText().trim().isEmpty());
-        });
+        // Enable button only if both fields are non-empty
+        ChangeListener<String> fieldListener = (observable, oldValue, newValue) -> {
+            addButton.setDisable(usernameField.getText().trim().isEmpty() || passwordField.getText().trim().isEmpty());
+        };
+        usernameField.textProperty().addListener(fieldListener);
+        passwordField.textProperty().addListener(fieldListener);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -114,8 +114,17 @@ public class LoginController
         Optional<Pair<String, String>> result = dialog.showAndWait();
 
         result.ifPresent(usernamePassword -> {
-            String username = usernamePassword.getKey();
+            String username = usernamePassword.getKey().trim();
             String password = usernamePassword.getValue();
+
+            if (username.length() < 8 || password.length() < 8) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Validation Error");
+                alert.setHeaderText("Invalid Input");
+                alert.setContentText("Username and password must be at least 8 characters long.");
+                alert.showAndWait();
+                return;
+            }
 
             try {
                 boolean added = authenticator.addUser(username, password, "Viewer");

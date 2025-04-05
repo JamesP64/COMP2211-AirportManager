@@ -2,7 +2,6 @@ com\softwarecoursework\Model\Runway.class
 com\softwarecoursework\View\Guideline.class
 com\softwarecoursework\View\Controllers\ObstacleConfigController.class
 com\softwarecoursework\InputForm.class
-com\softwarecoursework\ReportGenerator.class
 com\softwarecoursework\Model\RunwayList.class
 com\softwarecoursework\ReportPDF.class
 com\softwarecoursework\View\Controllers\AddObstacleController.class
@@ -11,7 +10,6 @@ com\softwarecoursework\Model\CalculationBreakdown.class
 com\softwarecoursework\View\App.class
 com\softwarecoursework\View\Controllers\EditObstacleController.class
 com\softwarecoursework\Model\DirectedRunway.class
-com\softwarecoursework\ReportDOCX.class
 com\softwarecoursework\View\TopView.class
 com\softwarecoursework\Authenticator.class
 com\softwarecoursework\View\Arrow.class
