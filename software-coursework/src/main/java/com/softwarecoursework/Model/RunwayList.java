@@ -5,6 +5,7 @@ import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.control.Alert;
 
 // This class stores the runways into a List so that users are able to select different runways
 public class RunwayList {
@@ -48,10 +49,12 @@ public class RunwayList {
 
     public void addRunway(Runway runway) {
         for (Runway rw : runwayList) {
-            if (rw.getName().equals(runway.getName())) {
+            System.out.println(rw.getName());
+            if (rw.getName().equals(runway.getName()) || rw.getReverseName().equals(runway.getName())) {
                 throw new RuntimeException("Runway already exists: " + runway.getName());
             }
         }
+        System.out.println(runway.getName());
         runwayList.add(runway);
     }
 
@@ -74,6 +77,23 @@ public class RunwayList {
 
     public void removeRunway(Runway runway) {
         runwayList.remove(runway);
+        new Alert(Alert.AlertType.CONFIRMATION,"Runway Removed Succesfully");
+
+    }
+
+    public void removeRunwaywithDirected (DirectedRunway dr) {
+        Runway remove = null;
+        for (Runway rw : runwayList) {
+            if (rw.getRightRunway().equals(dr) || rw.getLeftRunway().equals(dr)) {
+                remove = rw;
+                break;
+            }
+        }
+        if (remove != null){
+            removeRunway(remove);
+        } else {
+            throw new RuntimeException("Directed Runway not found with Airport Runway: " + dr.getRunwayName());
+        }
     }
 
     public ArrayList<String> getAirportList() {

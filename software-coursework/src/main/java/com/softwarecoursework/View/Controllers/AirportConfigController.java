@@ -333,7 +333,7 @@ public class AirportConfigController implements Initializable {
     }
 
     public void removeRunway(Runway runway) {
-        runwayLst.removeRunway(runway);
+        runwayLst.removeRunwaywithDirected(runway.getLeftRunway());
         flattenedData.remove(runway.getLeftRunway());
         flattenedData.remove(runway.getRightRunway());
         airportTV.setItems(flattenedData);

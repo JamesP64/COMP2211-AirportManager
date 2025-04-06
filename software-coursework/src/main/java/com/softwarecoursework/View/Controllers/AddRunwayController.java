@@ -254,7 +254,7 @@ public class AddRunwayController extends InputForm {
             DirectedRunway runway2 = new DirectedRunway(airportName,num2+letText1,num2, letText2, tora2, toda2, asda2, lda2, displaceThresh2, stopway2, clearway2);
             runway1.setOtherRunway(runway2);
             runway2.setOtherRunway(runway1);
-            Runway runway = new Runway( runway1, runway2);
+            Runway runway = new Runway(runway1, runway2);
             airportConfigController.addRunway(runway);
         } catch (Exception e) {
             showAlert("Error: " + e.getMessage());

@@ -26,6 +26,7 @@ public class Runway {
     public String getName() {
         return name.get();
     }
+    public String getReverseName() { return (rightRunway.getAirportName() + " " + rightRunway.getRunwayName() + " / " + leftRunway.getRunwayName());}
 
     public void setName(String name) {
         this.name.set(name);
