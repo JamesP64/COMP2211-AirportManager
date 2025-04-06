@@ -6,6 +6,7 @@ import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayList;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -317,7 +318,7 @@ public class AirportConfigController implements Initializable {
         airportTV.setItems(flattenedData);
     }
 
-    public void addRunway(Runway runway) {
+    public void addRunway(Runway runway) throws IOException {
         runwayLst.addRunway(runway);
         // add left runway to list of all runways
         DirectedRunway left = runway.getLeftRunway();
@@ -378,6 +379,7 @@ public class AirportConfigController implements Initializable {
         fileChooser.setTitle("Select XML File to Import");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML Files", "*.xml"));
         File selectedFile = fileChooser.showOpenDialog(null);
+        ObservableList<Runway> oldList = FXCollections.observableArrayList(runwayLst.getRunways());
 
         if (selectedFile != null) {
             importFilePathField.setText(selectedFile.getAbsolutePath());
@@ -392,15 +394,21 @@ public class AirportConfigController implements Initializable {
 
                 // Update the RunwayList instance
                 runwayLst.getRunways().clear();
-                runwayLst.getRunways().addAll(importedRunways);
-
+                for (Runway rw : importedRunways) {
+                    runwayLst.addRunway(rw);
+                }
                 // Force refresh the table
                 loadRunwayData();
                 airportTV.refresh(); // Explicitly refresh the table view
 
                 showSuccessAlert("Successfully imported " + importedRunways.size() + " runway records!");
             } catch (Exception e) {
+                System.out.println("Failed Import");
                 showErrorAlert("Import failed: " + e.getMessage());
+                runwayLst.getRunways().clear();
+                runwayLst.getRunways().setAll(oldList);
+                loadRunwayData();
+                airportTV.refresh();
             }
         }
     }

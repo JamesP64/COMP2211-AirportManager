@@ -1,5 +1,6 @@
 package com.softwarecoursework.Model;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,18 +48,18 @@ public class RunwayList {
         return instance;
     }
 
-    public void addRunway(Runway runway) {
+    public void addRunway(Runway runway) throws IOException {
         for (Runway rw : runwayList) {
             System.out.println(rw.getName());
             if (rw.getName().equals(runway.getName()) || rw.getReverseName().equals(runway.getName())) {
-                throw new RuntimeException("Runway already exists: " + runway.getName());
+                throw new IOException("Runway already exists: " + runway.getName());
             }
         }
         System.out.println(runway.getName());
         runwayList.add(runway);
     }
 
-    public List<Runway> getRunways() {
+    public ObservableList<Runway> getRunways() {
         return runwayList;
     }
 

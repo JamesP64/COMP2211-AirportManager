@@ -171,11 +171,14 @@ public class ImportExportUtils {
         // Parse left runway
         Element leftElem = (Element) elem.getElementsByTagName("LeftRunway").item(0);
         DirectedRunway left = parseDirectedRunway(leftElem);
-        
+
         // Parse right runway
         Element rightElem = (Element) elem.getElementsByTagName("RightRunway").item(0);
         DirectedRunway right = parseDirectedRunway(rightElem);
-        
+
+        left.setOtherRunway(right);
+        right.setOtherRunway(left);
+
         return new Runway(left, right); //TODO: will need to change so that xml file can accept airportname and also export an airport name
     }
 

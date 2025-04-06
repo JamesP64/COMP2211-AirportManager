@@ -3,6 +3,7 @@ package com.softwarecoursework.Model;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,10 +34,10 @@ public class ObstacleList {
     this.obstacleList = FXCollections.observableList(obstacleList);
   }
 
-  public void addObstacle(Obstacle obstacle) {
+  public void addObstacle(Obstacle obstacle) throws IOException {
     for (Obstacle ob : obstacleList) {
       if (ob.getName().equals(obstacle.getName())) {
-        throw new IllegalArgumentException("Obstacle already exists: " + obstacle.getName());
+        throw new IOException("Obstacle already exists: " + obstacle.getName());
       }
     }
     obstacleList.add(obstacle);

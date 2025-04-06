@@ -4,6 +4,7 @@ import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -229,7 +230,7 @@ public class ObstacleConfigController implements Initializable {
         return obstacleLst;
     }
 
-    public void addObstacle(Obstacle obstacle) {
+    public void addObstacle(Obstacle obstacle) throws IOException {
         obstacleLst.addObstacle(obstacle);
         obstacleData.add(obstacle);
         obstacleTable.setItems(obstacleData);
@@ -264,6 +265,7 @@ public class ObstacleConfigController implements Initializable {
         fileChooser.setTitle("Select XML File to Import");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML Files", "*.xml"));
         File selectedFile = fileChooser.showOpenDialog(null);
+        ObservableList<Obstacle> oldList = FXCollections.observableArrayList(obstacleLst.getObstacleList());
 
         if (selectedFile != null) {
             importFilePathField.setText(selectedFile.getAbsolutePath());
@@ -274,13 +276,20 @@ public class ObstacleConfigController implements Initializable {
 
                 // Update obstacle list
                 obstacleLst.getObstacleList().clear();
-                obstacleLst.getObstacleList().addAll(importedObstacles);
+                for (Obstacle ob : importedObstacles){
+                    obstacleLst.addObstacle(ob);
+                }
 
                 // Refresh table
                 loadObstacleData();
                 showSuccessAlert("Successfully imported " + importedObstacles.size() + " obstacle records!");
+                obstacleTable.refresh();
             } catch (Exception e) {
                 showErrorAlert("Import failed: " + e.getMessage());
+                obstacleLst.getObstacleList().clear();
+                obstacleLst.getObstacleList().setAll(oldList);
+                loadObstacleData();
+                obstacleTable.refresh();
             }
         }
     }
