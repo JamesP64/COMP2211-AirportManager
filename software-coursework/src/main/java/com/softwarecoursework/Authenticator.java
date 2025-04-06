@@ -37,13 +37,25 @@ public class Authenticator {
     }
 
     public boolean addUser(String username, String password, String userType) throws SQLException {
+        // Validate username
+        if (username == null || username.trim().length() < 8) {
+            System.err.println("Username must be at least 8 characters long.");
+            return false;
+        }
+
+        // Validate password
+        if (password == null || password.length() < 8) {
+            System.err.println("Password must be at least 8 characters long.");
+            return false;
+        }
+
         try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement preparedStatement = connection.prepareStatement(
                      "INSERT INTO users (username, password_hash, user_type) VALUES (?, ?, ?)")) {
 
             String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 
-            preparedStatement.setString(1, username);
+            preparedStatement.setString(1, username.trim()); // trimming to avoid leading/trailing spaces
             preparedStatement.setString(2, hashedPassword);
             preparedStatement.setString(3, userType);
 
@@ -60,4 +72,6 @@ public class Authenticator {
             throw e;
         }
     }
+
+
 }
