@@ -36,9 +36,9 @@ public class RunwayList {
 
 
                 instance = new RunwayList(new ArrayList<>(List.of(
-                        new Runway("9L & 27R", runway1L, runway1R),
-                        new Runway("9R & 27L", runway2R, runway2L),
-                        new Runway("9C & 27C", runway3C1, runway3C2))));
+                        new Runway(runway1L, runway1R),
+                        new Runway(runway2R, runway2L),
+                        new Runway(runway3C1, runway3C2))));
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -46,12 +46,10 @@ public class RunwayList {
         return instance;
     }
 
-    //Runway r1 9 L 3902 3902 3902 3595 306 0 0 ; 27 R 3884 3962 3884 3884 0 0 0
-
     public void addRunway(Runway runway) {
         for (Runway rw : runwayList) {
             if (rw.getName().equals(runway.getName())) {
-                throw new RuntimeException("Runway already exists " + runway.getName());
+                throw new RuntimeException("Runway already exists: " + runway.getName());
             }
         }
         runwayList.add(runway);

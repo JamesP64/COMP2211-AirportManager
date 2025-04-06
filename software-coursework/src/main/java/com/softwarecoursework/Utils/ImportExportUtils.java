@@ -168,8 +168,6 @@ public class ImportExportUtils {
     //Parses a Runway from XML element
      
     private static Runway parseRunway(Element elem) throws Exception {
-        String name = getTextContent(elem, "name");
-        
         // Parse left runway
         Element leftElem = (Element) elem.getElementsByTagName("LeftRunway").item(0);
         DirectedRunway left = parseDirectedRunway(leftElem);
@@ -178,7 +176,7 @@ public class ImportExportUtils {
         Element rightElem = (Element) elem.getElementsByTagName("RightRunway").item(0);
         DirectedRunway right = parseDirectedRunway(rightElem);
         
-        return new Runway(name, left, right); //TODO: will need to change so that xml file can accept airportname and also export an airport name
+        return new Runway(left, right); //TODO: will need to change so that xml file can accept airportname and also export an airport name
     }
 
     

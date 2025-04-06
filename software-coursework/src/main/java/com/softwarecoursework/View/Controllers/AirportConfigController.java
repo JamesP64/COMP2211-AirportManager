@@ -217,9 +217,9 @@ public class AirportConfigController implements Initializable {
 
         // Set runway correctly
         if (runway1.getRunwayNum() < runway2.getRunwayNum())
-            runway = new Runway(runway1.getRunwayNum() + runway1.getRunwayLet() + " & " + runway2.getRunwayNum() + runway2.getRunwayLet(), runway1, runway2);
+            runway = new Runway(runway1, runway2);
         else
-            runway = new Runway(runway2.getRunwayNum() + runway2.getRunwayLet() + " & " + runway1.getRunwayNum() + runway1.getRunwayLet(), runway2, runway1);
+            runway = new Runway(runway2, runway1);
 
 
         // Check the physical runway is valid
@@ -255,9 +255,9 @@ public class AirportConfigController implements Initializable {
 
         // Set runway correctly
         if (runway1.getRunwayNum() < runway2.getRunwayNum())
-            runway = new Runway(runway1.getRunwayNum() + runway1.getRunwayLet() + " & " + runway2.getRunwayNum() + runway2.getRunwayLet(), runway1, runway2);
+            runway = new Runway(runway1, runway2);
         else
-            runway = new Runway(runway2.getRunwayNum() + runway2.getRunwayLet() + " & " + runway1.getRunwayNum() + runway1.getRunwayLet(), runway2, runway1);
+            runway = new Runway(runway2, runway1);
 
         // Check the physical runway is valid
         if (runway == null) {

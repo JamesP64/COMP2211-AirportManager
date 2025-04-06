@@ -257,12 +257,10 @@ public class TopViewController implements Initializable {
 
     private void createRunwayMenuItems(Runway runway) {
         //Create MenuItem for each left runway
-        MenuItem runwayitem = new MenuItem(
-                runway.getLeftRunway().getAirportName() + " " + runway.getName());
+        MenuItem runwayitem = new MenuItem(runway.getName());
         runwayitem.setOnAction(event -> {
-            System.out.println("Selected Runway: " + runway.getLeftRunway().getRunwayName());
-            runwayDropdown.setText(
-                    runway.getLeftRunway().getAirportName() + " " + runway.getLeftRunway().getRunwayName());
+            System.out.println("Selected Runway: " + runway.getName());
+            runwayDropdown.setText(runway.getName());
             setSelectedRunway(runway);
         });
 

@@ -210,7 +210,7 @@ public class EditRunwayController extends AddRunwayController {
         try {
             DirectedRunway runway1 = new DirectedRunway(airportName,num1+letText1,num1, letText1, tora1, toda1, asda1, lda1, displaceThresh1, stopway1, clearway1);
             DirectedRunway runway2 = new DirectedRunway(airportName,num2+letText2,num2, letText2, tora2, toda2, asda2, lda2, displaceThresh2, stopway2, clearway2);
-            Runway newRunway = new Runway(numText1 + letText1 + " & " + numText2 + letText2, runway1, runway2);
+            Runway newRunway = new Runway(runway1, runway2);
             airportConfigController.editRunway(runway, newRunway);
         } catch (Exception e) {
             System.err.println(e.getMessage());
