@@ -46,31 +46,6 @@ public class RunwayStrip extends Pane {
     // Update the position and size of the centrelines
     private void updateCentrelines() {
 
-        /*
-        double paneWidth = this.getWidth();
-        double paneHeight = this.getHeight();
-
-        double startPos = getX() + startCentrelines * getWidth();
-        double endPos = getX() + endCentrelines * getWidth();
-
-        double availableLength = endPos - startPos;
-        double lineLength = (3 * availableLength) / (4 * numCentrelines - 1);
-        double gapLength = lineLength / 3;
-
-        System.out.println("Available length: " + availableLength + " Line length: " + lineLength + " Gap length: " + gapLength);
-
-        double currentX = startPos;
-
-        for (Rectangle centreline : centrelines) {
-            centreline.setWidth(lineLength);
-            centreline.setHeight(lineLength / 5);
-            centreline.setX(currentX);
-            centreline.setY(getHeight() / 2);
-            currentX += lineLength + gapLength;
-        }
-
-         */
-
         double paneWidth = this.getWidth();
         double paneHeight = this.getHeight();
 

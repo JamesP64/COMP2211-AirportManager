@@ -100,7 +100,7 @@ public class Arrow extends Group {
             // Move the arrow to the end of the line
             arrowHead.setLayoutX(endX);
         }
-        else {
+        else { 
             startX += (length - 1) * (topView.getStartRunway() - topView.getEndRunway());
 
             // Set line x pos
@@ -127,9 +127,6 @@ public class Arrow extends Group {
 
         // Set arrow head y pos
         arrowHead.setLayoutY(yPosToUse);
-
-        // Move the arrow to the end of the line
-        //arrowLine.setTranslateY(yPosToUse);
 
         // Position the lower next to arrow
         arrowLabel.setLayoutX(startX + (endX - startX) * labelPos);

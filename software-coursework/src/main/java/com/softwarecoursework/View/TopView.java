@@ -109,39 +109,8 @@ public class TopView {
         double paneWidth = pane.getWidth();
         double paneHeight = pane.getHeight();
 
-        /* OLD cleared area
-        clearedArea.setWidth(paneWidth);
-        clearedArea.setHeight(paneHeight);
-         */
-
-            /* OLD graded area points
-            gradedArea.getPoints().setAll(
-                    0.0, paneHeight / 4,
-                    paneWidth / 8, paneHeight / 4,
-                    paneWidth / 8 + paneWidth / 16, paneHeight / 4 - paneHeight / 8,
-                    paneWidth - paneWidth / 8 - paneWidth / 16, paneHeight / 4 - paneHeight / 8,
-                    paneWidth - paneWidth / 8, paneHeight / 4,
-                    paneWidth, paneHeight / 4,
-                    paneWidth, paneHeight - paneHeight / 4,
-                    paneWidth - paneWidth / 8, paneHeight - paneHeight / 4,
-                    paneWidth - paneWidth / 8 - paneWidth / 16, paneHeight - paneHeight / 4 + paneHeight / 8,
-                    paneWidth / 8 + paneWidth / 16, paneHeight - paneHeight / 4 + paneHeight / 8,
-                    paneWidth / 8, paneHeight - paneHeight / 4,
-                    0.0, paneHeight - paneHeight / 4
-            );
-             */
-
-            /* OLD RUNWAY SIZE
-            runway.setWidth(0.9 * paneWidth);
-            runway.setHeight(paneHeight / 4);
-            runway.setX(0.05 * paneWidth);
-            runway.setY(0.375 * paneHeight);
-             */
-
         clearedArea.setWidth(paneWidth);
         clearedArea.setHeight(clearedWidth * paneHeight);
-        //clearedArea.setY()
-        //clearedArea.setX(0);
         clearedArea.setY((paneHeight - (clearedWidth * paneHeight)) / 2);
 
         gradedArea.getPoints().setAll(
@@ -159,33 +128,11 @@ public class TopView {
                 0.0, paneHeight / 2 + cgEdgeNearHeight * paneHeight
         );
 
-        /*
-        runwayStrip.setWidth(paneWidth - 2 * stripEnd * paneWidth);
-        runwayStrip.setHeight(runwayWidth * paneHeight);
-        runwayStrip.setX(stripEnd * paneWidth);
-        runwayStrip.setY((paneHeight - (runwayWidth * paneHeight)) / 2);
-         */
-
         runwayStrip.setPrefWidth(paneWidth - 2 * stripEnd * paneWidth);
         runwayStrip.setPrefHeight(runwayWidth * paneHeight);
         runwayStrip.setLayoutX(stripEnd * paneWidth);
         runwayStrip.setLayoutY((paneHeight - (runwayWidth * paneHeight)) / 2);
     }
-
-    /*
-    // Get y pos of top of runway
-    public double getTopRunway() { return runwayStrip.getY(); }
-
-    // Get y pos of bottom of runway
-    public double getBottomRunway() { return runwayStrip.getY() + runwayStrip.getHeight(); }
-
-    // Get x pos of start of runway
-    public double getStartRunway() { return runwayStrip.getX(); }
-
-    // Get x pos of end of runway
-    public double getEndRunway() { return runwayStrip.getX() + runwayStrip.getWidth(); }
-
-     */
 
     // Get y pos of top of runway
     public double getTopRunway() { return runwayStrip.getLayoutY(); }
