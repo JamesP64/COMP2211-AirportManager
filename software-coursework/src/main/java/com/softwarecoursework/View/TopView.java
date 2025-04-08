@@ -45,12 +45,13 @@ public class TopView {
     */
 
     // Constructor for top view without reference runway (initial view)
-    public TopView(Pane pane) {
+    public TopView(Pane pane, double padding) {
         this.pane = pane;
 
         // Set default value for height and width
         this.width = 1000;
-        this.height = 400;
+        this.height = 300 + 300 * padding;
+
 
         initView();
     }

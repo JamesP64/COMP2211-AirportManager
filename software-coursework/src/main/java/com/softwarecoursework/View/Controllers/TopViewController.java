@@ -167,7 +167,7 @@ public class TopViewController implements Initializable {
         runwayPane.prefHeightProperty().bind(runwayPane.prefWidthProperty().divide(16.0 / 9.0));
 
         // Test stuff for overlay
-        topView = new TopView(runwayPane);
+        topView = new TopView(runwayPane, 0.1);
         calcOverlay = new CalculationOverlay(runwayPane, topView);
         //calcOverlay.newArrow();
 
