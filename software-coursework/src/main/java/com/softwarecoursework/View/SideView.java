@@ -14,9 +14,9 @@ public class SideView {
     private Runway runway; // The reference to the runway that the view is based on
     private double runwayLength; // The length of the current runway
 
-    private RunwayStrip runwayStrip;
-    private Polygon gradedArea; // Area that has been smoothed and levelled for aircraft
-    private Rectangle clearedArea; // Area that is free of obstacles surrounding runway
+    private Rectangle runwayStrip;
+    private Rectangle ground; // The ground below the runway
+    private Rectangle sky; // The sky above the runway
 
     // Height and width of the top view in metres (used to size things)
     private double height;
@@ -28,7 +28,7 @@ public class SideView {
     private double stripEnd;
     private double gradedGainStart;
     private double gradedGainEnd;
-    private double runwayWidth;
+    private double runwayHeight;
     private double cgEdgeNearHeight;
     private double cgEdgeFarHeight;
     private double clearedWidth;
@@ -58,7 +58,7 @@ public class SideView {
         stripEnd = 60 / width; // strip end is 60m
         gradedGainStart = (60 + 150) / width; // graded area gets bigger 150m from either end of runway
         gradedGainEnd = (60 + 300) / width; // graded area stops getting bigger 300m from either end of runway
-        runwayWidth = 50 / height; // runway width is 50m
+        runwayHeight = 25 / height; // runway height is 25m for this (random but good for visuals)
         cgEdgeNearHeight = 75 / height; // distance from centre line to lowest edge of cleared and graded area is 75m
         cgEdgeFarHeight = 105 / height; // distance from centre line to highest edge of cleared and graded area is 105m
         clearedWidth = 300 / height; // distance from centre line to edge of cleared area is 150m so 300m total
@@ -66,16 +66,17 @@ public class SideView {
 
 
         // Initialise shapes
-        runwayStrip = new RunwayStrip(0.15, 0.85, 10);
-        gradedArea = new Polygon();
-        clearedArea = new Rectangle();
+        runwayStrip = new Rectangle();
+        ground = new Rectangle();
+        sky = new Rectangle();
 
-        gradedArea.setFill(Color.HOTPINK);
-        clearedArea.setFill(Color.ORANGE);
+        runwayStrip.setFill(Color.GREY);
+        ground.setFill(Color.GREEN);
+        sky.setFill(Color.BLUE);
 
         pane.setStyle("-fx-background-color: green;");
 
-        pane.getChildren().addAll(clearedArea, gradedArea, runwayStrip);
+        pane.getChildren().addAll(ground, sky, runwayStrip);
 
         setLayout();
 
@@ -118,49 +119,39 @@ public class SideView {
         double actualRunwayWidth = runwayAndAreaLen * paneWidth;
         double xOffset = (paneWidth - actualRunwayWidth) / 2;
 
-        // Cleared area
-        clearedArea.setWidth(actualRunwayWidth);
-        clearedArea.setHeight(clearedWidth * paneHeight);
-        clearedArea.setX(xOffset);
-        clearedArea.setY((paneHeight - clearedArea.getHeight()) / 2);
+        // Sky
+        sky.setWidth(paneWidth);
+        sky.setHeight(paneHeight / 2);
+        sky.setX(0);
+        sky.setY(0);
 
-        // Graded area
-        gradedArea.getPoints().setAll(
-                xOffset + 0.0, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                xOffset + gradedGainStart * actualRunwayWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                xOffset + gradedGainEnd * actualRunwayWidth, paneHeight / 2 - cgEdgeFarHeight * paneHeight,
-                xOffset + (1 - gradedGainEnd) * actualRunwayWidth, paneHeight / 2 - cgEdgeFarHeight * paneHeight,
-                xOffset + (1 - gradedGainStart) * actualRunwayWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                xOffset + actualRunwayWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                xOffset + actualRunwayWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
-                xOffset + (1 - gradedGainStart) * actualRunwayWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
-                xOffset + (1 - gradedGainEnd) * actualRunwayWidth, paneHeight / 2 + cgEdgeFarHeight * paneHeight,
-                xOffset + gradedGainEnd * actualRunwayWidth, paneHeight / 2 + cgEdgeFarHeight * paneHeight,
-                xOffset + gradedGainStart * actualRunwayWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
-                xOffset + 0.0, paneHeight / 2 + cgEdgeNearHeight * paneHeight
-        );
+        // Ground
+        ground.setWidth(paneWidth);
+        ground.setHeight(paneHeight / 2);
+        ground.setX(0);
+        ground.setY(paneHeight / 2);
 
         // Runway strip
-        runwayStrip.setPrefWidth(actualRunwayWidth - 2 * stripEnd * actualRunwayWidth);
-        runwayStrip.setPrefHeight(runwayWidth * paneHeight);
-        runwayStrip.setLayoutX(xOffset + stripEnd * actualRunwayWidth);
-        runwayStrip.setLayoutY((paneHeight - (runwayWidth * paneHeight)) / 2);
+        runwayStrip.setWidth(actualRunwayWidth - 2 * stripEnd * actualRunwayWidth);
+        runwayStrip.setHeight(runwayHeight * paneHeight);
+        runwayStrip.setX(xOffset + stripEnd * actualRunwayWidth);
+        runwayStrip.setY((paneHeight - (runwayHeight * paneHeight)) / 2 + (runwayHeight * paneHeight) / 2);
     }
 
     // Get y pos of top of runway
     public double getTopRunway() { return runwayStrip.getLayoutY(); }
 
     // Get y pos of bottom of runway
-    public double getBottomRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight(); }
+    //public double getBottomRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight(); }
 
     // Get y pos of centre of runway
-    public double getCentreRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight() / 2; }
+    //public double getCentreRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight() / 2; }
 
     // Get x pos of start of runway
     public double getStartRunway() { return runwayStrip.getLayoutX(); }
 
     // Get x pos of end of runway
-    public double getEndRunway() { return runwayStrip.getLayoutX() + runwayStrip.getPrefWidth(); }
+    //public double getEndRunway() { return runwayStrip.getLayoutX() + runwayStrip.getPrefWidth(); }
 
     // Get the runway which the view is constructed from
     public Runway getRunway() { return runway; }

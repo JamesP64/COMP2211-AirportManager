@@ -1,5 +1,6 @@
 com\softwarecoursework\Model\Runway.class
 com\softwarecoursework\View\Controllers\ObstacleConfigController.class
+com\softwarecoursework\View\SideView.class
 com\softwarecoursework\InputForm.class
 com\softwarecoursework\ReportGenerator.class
 com\softwarecoursework\Model\RunwayList.class
