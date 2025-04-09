@@ -2,6 +2,7 @@ package com.softwarecoursework.View.Overlay;
 
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.View.SideView;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -18,6 +19,7 @@ public class CalculationOverlay {
 
     private final Pane pane;
     private final TopView topView;
+    private SideView sideView;
 
     private List<Arrow> arrowList;
     private Map<Double, Guideline> guidelineMapAbove;

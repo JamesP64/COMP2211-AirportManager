@@ -13,6 +13,7 @@ public class TopView {
     private final Pane pane;
 
     private Runway runway; // The reference to the runway that the view is based on
+    private double runwayLength; // The length of the current runway
 
     private RunwayStrip runwayStrip;
     private Polygon gradedArea; // Area that has been smoothed and levelled for aircraft
@@ -22,6 +23,8 @@ public class TopView {
     private double height;
     private double width;
 
+    private double padding;
+
     // Strip end length as percentage of pane length
     private double stripEnd;
     private double gradedGainStart;
@@ -30,28 +33,21 @@ public class TopView {
     private double cgEdgeNearHeight;
     private double cgEdgeFarHeight;
     private double clearedWidth;
+    private double runwayAndAreaLen;
 
-    /* Constructor for top view, will initialise the view
-    public TopView(Pane pane, double height, double width) {
-        this.pane = pane;
-
-        if (height < 300 || width < 720) throw new IllegalArgumentException("Height must be greater than 300 and width must be greater than 720");
-
-        this.height = height;
-        this.width = width;
-
-        initView();
-    }
-    */
+    private final double defaultWidth = 1000;
+    private final double defaultHeight = 300;
 
     // Constructor for top view without reference runway (initial view)
     public TopView(Pane pane, double padding) {
         this.pane = pane;
+        this.padding = padding;
+
+        runwayLength = defaultWidth;
 
         // Set default value for height and width
-        this.width = 1000;
-        this.height = 300 + 300 * padding;
-
+        this.width = runwayLength + 2 * 60 + runwayLength * padding;
+        this.height = defaultHeight + defaultHeight * padding;
 
         initView();
     }
@@ -67,6 +63,7 @@ public class TopView {
         cgEdgeNearHeight = 75 / height; // distance from centre line to lowest edge of cleared and graded area is 75m
         cgEdgeFarHeight = 105 / height; // distance from centre line to highest edge of cleared and graded area is 105m
         clearedWidth = 300 / height; // distance from centre line to edge of cleared area is 150m so 300m total
+        runwayAndAreaLen = (runwayLength + 2 * 60) / width; // The length of the whole runway and area
 
 
         // Initialise shapes
@@ -86,6 +83,20 @@ public class TopView {
         pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> setLayout());
     }
 
+    // Show runway
+    private void showRunway() {
+
+        pane.getChildren().clear();
+
+        // Adjust the width and height using the runway length and padding
+        runwayLength = runway.getLeftRunway().getTORA();
+        this.width = runwayLength + 2 * 60 + runwayLength * padding; // the length of runway + the 2 strip ends
+        this.height = defaultHeight + defaultHeight * padding;
+        //height = width / 16; // set height to 1/16 of width
+
+        System.out.println("Set Runway with height of " + height + " and width of " + width);
+    }
+
     // Set the runway that the top view is displaying
     public void setRunway(Runway runway) {
 
@@ -93,15 +104,10 @@ public class TopView {
         if (this.runway != runway) {
             this.runway = runway;
 
-            pane.getChildren().clear();
-
-            width = runway.getLeftRunway().getTORA() + 2 * 60; // the length of runway + the 2 strip ends
-            height = width / 16; // set height to 1/16 of width
-
-            System.out.println("Set Runway with height of " + height + " and width of " + width);
-
+            showRunway();
             initView();
         }
+
     }
 
     // Set the layout of the top view
@@ -110,28 +116,35 @@ public class TopView {
         double paneWidth = pane.getWidth();
         double paneHeight = pane.getHeight();
 
-        clearedArea.setWidth(paneWidth);
-        clearedArea.setHeight(clearedWidth * paneHeight);
-        clearedArea.setY((paneHeight - (clearedWidth * paneHeight)) / 2);
+        double actualRunwayWidth = runwayAndAreaLen * paneWidth;
+        double xOffset = (paneWidth - actualRunwayWidth) / 2;
 
+        // Cleared area
+        clearedArea.setWidth(actualRunwayWidth);
+        clearedArea.setHeight(clearedWidth * paneHeight);
+        clearedArea.setX(xOffset);
+        clearedArea.setY((paneHeight - clearedArea.getHeight()) / 2);
+
+        // Graded area
         gradedArea.getPoints().setAll(
-                0.0, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                gradedGainStart * paneWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                gradedGainEnd * paneWidth, paneHeight / 2 - cgEdgeFarHeight * paneHeight,
-                paneWidth - gradedGainEnd * paneWidth, paneHeight / 2 - cgEdgeFarHeight * paneHeight,
-                paneWidth - gradedGainStart * paneWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                paneWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
-                paneWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
-                paneWidth - gradedGainStart * paneWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
-                paneWidth - gradedGainEnd * paneWidth, paneHeight / 2 + cgEdgeFarHeight * paneHeight,
-                gradedGainEnd * paneWidth, paneHeight / 2 + cgEdgeFarHeight * paneHeight,
-                gradedGainStart * paneWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
-                0.0, paneHeight / 2 + cgEdgeNearHeight * paneHeight
+                xOffset + 0.0, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
+                xOffset + gradedGainStart * actualRunwayWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
+                xOffset + gradedGainEnd * actualRunwayWidth, paneHeight / 2 - cgEdgeFarHeight * paneHeight,
+                xOffset + (1 - gradedGainEnd) * actualRunwayWidth, paneHeight / 2 - cgEdgeFarHeight * paneHeight,
+                xOffset + (1 - gradedGainStart) * actualRunwayWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
+                xOffset + actualRunwayWidth, paneHeight / 2 - cgEdgeNearHeight * paneHeight,
+                xOffset + actualRunwayWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
+                xOffset + (1 - gradedGainStart) * actualRunwayWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
+                xOffset + (1 - gradedGainEnd) * actualRunwayWidth, paneHeight / 2 + cgEdgeFarHeight * paneHeight,
+                xOffset + gradedGainEnd * actualRunwayWidth, paneHeight / 2 + cgEdgeFarHeight * paneHeight,
+                xOffset + gradedGainStart * actualRunwayWidth, paneHeight / 2 + cgEdgeNearHeight * paneHeight,
+                xOffset + 0.0, paneHeight / 2 + cgEdgeNearHeight * paneHeight
         );
 
-        runwayStrip.setPrefWidth(paneWidth - 2 * stripEnd * paneWidth);
+        // Runway strip
+        runwayStrip.setPrefWidth(actualRunwayWidth - 2 * stripEnd * actualRunwayWidth);
         runwayStrip.setPrefHeight(runwayWidth * paneHeight);
-        runwayStrip.setLayoutX(stripEnd * paneWidth);
+        runwayStrip.setLayoutX(xOffset + stripEnd * actualRunwayWidth);
         runwayStrip.setLayoutY((paneHeight - (runwayWidth * paneHeight)) / 2);
     }
 
@@ -152,5 +165,15 @@ public class TopView {
 
     // Get the runway which the view is constructed from
     public Runway getRunway() { return runway; }
+
+    // Change the padding of the top view (for zooming purposes)
+    public void setPadding(double padding) {
+        if (padding >= 0 && padding <= 0.5) {
+            this.padding = padding;
+            showRunway();
+            initView();
+        }
+        else throw new IllegalArgumentException("Padding must be between 0 and 0.5!");
+    }
 
 }

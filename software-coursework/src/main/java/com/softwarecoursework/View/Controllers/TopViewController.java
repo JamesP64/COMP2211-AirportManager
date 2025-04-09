@@ -8,6 +8,7 @@ import com.softwarecoursework.Model.ObstacleList;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.Model.RunwayList;
+import com.softwarecoursework.View.SideView;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.scene.Group;
@@ -107,8 +108,14 @@ public class TopViewController implements Initializable {
     @FXML
     private TableColumn<DirectedRunway, String> rColDisplacedThreshold;
 
+    // Different views
     private TopView topView;
-    private CalculationOverlay calcOverlay;
+    private SideView sideView;
+
+    // Different calculation overlays
+    private CalculationOverlay topCalcOverlay;
+    private CalculationOverlay sideCalcOverlay;
+
     private RunwayCalculator calculator = RunwayCalculator.getInstance();
 
     private Runway selectedRunway;
@@ -120,6 +127,10 @@ public class TopViewController implements Initializable {
 
     @FXML
     private Pane runwayPane;
+    @FXML
+    private Pane topViewPane;
+    @FXML
+    private Pane sideViewPane;
 
     @FXML
     private Group overlayGroup;
@@ -133,6 +144,8 @@ public class TopViewController implements Initializable {
     String ASDA;
     String LDA;
     Boolean isObstacle = false;
+
+    private double padCount = 0;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -166,9 +179,21 @@ public class TopViewController implements Initializable {
         topRightBox.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.25));
         runwayPane.prefHeightProperty().bind(runwayPane.prefWidthProperty().divide(16.0 / 9.0));
 
-        // Test stuff for overlay
-        topView = new TopView(runwayPane, 0.1);
-        calcOverlay = new CalculationOverlay(runwayPane, topView);
+        topViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
+        topViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
+
+        sideViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
+        sideViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
+
+        // Hide side view pane to start
+        sideViewPane.setVisible(false);
+
+        // Instantiate views
+        topView = new TopView(topViewPane, 0.1);
+        sideView = new SideView(sideViewPane, 0.1);
+
+        topCalcOverlay = new CalculationOverlay(topViewPane, topView);
+        sideCalcOverlay = new CalculationOverlay(sideViewPane, topView);
         //calcOverlay.newArrow();
 
         oValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
@@ -274,6 +299,10 @@ public class TopViewController implements Initializable {
             viewDropdown.setText("Top-Down View");
             //runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/fullRunway.png")));
             selectedView = 1;
+            System.out.println("Selected Top-Down View");
+            topViewPane.setVisible(true);
+            sideViewPane.setVisible(false);
+
         });
         viewDropdown.getItems().add(topDownItem);
 
@@ -282,6 +311,9 @@ public class TopViewController implements Initializable {
             viewDropdown.setText("Side View");
             //runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/sideView.png")));
             selectedView = 1;
+            System.out.println("Selected Side View");
+            topViewPane.setVisible(false);
+            sideViewPane.setVisible(true);
         });
         viewDropdown.getItems().add(sideViewItem);
     }
@@ -488,8 +520,10 @@ public class TopViewController implements Initializable {
 
         // Set the view runway, if different than current, change it
         topView.setRunway(runway);
+        sideView.setRunway(runway);
 
-        calcOverlay.addOverlay(runway);
+        topCalcOverlay.addOverlay(runway);
+        sideCalcOverlay.addOverlay(runway);
     }
 
     @FXML
