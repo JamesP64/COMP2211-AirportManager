@@ -27,6 +27,10 @@ public class TopView {
         clearedArea = new Polygon();
         grass = new Rectangle();
 
+        runway.setId("background-runway");
+        grass.setId("background-grass");
+        clearedArea.setId("background-cleared-area");
+
         runway.setFill(Color.GREY);
         clearedArea.setFill(Color.DARKBLUE);
         grass.setFill(Color.DARKGREEN);
