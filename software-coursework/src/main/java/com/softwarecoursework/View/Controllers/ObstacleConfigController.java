@@ -168,7 +168,7 @@ public class ObstacleConfigController implements Initializable {
     }
 
     @FXML
-    void deleteObstacleButtonClicked(ActionEvent event) {
+    void deleteObstacleButtonClicked(ActionEvent event) throws Exception {
         System.out.println("delete obstacle button clicked");
 
         Obstacle obstacle = obstacleTable.getSelectionModel().getSelectedItem();
@@ -236,7 +236,7 @@ public class ObstacleConfigController implements Initializable {
         obstacleTable.setItems(obstacleData);
     }
 
-    public void removeObstacle(Obstacle obstacle) {
+    public void removeObstacle(Obstacle obstacle) throws Exception {
         obstacleLst.removeObstacle(obstacle);
         obstacleData.remove(obstacle);
         obstacleTable.setItems(obstacleData);

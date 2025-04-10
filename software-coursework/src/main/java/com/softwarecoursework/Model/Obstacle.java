@@ -19,7 +19,7 @@ public class Obstacle {
             throws Exception {
 
         //Error Messages for invalid inputs for Runway
-        if (height < 0) {
+        if (height <= 0) {
             throw new IOException("Negative Height");
         } else if (name == null || name.isEmpty()) {
             throw new IOException("Empty Name or Null");
@@ -70,6 +70,9 @@ public class Obstacle {
 
     // Change the values of an obstacle if edited
     public void changeVals(Obstacle obstacle) {
+        if (obstacle == null) {
+            throw new NullPointerException("Obstacle is null");
+        }
         this.name = obstacle.getName();
         this.height = obstacle.getHeight();
         this.leftThresholdDist = obstacle.getLeftThresholdDistance();

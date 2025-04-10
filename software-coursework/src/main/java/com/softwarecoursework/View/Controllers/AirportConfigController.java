@@ -305,12 +305,10 @@ public class AirportConfigController implements Initializable {
 
             // Add left runway
             DirectedRunway left = runway.getLeftRunway();
-            left.setRunwayName(left.getRunwayNum() + left.getRunwayLet());
             flattenedData.add(left);
 
             // Add right runway
             DirectedRunway right = runway.getRightRunway();
-            right.setRunwayName(right.getRunwayNum() + right.getRunwayLet());
             flattenedData.add(right);
         }
 
@@ -322,11 +320,9 @@ public class AirportConfigController implements Initializable {
         runwayLst.addRunway(runway);
         // add left runway to list of all runways
         DirectedRunway left = runway.getLeftRunway();
-        left.setRunwayName(runway.getLeftRunway().getRunwayNum() + runway.getLeftRunway().getRunwayLet());
         flattenedData.add(left);
         // Add right runway to list of all runways
         DirectedRunway right = runway.getRightRunway();
-        right.setRunwayName(runway.getRightRunway().getRunwayNum() + runway.getRightRunway().getRunwayLet());
         flattenedData.add(right);
         // display runways
         airportTV.setItems(flattenedData);

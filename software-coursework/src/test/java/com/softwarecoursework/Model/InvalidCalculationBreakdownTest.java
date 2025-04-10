@@ -22,27 +22,26 @@ public class InvalidCalculationBreakdownTest {
         System.out.println("Setting up Runways and Obstacles...");
 
         //Runways
-        testLeftRunway = new DirectedRunway("test","9L",9,"L",3902,3902,3902,3595,306,0,0);
-        testRightRunway = new DirectedRunway("test","27R",27,"R",3884,3962,3884,3884,0,0,0);
-        Runway testRunway = new Runway(
-                "09L/27R",
-                testLeftRunway,
-                testRightRunway);
+        testLeftRunway = new DirectedRunway("Heathrow",9,"L",3902,3902,3902,3595,306,0,0);
+        testRightRunway = new DirectedRunway("Heathrow",27,"R",3884,3962,3884,3884,0,0,0);
+        testLeftRunway.setOtherRunway(testRightRunway);
+        testRightRunway.setOtherRunway(testLeftRunway);
+        Runway testRunway = new Runway(testLeftRunway,testRightRunway);
 
         //Runway List
-        List<Runway> testRList = new ArrayList<>();
-        testRList.add(testRunway);
-        RunwayList testRunwayList = new RunwayList(testRList);
+        RunwayList testRunwayList = new RunwayList(new ArrayList<>());
         testRunwayList.addRunway(testRunway);
 
         //Obstacle List
-        testObstacle = new Obstacle("obstacle",12,-50,3646);
-        ObstacleList testObstacleList = ObstacleList.getInstance();
+        testObstacle = new Obstacle("obstacle",12,-50,3646,0);
+        ObstacleList testObstacleList = new ObstacleList(new ArrayList<>());
         testObstacleList.addObstacle(testObstacle);
 
         //Calculator
         testRunwayCalculator = new RunwayCalculator(testRunwayList,testObstacleList);
     }
+
+    //TODO:Should Complete this at later date
 
     @Test
     void maxThresholdBreakdown() {

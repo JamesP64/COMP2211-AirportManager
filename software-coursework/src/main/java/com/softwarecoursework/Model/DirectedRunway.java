@@ -9,7 +9,7 @@ import javafx.beans.property.StringProperty;
 public class DirectedRunway {
 
     private StringProperty airportName;
-    private StringProperty runwayName = new SimpleStringProperty();
+    private StringProperty runwayName;
     private int runwayNum; // Number which indicates the degree of heading direction from north for the runway
     private String runwayLet; // A letter which indicates position in case of parallel runways
 
@@ -27,13 +27,13 @@ public class DirectedRunway {
     private DirectedRunway otherRunway; // The other directed runway from other heading direction
 
     // Constructor for the directed runway class
-    public DirectedRunway(String airportName, String runwayName, int runwayNum, String runwayLet, int tora, int toda,
+    public DirectedRunway(String airportName, int runwayNum, String runwayLet, int tora, int toda,
                           int asda, int lda, int displaceThresh, int stopway, int clearway) throws Exception {
 
         //Error Messages for invalid inputs for Runway
-        if (runwayNum < 0 || runwayNum > 36) {
+        if (runwayNum <= 0 || runwayNum > 36) {
             throw new IllegalArgumentException(
-                    "runwayNum is invalid " + runwayNum + " and must be between 0 and 36");
+                    "runwayNum is invalid " + runwayNum + " and must be between 1 and 36 inclusive");
         } else if (runwayLet == null || runwayLet.isEmpty() || !runwayLet.matches("[LCR]")) {
             throw new IllegalArgumentException(
                     "runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
@@ -55,7 +55,7 @@ public class DirectedRunway {
 
         // Just set the values for now
         this.airportName = new SimpleStringProperty(airportName);
-        setRunwayName(runwayName);
+        this.runwayName = new SimpleStringProperty(runwayNum + runwayLet);
         this.runwayNum = runwayNum;
         this.runwayLet = runwayLet;
         this.tora = tora;
@@ -159,11 +159,6 @@ public class DirectedRunway {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    // Set the runway name
-    public void setRunwayName(String runwayName) {
-        this.runwayName.set(runwayName);
-    }
-
     // Set the reduced TORA
     public void setReducedTora(int redTora) throws Exception {
         if (redTora < 0) {
@@ -198,6 +193,9 @@ public class DirectedRunway {
 
     // Set the other runway
     public void setOtherRunway(DirectedRunway otherRunway) {
+        if (otherRunway == null) {
+            throw new NullPointerException("Runway can't be null");
+        }
         this.otherRunway = otherRunway;
     }
 
@@ -269,8 +267,11 @@ public class DirectedRunway {
 
     // Change the values of a runway if edited
     public void changeVals(DirectedRunway runway) {
+        if (runway == null) {
+            throw new NullPointerException("Runway can't be null");
+        }
         this.airportName.set(runway.getAirportName());
-        setRunwayName(runway.getRunwayName());
+        runwayName = new SimpleStringProperty(runway.getRunwayName());
         this.runwayNum = runway.getRunwayNum();
         this.runwayLet = runway.getRunwayLet();
         this.tora = runway.getTORA();

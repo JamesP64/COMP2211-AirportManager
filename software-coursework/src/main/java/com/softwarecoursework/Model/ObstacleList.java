@@ -10,57 +10,70 @@ import java.util.List;
 //Class to store a list of obstacles
 public class ObstacleList {
 
-  private static ObstacleList instance;
-  private final ObservableList<Obstacle> obstacleList;
+    private static ObstacleList instance;
+    private final ObservableList<Obstacle> obstacleList;
 
-  public static ObstacleList getInstance() {
-    if (instance == null) {
-        try {
-            instance = new ObstacleList(new ArrayList<>(List.of(
-                    new Obstacle("o1", 12, -50, 3646,0),
-                    new Obstacle("o2", 25, 500, 2853,-20),
-                    new Obstacle("o3", 15, 3203, 150,60),
-                    new Obstacle("o4", 20, 3546, 50,20)
-            )));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+    public static ObstacleList getInstance() {
+        if (instance == null) {
+            try {
+                instance = new ObstacleList(new ArrayList<>(List.of(new Obstacle("o1", 12, -50, 3646, 0), new Obstacle("o2", 25, 500, 2853, -20), new Obstacle("o3", 15, 3203, 150, 60), new Obstacle("o4", 20, 3546, 50, 20))));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
         }
+        return instance;
     }
-    return instance;
-  }
 
-  //If instantiated with a predefined list of obstacles
-  public ObstacleList(List<Obstacle> obstacleList) {
-    this.obstacleList = FXCollections.observableList(obstacleList);
-  }
-
-  public void addObstacle(Obstacle obstacle) throws IOException {
-    for (Obstacle ob : obstacleList) {
-      if (ob.getName().equals(obstacle.getName())) {
-        throw new IOException("Obstacle already exists: " + obstacle.getName());
-      }
+    //If instantiated with a predefined list of obstacles
+    public ObstacleList(List<Obstacle> obstacleList) {
+        this.obstacleList = FXCollections.observableList(obstacleList);
     }
-    obstacleList.add(obstacle);
-  }
 
-  public void removeObstacle(Obstacle obstacle) {
-    obstacleList.remove(obstacle);
-  }
-
-  public ObservableList<Obstacle> getObstacleList() {
-    return obstacleList;
-  }
-
-  public Obstacle getObstacle(String obstacleName) {
-    for (Obstacle obstacle : obstacleList) {
-      if (obstacle.getName().equals(obstacleName)) {
-        return obstacle;
-      }
+    public void addObstacle(Obstacle obstacle) throws IOException {
+        if (obstacle == null) {
+            throw new NullPointerException("Obstacle is null");
+        }
+        for (Obstacle ob : obstacleList) {
+            if (ob.getName().equals(obstacle.getName())) {
+                throw new IOException("Obstacle already exists: " + obstacle.getName());
+            }
+        }
+        obstacleList.add(obstacle);
     }
-    return null;
-  }
 
-  public boolean isEmpty() {
-      return obstacleList.isEmpty();
-  }
+    public void removeObstacle(Obstacle obstacle) throws Exception {
+        if (obstacleList.isEmpty()) {
+            throw new Exception("Obstacle List is empty");
+        } else if (obstacle == null) {
+            throw new NullPointerException("Obstacle is null");
+        }
+        for (Obstacle ob : obstacleList) {
+            if (ob == obstacle) {
+                obstacleList.remove(obstacle);
+                return;
+            }
+        }
+        throw new Exception("Obstacle does not exist");
+    }
+
+    public void removeAll() {
+        obstacleList.clear();
+    }
+
+    public ObservableList<Obstacle> getObstacleList() {
+        return obstacleList;
+    }
+
+    public Obstacle getObstacle(String obstacleName) {
+        for (Obstacle obstacle : obstacleList) {
+            if (obstacle.getName().equals(obstacleName)) {
+                return obstacle;
+            }
+        }
+        return null;
+    }
+
+    public boolean isEmpty() {
+        return obstacleList.isEmpty();
+    }
 }
