@@ -486,6 +486,7 @@ public class TopViewController implements Initializable {
 
     // Display the calculation overlay for the runway
     private void showCalcOverlay(Runway runway) {
+        calcOverlay.setCurrentObstacle(selectedObstacle);// Add a method
         calcOverlay.addOverlay(runway);
     }
 
@@ -605,4 +606,5 @@ public class TopViewController implements Initializable {
             }
         }
     }
+
 }
