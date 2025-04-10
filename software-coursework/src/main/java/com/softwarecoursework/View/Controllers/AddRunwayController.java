@@ -250,8 +250,8 @@ public class AddRunwayController extends InputForm {
 
 
         try {
-            DirectedRunway runway1 = new DirectedRunway(airportName,num1+letText1,num1, letText1, tora1, toda1, asda1, lda1, displaceThresh1, stopway1, clearway1);
-            DirectedRunway runway2 = new DirectedRunway(airportName,num2+letText1,num2, letText2, tora2, toda2, asda2, lda2, displaceThresh2, stopway2, clearway2);
+            DirectedRunway runway1 = new DirectedRunway(airportName,num1, letText1, tora1, toda1, asda1, lda1, displaceThresh1, stopway1, clearway1);
+            DirectedRunway runway2 = new DirectedRunway(airportName,num2, letText2, tora2, toda2, asda2, lda2, displaceThresh2, stopway2, clearway2);
             runway1.setOtherRunway(runway2);
             runway2.setOtherRunway(runway1);
             Runway runway = new Runway(runway1, runway2);

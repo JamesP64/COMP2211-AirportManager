@@ -197,7 +197,7 @@ public class ImportExportUtils {
         int stopway = Integer.parseInt(getTextContent(elem, "stopway"));
         int clearway = Integer.parseInt(getTextContent(elem, "clearway"));
         
-        return new DirectedRunway(airportName,num+let,num, let, tora, toda, asda, lda, displace, stopway, clearway);
+        return new DirectedRunway(airportName,num, let, tora, toda, asda, lda, displace, stopway, clearway);
     }
 
     

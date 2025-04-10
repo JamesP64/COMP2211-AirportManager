@@ -1,7 +1,6 @@
 package com.softwarecoursework.Model;
 
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class RunwayTest {
@@ -11,15 +10,10 @@ class RunwayTest {
     void runwayConstructor() throws Exception{
         System.out.println("-----Starting runWayConstructor test-----");
 
-        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
-        Runway runway = new Runway("Runway 09L/27R",leftRunway,rightRunway);
+        DirectedRunway leftRunway = new DirectedRunway("test",9,"L",1000,1200,1100,900,50,100,200);
+        DirectedRunway rightRunway = new DirectedRunway("test",27,"R",1200,1400,1300,1100,60,150,250);
+        Runway runway = new Runway(leftRunway,rightRunway);
         System.out.println("Runway object created: " + runway);
-
-        //get runway name
-        System.out.println("\nExpected runway name: 09L/27R");
-        assertEquals("Runway 09L/27R",runway.getName());
-        System.out.println("Runway number verified: " + runway.getName());
 
         //retrieve left runway
         System.out.println("\nRetrieving the left runway...");
@@ -41,7 +35,7 @@ class RunwayTest {
         System.out.println("\nRetrieving the right runway...");
         DirectedRunway rightRunRetrieve = runway.getRightRunway();
 
-        System.out.println("Checking the left runway is correct");
+        System.out.println("Checking the right runway is correct");
         assertEquals(27,rightRunRetrieve.getRunwayNum());
         assertEquals("R",rightRunRetrieve.getRunwayLet());
         assertEquals(1200,rightRunRetrieve.getTORA());
@@ -51,6 +45,6 @@ class RunwayTest {
         assertEquals(60,rightRunRetrieve.getDisplacedThreshold());
         assertEquals(150,rightRunRetrieve.getStopway());
         assertEquals(250,rightRunRetrieve.getClearway());
-        System.out.println("Left runway is correct");
+        System.out.println("Right runway is correct");
     }
 }

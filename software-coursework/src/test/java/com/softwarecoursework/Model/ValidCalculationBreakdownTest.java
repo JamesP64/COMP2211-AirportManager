@@ -4,6 +4,8 @@ import org.junit.Before;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ValidCalculationBreakdownTest {
@@ -20,20 +22,19 @@ public class ValidCalculationBreakdownTest {
         System.out.println("Setting up Runways and Obstacles...");
 
         //Runways
-        testLeftRunway = new DirectedRunway("test","9L",9,"L",3902,3902,3902,3595,306,0,0);
-        testRightRunway = new DirectedRunway("test","27R",27,"R",3884,3962,3884,3884,0,0,0);
+        testLeftRunway = new DirectedRunway("test",9,"L",3902,3902,3902,3595,306,0,0);
+        testRightRunway = new DirectedRunway("test",27,"R",3884,3962,3884,3884,0,0,0);
         Runway testRunway = new Runway(
-                "09L/27R",
                 testLeftRunway,
                 testRightRunway);
 
         //Runway List
-        RunwayList testRunwayList = RunwayList.getInstance();
+        RunwayList testRunwayList = new RunwayList(new ArrayList<>());
         testRunwayList.addRunway(testRunway);
 
         //Obstacle List
-        testObstacle = new Obstacle("obstacle",12,-50,3646);
-        ObstacleList testObstacleList = ObstacleList.getInstance();
+        testObstacle = new Obstacle("obstacle",12,-50,3646,0);
+        ObstacleList testObstacleList = new ObstacleList(new ArrayList<>());
         testObstacleList.addObstacle(testObstacle);
 
         //Calculator

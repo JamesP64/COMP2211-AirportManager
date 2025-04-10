@@ -3,8 +3,10 @@ package com.softwarecoursework.Model;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import java.util.ArrayList;
 import java.util.List;
+
 class RunwayListTest {
 
     @Test
@@ -13,12 +15,12 @@ class RunwayListTest {
         System.out.println("\n----- addRunway test -----");
 
         System.out.println("Creating a multidirectional runway...");
-        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
+        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900, 50, 100, 200);
+        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100, 60, 150, 250);
 
         System.out.println("Adding it to a runway list...");
-        RunwayList runwayList = RunwayList.getInstance();
-        Runway runway = new Runway("09L/27R",leftRunway,rightRunway);
+        RunwayList runwayList = new RunwayList(new ArrayList<>());
+        Runway runway = new Runway(leftRunway, rightRunway);
         runwayList.addRunway(runway);
 
         System.out.println("\nTesting runway was added to the list");
@@ -26,76 +28,81 @@ class RunwayListTest {
         assertNotNull(runways);
         System.out.println("Runway list is not null");
 
-        System.out.println("\nTesting runway has the correct name, which shows both directions");
-        System.out.println("Expected result: 09L/27R");
-        assertEquals("09L/27R", runways.get(0).getName());
-        System.out.println("Runway has the correct name: " + runways.get(0).getName());
+        System.out.println("Testing that runway list contains correct runway");
+        assertTrue(runways.contains(runway));
+        System.out.println("Runway list contains correct runway");
 
-        System.out.println("\nTesting runway has the correct left number");
-        System.out.println("Expected result: 9");
-        assertEquals(9,runways.get(0).getLeftRunway().getRunwayNum());
-        System.out.println("Runway has the correct left number: " + runways.get(0).getLeftRunway().getRunwayNum());
-
-        System.out.println("\nTesting runway has the correct right number");
-        System.out.println("Expected result: 27");
-        assertEquals(27,runways.get(0).getRightRunway().getRunwayNum());
-        System.out.println("Runway has the correct right number: " + runways.get(0).getRightRunway().getRunwayNum());
+        System.out.println("Testing that runway list prevents duplicate runway names being added");
+        DirectedRunway lr = new DirectedRunway("test", 9, "L", 1, 1200, 1100, 900, 50, 100, 200);
+        DirectedRunway rr = new DirectedRunway("test", 27, "R", 1, 1200, 1100, 900, 50, 100, 200);
+        Runway r = new Runway(lr, rr);
+        Exception exception = assertThrows(Exception.class, () -> {
+            runwayList.addRunway(r);
+        });
+        System.out.println("Exception caught: " + exception.getMessage());
     }
 
     @Test
-        //getting the runway from the list
-    void getRunway() throws Exception {
-        System.out.println("\n----- getRunway test -----");
+    void testGetRunway() throws Exception {
+        System.out.println("\n----- getRunway Tests -----");
 
-        System.out.println("Creating a multidirectional runway...");
-        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
+        RunwayList runwayList = new RunwayList(new ArrayList<>());
+        runwayList.clear();
 
-        System.out.println("Adding it to a runway list...");
-        RunwayList runwayList = RunwayList.getInstance();
-        Runway runway = new Runway("09L/27R",leftRunway,rightRunway);
+        // --- Setup: Add a known runway ---
+        System.out.println("\n--- Setting up known runway for further tests ---");
+        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900, 50, 100, 200);
+        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100, 60, 150, 250);
+        Runway runway = new Runway(leftRunway, rightRunway);
+
+        // --- Scenario 1: Empty runway list ---
+        System.out.println("\n--- Scenario 1: Retrieving from empty list ---");
+        Runway gotRunwayEmpty = runwayList.getRunway(runway.getName());
+        assertNull(gotRunwayEmpty);
+        System.out.println("Null Caught: " + gotRunwayEmpty);
+
+        // --- Scenario 2: Existing runway ---
+        System.out.println("\n--- Scenario 2: Retrieving existing runway ---");
         runwayList.addRunway(runway);
-
-        System.out.println("\nUsing getRunway() to retrieve the runway");
-        System.out.println("Checking runway is not null");
-        Runway gotRunway = runwayList.getRunway("09L/27R");
+        Runway gotRunway = runwayList.getRunway(runway.getName());
         assertNotNull(gotRunway);
-        System.out.println("Runway retrieved successfully");
+        assertEquals(runway.getName(), gotRunway.getName());
+        System.out.println("Retrieved correct runway");
 
-        System.out.println("\nChecking retrieved runway is correct");
-        assertEquals("09L/27R",gotRunway.getName());
-        System.out.println("Runway retrieved successfully");
+        // --- Scenario 3: Non-existent runway ---
+        System.out.println("\n--- Scenario 3: Retrieving non-existent runway ---");
+        Runway gotRunwayNonexistent = runwayList.getRunway("08L,24R");
+        assertNull(gotRunwayNonexistent);
+        System.out.println("Non-existent runway returned null as expected");
     }
 
     @Test
-        // trying to get a nonexistent runway
-    void getRunwayNonexistent() throws Exception {
-        System.out.println("\n----- getRunwayNonexistent test -----");
+    void testRemoveRunway() throws Exception {
+        System.out.println("\n----- removeRunway Tests -----");
 
-        System.out.println("Creating a multidirectional runway...");
-        DirectedRunway leftRunway = new DirectedRunway("test","9L",9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway("test","27R",27,"R",1200,1400,1300,1100,60,150,250);
-        RunwayList runwayList = RunwayList.getInstance();
-        Runway runway = new Runway("09L/27R",leftRunway,rightRunway);
+        RunwayList runwayList = new RunwayList(new ArrayList<>());
+        runwayList.clear();
+
+        System.out.println("Setting up tests and populating runway list...");
+        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900, 50, 100, 200);
+        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100, 60, 150, 250);
+        Runway runway = new Runway(leftRunway, rightRunway);
         runwayList.addRunway(runway);
 
-        System.out.println("\nUsing getRunway() to retrieve a runway that is not on the list");
-        System.out.println("Checking retrieved runway is null");
-        Runway gotRunway = runwayList.getRunway("08L,24R");
-        assertNull(gotRunway);
-        System.out.println("Retrieved runway is null");
-    }
+        System.out.println("Removing runway with directed runway");
+        runwayList.removeRunwaywithDirected(leftRunway);
+        assertEquals(0, runwayList.getRunways().size());
+        System.out.println("Succesfully removed runway");
 
-    @Test
-        //trying to get a runway in an empty runway list
-    void getEmptyRunwayList(){
-        System.out.println("\n----- getEmptyRunwayList test -----");
-        RunwayList runwayList = RunwayList.getInstance();
+        System.out.println("Removing runway with empty list");
+        Exception exception = assertThrows(Exception.class, () -> {
+            runwayList.removeRunwaywithDirected(leftRunway);
+        });
+        System.out.println("Exception caught: " + exception.getMessage());
 
-        System.out.println("\nUsing getRunway() to retrieve a runway from an empty list");
-        System.out.println("Checking retrieved runway is null");
-        Runway gotRunway = runwayList.getRunway("09L/27R");
-        assertNull(gotRunway);
-        System.out.println("Retrieved runway is null");
+        System.out.println("Testing with a null runway");
+        DirectedRunway nullRunway = null;
+        Exception exception1 = assertThrows(Exception.class, () -> {runwayList.removeRunwaywithDirected(nullRunway);});
+        System.out.println("Exception caught: " + exception1.getMessage());
     }
 }
