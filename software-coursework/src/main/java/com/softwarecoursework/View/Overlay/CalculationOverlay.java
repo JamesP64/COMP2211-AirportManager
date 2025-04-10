@@ -49,6 +49,9 @@ public class CalculationOverlay {
     public void addOverlay(Runway runway) {
 
         // Step 1: Clear previous visual elements
+        pane.getChildren().removeIf(node -> node instanceof Arrow || node instanceof Guideline);
+
+        /*
         pane.getChildren().removeIf(node -> {
             // Keep nodes with "background-" prefix (e.g., runway, grass, etc.)
             if (node.getId() != null && node.getId().startsWith("background-")) {
@@ -59,7 +62,8 @@ public class CalculationOverlay {
                     node instanceof Guideline ||
                     node instanceof Rectangle ||
                     node instanceof Label;
-        });
+        })
+         */
 
         // Step 2: Draw base arrows and guidelines
         if (currentRunway != runway) {
