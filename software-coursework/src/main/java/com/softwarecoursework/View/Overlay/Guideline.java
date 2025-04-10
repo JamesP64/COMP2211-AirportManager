@@ -1,6 +1,6 @@
-package com.softwarecoursework.View;
+package com.softwarecoursework.View.Overlay;
 
-import javafx.scene.layout.Pane;
+import com.softwarecoursework.View.Overlay.Arrow;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 
@@ -14,7 +14,7 @@ public class Guideline extends Line {
         this.arrow = arrow;
         this.isLeft = isLeft;
 
-        this.setStroke(Color.GREY);
+        this.setStroke(Color.WHITE);
         this.setStrokeWidth(1);
         this.getStrokeDashArray().addAll(5d, 5d);
     }

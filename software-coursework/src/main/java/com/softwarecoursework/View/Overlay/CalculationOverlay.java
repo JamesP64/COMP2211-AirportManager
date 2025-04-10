@@ -1,31 +1,29 @@
-package com.softwarecoursework;
+package com.softwarecoursework.View.Overlay;
 
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.Model.RunwayCalculator;
-import com.softwarecoursework.View.Arrow;
-import com.softwarecoursework.View.Guideline;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import com.softwarecoursework.View.SideView;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;;
+import java.util.Map;
 
 // This class handles the overlay of the calculations on the view
 public class CalculationOverlay {
 
     private final Pane pane;
     private final TopView topView;
+    private SideView sideView;
 
     private List<Arrow> arrowList;
     private Map<Double, Guideline> guidelineMapAbove;
@@ -119,10 +117,10 @@ public class CalculationOverlay {
 
         double topMult = isTop ? 1 : -1;
 
-        Arrow todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda/currentLength, 0.2);
-        Arrow asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda/currentLength, 0.4);
-        Arrow toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.PURPLE, "TORA", tora, tora/currentLength, 0.6);
-        Arrow ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda/currentLength, 0.8);
+        Arrow todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
+        Arrow asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
+        Arrow toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
+        Arrow ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
 
         arrowList.add(todaArrow);
         arrowList.add(asdaArrow);
@@ -144,10 +142,11 @@ public class CalculationOverlay {
             Guideline guideR = new Guideline(arrow, false);
 
             boolean isAbove = arrow.getYPos() >= 0;
-            double yPos = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            //double yPos = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            double centreY = topView.getCentreRunway();
 
-            attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), yPos, guideL, isAbove);
-            attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), yPos, guideR, isAbove);
+            attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), centreY, guideL, isAbove);
+            attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), centreY, guideR, isAbove);
         }
 
         // Handle window resizing
@@ -187,8 +186,7 @@ public class CalculationOverlay {
                 pane.getChildren().add(guideline);
                 guidelineMap.put(x, guideline);
             }
-        }
-        else {
+        } else {
             pane.getChildren().add(guideline);
             guidelineMap.put(x, guideline);
         }
@@ -216,7 +214,8 @@ public class CalculationOverlay {
             double x = guideline.isLeft() ? arrow.getStartX() : arrow.getEndX();
 
             double yStart = arrow.getStartY();
-            double yEnd = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            //double yEnd = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
+            double yEnd = topView.getCentreRunway();
 
             guideline.setStartX(x);
             guideline.setEndX(x);

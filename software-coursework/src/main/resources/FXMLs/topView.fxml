@@ -19,7 +19,11 @@
         </Text>
 
         <HBox fx:id="topHBox" minHeight="50.0" minWidth="50.0">
-            <Pane fx:id="runwayPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+            <Pane fx:id="runwayPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
+                <children>
+                    <Pane fx:id="topViewPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                    <Pane fx:id="sideViewPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                </children></Pane>
 
             <!-- Stuff on the right side -->
             <VBox fx:id="topRightBox" spacing="10" HBox.hgrow="ALWAYS">

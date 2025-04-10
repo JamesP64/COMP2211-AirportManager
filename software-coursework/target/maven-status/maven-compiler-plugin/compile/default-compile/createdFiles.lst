@@ -1,5 +1,4 @@
 com\softwarecoursework\Model\Runway.class
-com\softwarecoursework\View\Guideline.class
 com\softwarecoursework\View\Controllers\ObstacleConfigController.class
 com\softwarecoursework\InputForm.class
 com\softwarecoursework\Model\RunwayList.class
@@ -12,7 +11,6 @@ com\softwarecoursework\View\Controllers\EditObstacleController.class
 com\softwarecoursework\Model\DirectedRunway.class
 com\softwarecoursework\View\TopView.class
 com\softwarecoursework\Authenticator.class
-com\softwarecoursework\View\Arrow.class
 com\softwarecoursework\View\Controllers\TopViewController.class
 com\softwarecoursework\View\Controllers\EditRunwayController.class
 com\softwarecoursework\Model\Obstacle.class
@@ -27,4 +25,3 @@ com\softwarecoursework\Main.class
 com\softwarecoursework\View\Controllers\LoginController.class
 com\softwarecoursework\View\Controllers\AirportConfigController.class
 com\softwarecoursework\View\MainView.class
-com\softwarecoursework\CalculationOverlay.class

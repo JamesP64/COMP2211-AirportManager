@@ -1,4 +1,4 @@
-package com.softwarecoursework.View;
+package com.softwarecoursework.View.Overlay;
 
 import javafx.scene.Group;
 import javafx.scene.layout.Pane;
@@ -7,6 +7,8 @@ import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import com.softwarecoursework.View.TopView;
+
 
 public class Arrow extends Group {
 
@@ -126,9 +128,6 @@ public class Arrow extends Group {
 
         // Set arrow head y pos
         arrowHead.setLayoutY(yPosToUse);
-
-        // Move the arrow to the end of the line
-        //arrowLine.setTranslateY(yPosToUse);
 
         // Position the lower next to arrow
         arrowLabel.setLayoutX(startX + (endX - startX) * labelPos);
