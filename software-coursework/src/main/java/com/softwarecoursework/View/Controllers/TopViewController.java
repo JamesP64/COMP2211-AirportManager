@@ -503,8 +503,9 @@ public class TopViewController implements Initializable {
             clearBreakdown();
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
-        } else {
             showCalculation(selectedRunway);
+        } else {
+            //showCalculation(selectedRunway);
             System.out.println("No runway or obstacle selected");
             displayError(selectedRunway, selectedObstacle);
         }

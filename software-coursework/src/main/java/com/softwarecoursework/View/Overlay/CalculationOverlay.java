@@ -47,6 +47,7 @@ public class CalculationOverlay {
 
     // Add overlay for a runway
     public void addOverlay(Runway runway) {
+
         // Step 1: Clear previous visual elements
         pane.getChildren().removeIf(node -> {
             // Keep nodes with "background-" prefix (e.g., runway, grass, etc.)
@@ -83,6 +84,7 @@ public class CalculationOverlay {
 
         Platform.runLater(this::addGuidelines);
 
+        /*
         // Step 3: Draw RESA area
         drawRESA(runway);
 
@@ -103,6 +105,7 @@ public class CalculationOverlay {
             obstacleLabel.getStyleClass().add("obstacle-label");
             Platform.runLater(() -> pane.getChildren().add(obstacleLabel));
         }
+         */
     }
 
     // Do the overlay for one of the directed runways
