@@ -280,6 +280,7 @@ public class TopViewController implements Initializable {
             System.out.println("Selected Runway: " + runway.getName());
             runwayDropdown.setText(runway.getName());
             setSelectedRunway(runway);
+            calculate();
         });
 
         runwayDropdown.getItems().add(runwayitem);
@@ -320,6 +321,7 @@ public class TopViewController implements Initializable {
         selectItem.setOnAction(event -> {
             obstacleDropdown.setText("None");
             selectedObstacle = null;
+            calculate(); // update calculation
         });
         obstacleDropdown.getItems().add(selectItem);
 
@@ -329,6 +331,7 @@ public class TopViewController implements Initializable {
                 System.out.println("Selected Obstacle: " + obstacle.getName());
                 obstacleDropdown.setText(obstacle.getName());
                 setSelectedObstacle(obstacle);
+                calculate(); // update calculation
             });
             obstacleDropdown.getItems().add(item);
         }
@@ -367,6 +370,7 @@ public class TopViewController implements Initializable {
                 loadAirportRunwaysDropdown(airport);
                 setupOriginalValuesTableAirport();
                 setupRecalculatedValuesTableAirport();
+                calculate(); // update calculation
             });
             airportDropdown.getItems().add(airportDropdownItem);
         }
@@ -485,9 +489,8 @@ public class TopViewController implements Initializable {
         }
     }
 
-    @FXML
-    void calculateButtonPressed(ActionEvent event) {
-        System.out.println("calculate button pressed");
+    // Calculate given values
+    private void calculate() {
 
         if (selectedRunway != null && selectedObstacle != null) {
             System.out.println("Runway and Obstacle selected");
@@ -505,9 +508,7 @@ public class TopViewController implements Initializable {
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
         } else {
-            //showCalculation(selectedRunway);
             System.out.println("No runway or obstacle selected");
-            displayError(selectedRunway, selectedObstacle);
         }
     }
 

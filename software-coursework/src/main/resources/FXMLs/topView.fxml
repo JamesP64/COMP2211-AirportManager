@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <!-- Main VBox -->
 
@@ -90,9 +97,6 @@
                         <!-- Help button -->
                         <Button id="button" onAction="#helpButtonClicked" prefWidth="Infinity" text="Help" />
 
-                        <!-- Calculate button -->
-                        <Button id="calculateButton" onAction="#calculateButtonPressed" prefWidth="Infinity" text="Calculate" />
-
                         <!-- Export button -->
                         <Button id="button" onAction="#exportButtonClicked" prefWidth="Infinity" text="Export" />
                     </VBox>
@@ -175,7 +179,7 @@
                         </VBox>
 
                         <padding>
-                            <Insets top="5" bottom="5" />
+                            <Insets bottom="5" top="5" />
                         </padding>
                     </HBox>
                 </VBox>
