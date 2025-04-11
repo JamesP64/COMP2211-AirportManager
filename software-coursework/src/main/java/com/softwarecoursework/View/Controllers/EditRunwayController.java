@@ -26,12 +26,6 @@ public class EditRunwayController extends AddRunwayController {
         String asdaText2 = asdaField2.getText();
         String ldaText1 = ldaField1.getText();
         String ldaText2 = ldaField2.getText();
-        String displaceThreshText1 = displaceThreshField1.getText();
-        String displaceThreshText2 = displaceThreshField2.getText();
-        String stopwayText1 = stopwayField1.getText();
-        String stopwayText2 = stopwayField2.getText();
-        String clearwayText1 = clearwayField1.getText();
-        String clearwayText2 = clearwayField2.getText();
 
 
         // Check if airport has a valid name
@@ -112,42 +106,6 @@ public class EditRunwayController extends AddRunwayController {
             return;
         }
 
-        // Check if runway 1 has an integer displaced threshold
-        if (!isInt(displaceThreshText1)) {
-            showAlert("Error: Runway 1 displaced threshold needs to be an integer!");
-            return;
-        }
-
-        // Check if runway 2 has an integer displaced threshold
-        if (!isInt(displaceThreshText2)) {
-            showAlert("Error: Runway 2 displaced threshold needs to be an integer!");
-            return;
-        }
-
-        // Check if runway 1 stopway is positive integer
-        if (!isPosInt(stopwayText1)) {
-            showAlert("Error: Runway 1 stopway needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 2 stopway is a positive integer
-        if (!isPosInt(stopwayText2)) {
-            showAlert("Error: Runway 2 stopway needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 1 clearway is a positive integer
-        if (!isPosInt(clearwayText1)) {
-            showAlert("Error: Runway 1 clearway needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 2 clearway is a positive integer
-        if (!isPosInt(clearwayText2)) {
-            showAlert("Error: Runway 2 clearway needs to be a positive integer!");
-            return;
-        }
-
         // Convert to valid inputs
         int num1 = Integer.parseInt(numText1);
         int num2 = Integer.parseInt(numText2);
@@ -159,12 +117,32 @@ public class EditRunwayController extends AddRunwayController {
         int asda2 = Integer.parseInt(asdaText2);
         int lda1 = Integer.parseInt(ldaText1);
         int lda2 = Integer.parseInt(ldaText2);
-        int displaceThresh1 = Integer.parseInt(displaceThreshText1);
-        int displaceThresh2 = Integer.parseInt(displaceThreshText2);
-        int stopway1 = Integer.parseInt(stopwayText1);
-        int stopway2 = Integer.parseInt(stopwayText2);
-        int clearway1 = Integer.parseInt(clearwayText1);
-        int clearway2 = Integer.parseInt(clearwayText2);
+        int displaceThresh1;
+        int displaceThresh2;
+        int stopway1 = asda1 - tora1;
+        int stopway2 = asda2 - tora2;
+        int clearway1 = toda1 - tora1;
+        int clearway2 = toda2 - tora2;
+
+        // Check if LDA1 is less than or equal to TORA1
+        if (lda1 > tora1) {
+            showAlert("Error: Runway 1 LDA must be less than or equal to TORA!");
+            return;
+        }
+
+        // Check if LDA2 is less than or equal to TORA2
+        if (lda2 > tora2) {
+            showAlert("Error: Runway 2 LDA must be less than or equal to TORA!");
+            return;
+        }
+
+        // If LDA1 and TORA1 differ then calculate non-zero displaced threshold
+        if (lda1 != tora1) displaceThresh1 = tora1 - lda1;
+        else displaceThresh1 = 0;
+
+        // If LDA2 and TORA2 differ then calculate non-zero displaced threshold
+        if (lda2 != tora2) displaceThresh2 = tora2 - lda2;
+        else displaceThresh2 = 0;
 
         // Check num1 and num2 are opposite
         if ((num1 + 18) % 36 != num2) {
@@ -190,7 +168,29 @@ public class EditRunwayController extends AddRunwayController {
             return;
         }
 
+        // Check if TODA1 is greater than or equal to TORA1
+        if (toda1 < tora1) {
+            showAlert("Error: Runway 1 TODA must be greater than or equal to the TORA!");
+            return;
+        }
 
+        // Check if TODA2 is greater than or equal to TORA2
+        if (toda2 < tora2) {
+            showAlert("Error: Runway 2 TODA must be greater than or equal to the TORA!");
+            return;
+        }
+
+        // Check if ASDA1 is greater than or equal to TORA1
+        if (asda1 < tora1) {
+            showAlert("Error: Runway 1 ASDA must be greater than or equal to the TORA!");
+            return;
+        }
+
+        // Check if ASDA2 is greater than or equal to TORA2
+        if (asda2 < tora2) {
+            showAlert("Error: Runway 2 ASDA must be greater than or equal to the TORA!");
+            return;
+        }
 
 
         System.out.println("airportName: " + airportName);
@@ -237,12 +237,6 @@ public class EditRunwayController extends AddRunwayController {
         asdaField2.setText(String.valueOf(runway2.getASDA()));
         ldaField1.setText(String.valueOf(runway1.getLDA()));
         ldaField2.setText(String.valueOf(runway2.getLDA()));
-        displaceThreshField1.setText(String.valueOf(runway1.getDisplacedThreshold()));
-        displaceThreshField2.setText(String.valueOf(runway2.getDisplacedThreshold()));
-        stopwayField1.setText(String.valueOf(runway1.getStopway()));
-        stopwayField2.setText(String.valueOf(runway2.getStopway()));
-        clearwayField1.setText(String.valueOf(runway1.getClearway()));
-        clearwayField2.setText(String.valueOf(runway2.getClearway()));
     }
 
 
