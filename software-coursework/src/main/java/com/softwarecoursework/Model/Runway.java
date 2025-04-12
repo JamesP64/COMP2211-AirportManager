@@ -4,6 +4,8 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
+import java.util.Objects;
+
 // This class holds the information for a given runway so that it can be used in calculations
 public class Runway {
 
@@ -13,7 +15,15 @@ public class Runway {
 
     // Constructor for the runway class
     public Runway(DirectedRunway leftRunway,
-                  DirectedRunway rightRunway) {
+                  DirectedRunway rightRunway) throws Exception {
+        if (leftRunway == null || rightRunway == null){
+            throw new NullPointerException("Error: Runway is null");
+        } else if (((leftRunway.getRunwayNum() + 18) % 36 != rightRunway.getRunwayNum())) {
+            throw new Exception("Error: Runway numbers must face opposite directions");
+        } else if ((Objects.equals(leftRunway.getRunwayLet(), "C") && !Objects.equals(rightRunway.getRunwayLet(), "C"))) {
+            throw new Exception("Error: Invalid Runway Designator Combinations \n Runway Combination should be: (R, L) (L, R) (C, C)");
+        }
+
         name.bind(Bindings.createStringBinding(() ->
                 leftRunway.getAirportName() + " " + leftRunway.getRunwayName() + " / " + rightRunway.getRunwayName(),
                 leftRunway.airportNameProperty(),  // Assuming these property methods exist
@@ -29,7 +39,7 @@ public class Runway {
     public String getReverseName() { return (rightRunway.getAirportName() + " " + rightRunway.getRunwayName() + " / " + leftRunway.getRunwayName());}
 
     public void setName(String name) {
-        this.name.set(name);
+        this.name = new SimpleStringProperty(name);
     }
 
     public StringProperty nameProperty() {

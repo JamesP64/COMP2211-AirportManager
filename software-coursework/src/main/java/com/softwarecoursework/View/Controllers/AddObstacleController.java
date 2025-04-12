@@ -49,15 +49,9 @@ public class AddObstacleController extends InputForm {
             return;
         }
 
-        for (Obstacle obs : obstacleList.getObstacleList()) {
-          if (obs.getName().equalsIgnoreCase(inputname)) {
-            showAlert("Error: Name already exists!");
-          }
-        }
-
-        // Check the height is a positive integer
-        if (!isPosInt(heightText)) {
-            showAlert("Error: Height must be a positive integer!");
+        // Check the height is an integer
+        if (!isInt(heightText)) {
+            showAlert("Error: Height is not an integer!");
             return;
         }
 
@@ -89,12 +83,12 @@ public class AddObstacleController extends InputForm {
         try {
             Obstacle obstacle = new Obstacle(inputname, height, leftThreshold, rightThreshold,centreline);
             obstacleConfigController.addObstacle(obstacle);
+            closeWindow(event); //Close window when there's a successful obstacle added
         } catch (Exception e){
             showAlert("Error: " + e.getMessage());
             System.err.println(e.getMessage());
         }
 
-        closeWindow(event);
     }
 
     public void setObstacleConfigController(ObstacleConfigController obstacleConfigController) {

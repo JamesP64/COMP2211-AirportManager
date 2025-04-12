@@ -22,8 +22,8 @@ public class ValidCalculationBreakdownTest {
         System.out.println("Setting up Runways and Obstacles...");
 
         //Runways
-        testLeftRunway = new DirectedRunway("test",9,"L",3902,3902,3902,3595,306,0,0);
-        testRightRunway = new DirectedRunway("test",27,"R",3884,3962,3884,3884,0,0,0);
+        testLeftRunway = new DirectedRunway("test",9,"L",3902,3902,3902,3595);
+        testRightRunway = new DirectedRunway("test",27,"R",3884,3962,3884,3884);
         Runway testRunway = new Runway(
                 testLeftRunway,
                 testRightRunway);
@@ -75,7 +75,7 @@ public class ValidCalculationBreakdownTest {
                 true);
 
         String expectedResult = "TORA = Original TORA - Blast Protection - Distance from Threshold - Displaced Threshold\n" +
-                "     = 3902 - 300 - 500 - 306\n" +
+                "     = 3902 - 300 - 500 - 307\n" +
                 "     = 3902";
         String actualResult = testCalcBreakdown.getTORACalculation().get();
 
@@ -161,7 +161,7 @@ public class ValidCalculationBreakdownTest {
                 false);
 
         String expectedResult = "TORA = Distance From Threshold + Displaced Threshold - TOCS - Strip End\n" +
-                "     = 500 + 306 - 600 - 60\n" +
+                "     = 500 + 307 - 600 - 60\n" +
                 "     = 3902";
         String actualResult = testCalcBreakdown.getTORACalculation().get();
 

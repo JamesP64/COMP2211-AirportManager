@@ -53,7 +53,7 @@ class ObstacleTest {
         System.out.println("\n-----Starting obstacleInvalidHeight test-----");
 
         System.out.println("Creating an obstacle with negative height");
-        IOException exception = assertThrows(IOException.class, () -> new Obstacle("aircraft", -1, -200, 300, 10));
+        Exception exception = assertThrows(Exception.class, () -> new Obstacle("aircraft", -1, -200, 300, 10));
         System.out.println("Caught exception: " + exception.getMessage());
     }
 
@@ -63,7 +63,7 @@ class ObstacleTest {
         System.out.println("\n-----Starting obstacleInvalidNameNull test-----");
 
         System.out.println("Creating an obstacle with a null name");
-        IOException exception = assertThrows(IOException.class, () -> new Obstacle(null, 10000, -200, 300, 19));
+        Exception exception = assertThrows(Exception.class, () -> new Obstacle(null, 10000, -200, 300, 19));
         System.out.println("Caught exception: " + exception.getMessage());
     }
 
@@ -73,7 +73,7 @@ class ObstacleTest {
         System.out.println("\n-----Starting obstacleInvalidNameEmpty test-----");
 
         System.out.println("Creating an obstacle with an empty name");
-        IOException exception = assertThrows(IOException.class, () -> new Obstacle("", 10000, -200, 300, 10));
+        Exception exception = assertThrows(Exception.class, () -> new Obstacle("", 10000, -200, 300, 10));
         System.out.println("Caught exception: " + exception.getMessage());
     }
 
@@ -83,7 +83,7 @@ class ObstacleTest {
         System.out.println("\n-----Starting obstacleInvalidCentreLineDistance test-----");
 
         System.out.println("Creating an obstacle with a invalid centre line distance");
-        IOException exception = assertThrows(IOException.class, () -> new Obstacle("aircraft", 10000, 200, 300, -76));
+        Exception exception = assertThrows(Exception.class, () -> new Obstacle("aircraft", 10000, 200, 300, -76));
         System.out.println("Caught exception: " + exception.getMessage());
     }
 

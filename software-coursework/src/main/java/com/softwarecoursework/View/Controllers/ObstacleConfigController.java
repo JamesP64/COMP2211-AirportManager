@@ -46,6 +46,9 @@ public class ObstacleConfigController implements Initializable {
     @FXML
     private TableColumn<Obstacle, Integer> rightThresholdDist;
 
+    @FXML
+    private TableColumn<Obstacle, Integer> centrelineDist;
+
     private ObservableList<Obstacle> obstacleData = FXCollections.observableArrayList();
 
     private ObstacleList obstacleLst = ObstacleList.getInstance();
@@ -82,18 +85,20 @@ public class ObstacleConfigController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Obstacle Configuration Initialized");
         // Initialize the columns
-
         name.setCellValueFactory(new PropertyValueFactory<>("name"));
-        name.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
+        name.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
 
         height.setCellValueFactory(new PropertyValueFactory<>("height"));
-        height.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
+        height.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
 
         leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
-        leftThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
+        leftThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
 
         rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
-        rightThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.24));
+        rightThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
+
+        centrelineDist.setCellValueFactory(new PropertyValueFactory<>("centreLineDistance"));
+        centrelineDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
 
         //UI Design
         title.styleProperty().bind(

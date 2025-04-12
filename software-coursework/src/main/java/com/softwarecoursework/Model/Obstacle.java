@@ -14,15 +14,16 @@ public class Obstacle {
     private int slopeCalc; // The height multiplied by ratio
 
     // Constructor for the obstacle class
-    public Obstacle(String name, int height, int leftThresholdDist, int rightThresholdDist,
-                    int centreLineDist)
-            throws Exception {
+    public Obstacle(String name, int height, int leftThresholdDist, int rightThresholdDist, int centreLineDist) throws Exception {
 
         //Error Messages for invalid inputs for Runway
-        if (height <= 0) {
-            throw new IOException("Negative Height");
-        } else if (name == null || name.isEmpty()) {
-            throw new IOException("Empty Name or Null");
+        if (name == null){
+            throw new NullPointerException("Error: Obstacle is Null");
+        }
+        else if (name.isEmpty()) {
+            throw new Exception("Error: Name is Empty");
+        } else if (height <= 0) {
+            throw new Exception("Error: Negative Height");
         }
 
         if (centreLineDist > 75 || centreLineDist < -75) {
@@ -58,7 +59,7 @@ public class Obstacle {
         return rightThresholdDist;
     }
 
-    //Get the distance from the centreline
+    //Get the distance from the centre line
     public int getCentreLineDistance() {
         return centreLineDist;
     }

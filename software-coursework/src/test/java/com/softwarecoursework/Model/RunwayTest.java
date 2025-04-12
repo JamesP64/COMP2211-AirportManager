@@ -10,8 +10,8 @@ class RunwayTest {
     void runwayConstructor() throws Exception{
         System.out.println("-----Starting runWayConstructor test-----");
 
-        DirectedRunway leftRunway = new DirectedRunway("test",9,"L",1000,1200,1100,900,50,100,200);
-        DirectedRunway rightRunway = new DirectedRunway("test",27,"R",1200,1400,1300,1100,60,150,250);
+        DirectedRunway leftRunway = new DirectedRunway("Heathrow", 9, "L", 3902, 3902, 3902, 3595);
+        DirectedRunway rightRunway = new DirectedRunway("Heathrow", 27, "R", 3884, 3962,3884 , 3884);
         Runway runway = new Runway(leftRunway,rightRunway);
         System.out.println("Runway object created: " + runway);
 
@@ -22,13 +22,10 @@ class RunwayTest {
         System.out.println("Checking the left runway is correct");
         assertEquals(9,leftRunRetrieve.getRunwayNum());
         assertEquals("L",leftRunRetrieve.getRunwayLet());
-        assertEquals(1000,leftRunRetrieve.getTORA());
-        assertEquals(1200,leftRunRetrieve.getTODA());
-        assertEquals(1100,leftRunRetrieve.getASDA());
-        assertEquals(900,leftRunRetrieve.getLDA());
-        assertEquals(50,leftRunRetrieve.getDisplacedThreshold());
-        assertEquals(100,leftRunRetrieve.getStopway());
-        assertEquals(200,leftRunRetrieve.getClearway());
+        assertEquals(3902,leftRunRetrieve.getTORA());
+        assertEquals(3902,leftRunRetrieve.getTODA());
+        assertEquals(3902,leftRunRetrieve.getASDA());
+        assertEquals(3595,leftRunRetrieve.getLDA());
         System.out.println("Left runway is correct");
 
         //retrieve right runway
@@ -38,13 +35,10 @@ class RunwayTest {
         System.out.println("Checking the right runway is correct");
         assertEquals(27,rightRunRetrieve.getRunwayNum());
         assertEquals("R",rightRunRetrieve.getRunwayLet());
-        assertEquals(1200,rightRunRetrieve.getTORA());
-        assertEquals(1400,rightRunRetrieve.getTODA());
-        assertEquals(1300,rightRunRetrieve.getASDA());
-        assertEquals(1100,rightRunRetrieve.getLDA());
-        assertEquals(60,rightRunRetrieve.getDisplacedThreshold());
-        assertEquals(150,rightRunRetrieve.getStopway());
-        assertEquals(250,rightRunRetrieve.getClearway());
+        assertEquals(3884,rightRunRetrieve.getTORA());
+        assertEquals(3962,rightRunRetrieve.getTODA());
+        assertEquals(3884,rightRunRetrieve.getASDA());
+        assertEquals(3884,rightRunRetrieve.getLDA());
         System.out.println("Right runway is correct");
     }
 }

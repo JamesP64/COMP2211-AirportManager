@@ -21,18 +21,18 @@ public class RunwayList {
     public static RunwayList getInstance() {
         if (instance == null) {
             try {
-                DirectedRunway runway1L = new DirectedRunway("Heathrow", 9, "L", 3902, 3902, 3902, 3595, 306, 0, 0);
-                DirectedRunway runway1R = new DirectedRunway("Heathrow", 27, "R", 3884, 3962, 3884, 3884, 0, 0, 0);
+                DirectedRunway runway1L = new DirectedRunway("Heathrow", 9, "L", 3902, 3902, 3902, 3595);
+                DirectedRunway runway1R = new DirectedRunway("Heathrow", 27, "R", 3884, 3962, 3884, 3884);
                 runway1L.setOtherRunway(runway1R);
                 runway1R.setOtherRunway(runway1L);
 
-                DirectedRunway runway2R = new DirectedRunway("Gatwick", 9, "R", 123, 123, 123, 123, 123, 123, 123);
-                DirectedRunway runway2L = new DirectedRunway("Gatwick", 27, "L", 345, 345, 345, 345, 345, 345, 345);
+                DirectedRunway runway2R = new DirectedRunway("Gatwick", 9, "R", 123, 123, 123, 123);
+                DirectedRunway runway2L = new DirectedRunway("Gatwick", 27, "L", 345, 345, 345, 345);
                 runway2R.setOtherRunway(runway2L);
                 runway2L.setOtherRunway(runway2R);
 
-                DirectedRunway runway3C1 = new DirectedRunway("Gatwick", 9, "C", 123, 123, 123, 123, 123, 123, 123);
-                DirectedRunway runway3C2 = new DirectedRunway("Gatwick", 27, "C", 345, 345, 345, 345, 345, 345, 345);
+                DirectedRunway runway3C1 = new DirectedRunway("Gatwick", 9, "C", 123, 123, 123, 123);
+                DirectedRunway runway3C2 = new DirectedRunway("Gatwick", 27, "C", 345, 345, 345, 345);
                 runway3C1.setOtherRunway(runway3C2);
                 runway3C2.setOtherRunway(runway3C1);
 
@@ -65,7 +65,7 @@ public class RunwayList {
 
     public Runway getRunway(String runwayName) {
         for (Runway runway : runwayList) {
-            if (runway.getName().equals(runwayName)) {
+            if (runway.getName().equals(runwayName) || runway.getReverseName().equals(runwayName)) {
                 return runway;
             }
         }
@@ -80,6 +80,7 @@ public class RunwayList {
         if (runwayList.isEmpty()){
             throw new IllegalArgumentException("Runway list is empty");
         } else if (runwayList.contains(runway)) {
+            System.out.println("Runway removed from list");
             runwayList.remove(runway);
         } else {
             throw new IllegalArgumentException("Runway does not exist");

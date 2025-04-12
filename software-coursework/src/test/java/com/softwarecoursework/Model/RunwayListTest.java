@@ -15,8 +15,8 @@ class RunwayListTest {
         System.out.println("\n----- addRunway test -----");
 
         System.out.println("Creating a multidirectional runway...");
-        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900, 50, 100, 200);
-        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100, 60, 150, 250);
+        DirectedRunway leftRunway = new DirectedRunway("Heathrow", 9, "R", 3660, 3660, 3660, 3353);
+        DirectedRunway rightRunway = new DirectedRunway("Heathrow", 27, "L", 3660, 3660, 3660, 3353);
 
         System.out.println("Adding it to a runway list...");
         RunwayList runwayList = new RunwayList(new ArrayList<>());
@@ -33,8 +33,8 @@ class RunwayListTest {
         System.out.println("Runway list contains correct runway");
 
         System.out.println("Testing that runway list prevents duplicate runway names being added");
-        DirectedRunway lr = new DirectedRunway("test", 9, "L", 1, 1200, 1100, 900, 50, 100, 200);
-        DirectedRunway rr = new DirectedRunway("test", 27, "R", 1, 1200, 1100, 900, 50, 100, 200);
+        DirectedRunway lr = new DirectedRunway("Heathrow", 9, "R", 3660, 3660, 3660, 3353);
+        DirectedRunway rr = new DirectedRunway("Heathrow", 27, "L", 3660, 3660, 3660, 3353);
         Runway r = new Runway(lr, rr);
         Exception exception = assertThrows(Exception.class, () -> {
             runwayList.addRunway(r);
@@ -51,8 +51,8 @@ class RunwayListTest {
 
         // --- Setup: Add a known runway ---
         System.out.println("\n--- Setting up known runway for further tests ---");
-        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900, 50, 100, 200);
-        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100, 60, 150, 250);
+        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900);
+        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100);
         Runway runway = new Runway(leftRunway, rightRunway);
 
         // --- Scenario 1: Empty runway list ---
@@ -84,8 +84,8 @@ class RunwayListTest {
         runwayList.clear();
 
         System.out.println("Setting up tests and populating runway list...");
-        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900, 50, 100, 200);
-        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100, 60, 150, 250);
+        DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900);
+        DirectedRunway rightRunway = new DirectedRunway("test", 27, "R", 1200, 1400, 1300, 1100);
         Runway runway = new Runway(leftRunway, rightRunway);
         runwayList.addRunway(runway);
 

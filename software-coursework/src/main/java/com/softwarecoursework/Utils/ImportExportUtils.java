@@ -99,9 +99,6 @@ public class ImportExportUtils {
         createTextElement(doc, elem, "TODA", String.valueOf(dr.getTODA()));
         createTextElement(doc, elem, "ASDA", String.valueOf(dr.getASDA()));
         createTextElement(doc, elem, "LDA", String.valueOf(dr.getLDA()));
-        createTextElement(doc, elem, "displaceThresh", String.valueOf(dr.getDisplacedThreshold()));
-        createTextElement(doc, elem, "stopway", String.valueOf(dr.getStopway()));
-        createTextElement(doc, elem, "clearway", String.valueOf(dr.getClearway()));
         
         return elem;
     }
@@ -193,11 +190,8 @@ public class ImportExportUtils {
         int toda = Integer.parseInt(getTextContent(elem, "TODA"));
         int asda = Integer.parseInt(getTextContent(elem, "ASDA"));
         int lda = Integer.parseInt(getTextContent(elem, "LDA"));
-        int displace = Integer.parseInt(getTextContent(elem, "displaceThresh"));
-        int stopway = Integer.parseInt(getTextContent(elem, "stopway"));
-        int clearway = Integer.parseInt(getTextContent(elem, "clearway"));
         
-        return new DirectedRunway(airportName,num, let, tora, toda, asda, lda, displace, stopway, clearway);
+        return new DirectedRunway(airportName,num, let, tora, toda, asda, lda);
     }
 
     

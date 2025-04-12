@@ -22,8 +22,8 @@ public class InvalidCalculationBreakdownTest {
         System.out.println("Setting up Runways and Obstacles...");
 
         //Runways
-        testLeftRunway = new DirectedRunway("Heathrow",9,"L",3902,3902,3902,3595,306,0,0);
-        testRightRunway = new DirectedRunway("Heathrow",27,"R",3884,3962,3884,3884,0,0,0);
+        testLeftRunway = new DirectedRunway("Heathrow",9,"L",3902,3902,3902,3595);
+        testRightRunway = new DirectedRunway("Heathrow",27,"R",3884,3962,3884,3884);
         testLeftRunway.setOtherRunway(testRightRunway);
         testRightRunway.setOtherRunway(testLeftRunway);
         Runway testRunway = new Runway(testLeftRunway,testRightRunway);

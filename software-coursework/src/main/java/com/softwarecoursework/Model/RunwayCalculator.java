@@ -36,7 +36,7 @@ public class RunwayCalculator extends Observable {
         return obstacles;
     }
 
-    public void resetValues(Runway runway) { //TODO: need someone to check if this is fine
+    public void resetValues(Runway runway) {
         try {
             runway.getLeftRunway().setReducedLda(runway.getLeftRunway().getLDA());
             runway.getLeftRunway().setReducedAsda(runway.getLeftRunway().getASDA());

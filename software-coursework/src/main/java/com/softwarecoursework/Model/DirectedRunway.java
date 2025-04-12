@@ -28,29 +28,29 @@ public class DirectedRunway {
 
     // Constructor for the directed runway class
     public DirectedRunway(String airportName, int runwayNum, String runwayLet, int tora, int toda,
-                          int asda, int lda, int displaceThresh, int stopway, int clearway) throws Exception {
+                          int asda, int lda) throws Exception {
 
         //Error Messages for invalid inputs for Runway
         if (runwayNum <= 0 || runwayNum > 36) {
             throw new IllegalArgumentException(
-                    "runwayNum is invalid " + runwayNum + " and must be between 1 and 36 inclusive");
+                    "Runway Number : " + runwayNum + " is invalid and must be between 1 and 36 inclusive");
         } else if (runwayLet == null || runwayLet.isEmpty() || !runwayLet.matches("[LCR]")) {
             throw new IllegalArgumentException(
-                    "runwayLet is invalid as it is " + runwayLet + " and can only be either R, L or C");
+                    "Runway Letter : " + runwayLet + " is invalid and can only be either R, L or C");
         } else if (tora < 0) {
-            throw new Exception("tora is negative");
+            throw new Exception("Error: Runway " + runwayNum+runwayLet + " TORA is negative");
         } else if (toda < 0) {
-            throw new Exception("toda is negative");
+            throw new Exception("Error: Runway " + runwayNum+runwayLet + " TODA is negative");
         } else if (asda < 0) {
-            throw new Exception("asda is negative");
+            throw new Exception("Error: Runway " + runwayNum+runwayLet + " ASDA is negative");
         } else if (lda < 0) {
-            throw new Exception("lda is negative");
-        } else if (displaceThresh < 0) {
-            throw new Exception("displaceThresh is negative");
-        } else if (stopway < 0) {
-            throw new Exception("stopway is negative");
-        } else if (clearway < 0) {
-            throw new Exception("clearway is negative");
+            throw new Exception("Error: Runway " + runwayNum+runwayLet + " LDA is negative");
+        } else if (toda < tora){
+            throw new Exception("Error: Runway " + runwayNum+runwayLet + " TODA is less than TORA");
+        } else if (asda < tora){
+            throw new Exception("Error: Runway " + runwayNum+runwayLet + " ASDA is less than TORA");
+        } else if (tora < lda){
+            throw new Exception("Error: Runway " + runwayNum+runwayLet + " TORA is less than LDA");
         }
 
         // Just set the values for now
@@ -62,9 +62,9 @@ public class DirectedRunway {
         this.toda = toda;
         this.asda = asda;
         this.lda = lda;
-        this.displaceThresh = displaceThresh;
-        this.stopway = stopway;
-        this.clearway = clearway;
+        this.displaceThresh = tora - lda;
+        this.stopway = asda - tora;
+        this.clearway = toda - tora;
 
         // Set reduced values to default and change if needed
         redTora = tora;
@@ -278,9 +278,9 @@ public class DirectedRunway {
         this.toda = runway.getTODA();
         this.asda = runway.getASDA();
         this.lda = runway.getLDA();
-        this.displaceThresh = runway.getDisplacedThreshold();
-        this.stopway = runway.getStopway();
-        this.clearway = runway.getClearway();
+        this.displaceThresh = tora - lda;
+        this.stopway = asda - tora;
+        this.clearway = toda - tora;
     }
 
 }

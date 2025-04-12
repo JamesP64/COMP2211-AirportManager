@@ -63,19 +63,3 @@
     -fx-font-family: "Inter Variable";
     -fx-font-size: 12px;
 }
-
-
-.resa-overlay {
-    -fx-fill: rgba(255, 0, 0, 0.3);
-}
-
-
-.obstacle-label {
-    -fx-text-fill: #333333;
-    -fx-background-color: #FFFFFFAA;
-    -fx-padding: 5px;
-    -fx-border-radius: 3px;
-    -fx-background-radius: 3px;
-    -fx-font-family: "Inter Variable";
-    -fx-font-size: 12px;
-}

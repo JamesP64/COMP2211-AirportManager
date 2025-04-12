@@ -23,7 +23,7 @@ public class AddRunwayController extends InputForm {
 
     // The text field for the TORA of each runway
     @FXML
-    protected TextField toraField1,toraField2;
+    protected TextField toraField1, toraField2;
 
     // The text field for the TODA of each runway
     @FXML
@@ -65,77 +65,7 @@ public class AddRunwayController extends InputForm {
             return;
         }
 
-        // Check if runway 1 has number from 1 to 36
-        if (!isDirNum(numText1)) {
-            showAlert("Error: Runway 1 number has to be between 1 and 36!");
-            return;
-        }
-
-        // Check if runway 2 has number from 1 to 36
-        if (!isDirNum(numText2)) {
-            showAlert("Error: Runway 2 number has to be between 1 and 36!");
-            return;
-        }
-
-        // Check if runway 1 has a letter that is L, C or R
-        if (!(letText1.equals("L") || letText1.equals("C") || letText1.equals("R"))) {
-            showAlert("Error: Runway 1 letter has to be left, right or centre!");
-            return;
-        }
-
-        // Check if runway 2 has a letter that is L, C or R
-        if (!(letText2.equals("L") || letText2.equals("C") || letText2.equals("R"))) {
-            showAlert("Error: Runway 2 letter has to be left, right or centre!");
-            return;
-        }
-
-        // Check if runway 1 has TORA that is positive integer
-        if (!isPosInt(toraText1)) {
-            showAlert("Error: Runway 1 TORA needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 2 has TORA that is positive integer
-        if (!isPosInt(toraText2)) {
-            showAlert("Error: Runway 2 TORA needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 1 has TODA that is positive integer
-        if (!isPosInt(todaText1)) {
-            showAlert("Error: Runway 1 TODA needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 2 has TODA that is positive integer
-        if (!isPosInt(todaText2)) {
-            showAlert("Erorr: Runway 2 TODA needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 1 has ASDA that is positive integer
-        if (!isPosInt(asdaText1)) {
-            showAlert("Error: Runway 1 ASDA needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 2 has ASDA that is positive integer
-        if (!isPosInt(asdaText2)) {
-            showAlert("Error: Runway 2 ASDA needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 1 has LDA that is positive integer
-        if (!isPosInt(ldaText1)) {
-            showAlert("Error: Runway 1 LDA needs to be a positive integer!");
-            return;
-        }
-
-        // Check if runway 2 has LDA that is positive integer
-        if (!isPosInt(ldaText2)) {
-            showAlert("Error: Runway 2 LDA needs to be a positive integer!");
-            return;
-        }
+        //TODO: Check for empty fields
 
         // Convert to valid inputs
         int num1 = Integer.parseInt(numText1);
@@ -148,107 +78,23 @@ public class AddRunwayController extends InputForm {
         int asda2 = Integer.parseInt(asdaText2);
         int lda1 = Integer.parseInt(ldaText1);
         int lda2 = Integer.parseInt(ldaText2);
-        int displaceThresh1;
-        int displaceThresh2;
-        int stopway1 = asda1 - tora1;
-        int stopway2 = asda2 - tora2;
-        int clearway1 = toda1 - tora1;
-        int clearway2 = toda2 - tora2;
-
-        // Check if LDA1 is less than or equal to TORA1
-        if (lda1 > tora1) {
-            showAlert("Error: Runway 1 LDA must be less than or equal to TORA!");
-            return;
-        }
-
-        // Check if LDA2 is less than or equal to TORA2
-        if (lda2 > tora2) {
-            showAlert("Error: Runway 2 LDA must be less than or equal to TORA!");
-            return;
-        }
-
-        // If LDA1 and TORA1 differ then calculate non-zero displaced threshold
-        if (lda1 != tora1) displaceThresh1 = tora1 - lda1;
-        else displaceThresh1 = 0;
-
-        // If LDA2 and TORA2 differ then calculate non-zero displaced threshold
-        if (lda2 != tora2) displaceThresh2 = tora2 - lda2;
-        else displaceThresh2 = 0;
-
-        // Check num1 and num2 are opposite
-        if ((num1 + 18) % 36 != num2) {
-            showAlert("Error: Runway 1 and 2 must be heading in the opposite direction!");
-            return;
-        }
-
-        // Check runway letters match up correctly L and R
-        if (letText1.equals("L") && !letText2.equals("R")) {
-            showAlert("Erorr: A left runway must be matched up with a right runway!");
-            return;
-        }
-
-        // Check runway letters match up correctly R and L
-        if (letText1.equals("R") && !letText2.equals("L")) {
-            showAlert("Error: A right runway must be matched up with a left runway!");
-            return;
-        }
-
-        // Check runway letters match up correctly C and C
-        if (letText1.equals("C") && !letText2.equals("C")) {
-            showAlert("Error: A centre runway must be matched up with a centre runway!");
-            return;
-        }
-
-        // Check if TODA1 is greater than or equal to TORA1
-        if (toda1 < tora1) {
-            showAlert("Error: Runway 1 TODA must be greater than or equal to the TORA!");
-            return;
-        }
-
-        // Check if TODA2 is greater than or equal to TORA2
-        if (toda2 < tora2) {
-            showAlert("Error: Runway 2 TODA must be greater than or equal to the TORA!");
-            return;
-        }
-
-        // Check if ASDA1 is greater than or equal to TORA1
-        if (asda1 < tora1) {
-            showAlert("Error: Runway 1 ASDA must be greater than or equal to the TORA!");
-            return;
-        }
-
-        // Check if ASDA2 is greater than or equal to TORA2
-        if (asda2 < tora2) {
-            showAlert("Error: Runway 2 ASDA must be greater than or equal to the TORA!");
-            return;
-        }
-
-        System.out.println("airportName: " + airportName);
-        System.out.println("Runway 1: " + "\n" + "Runway Number: " + num1 + "\n"
-                + "Runway Letter: " + letText1 + "\n" + "TORA: " + tora1 + "\n"
-                + "TODA: " + toda1 + "\n" + "ASDA: " + asda1 + "\n" + "LDA: " + lda1 + "\n"
-                + "Displaced Threshold: " + displaceThresh1 + "\n" + "Stopway: " + stopway1 + "\n"
-                + "Clearway: " + clearway1);
-        System.out.println("Runway 2: " + "\n" + "Runway Number: " + num2 + "\n"
-                + "Runway Letter: " + letText2 + "\n" + "TORA: " + tora2 + "\n"
-                + "TODA: " + toda2 + "\n" + "ASDA: " + asda2 + "\n" + "LDA: " + lda2 + "\n"
-                + "Displaced Threshold: " + displaceThresh2 + "\n" + "Stopway: " + stopway2 + "\n"
-                + "Clearway: " + clearway2);
-
-
 
         try {
-            DirectedRunway runway1 = new DirectedRunway(airportName,num1, letText1, tora1, toda1, asda1, lda1, displaceThresh1, stopway1, clearway1);
-            DirectedRunway runway2 = new DirectedRunway(airportName,num2, letText2, tora2, toda2, asda2, lda2, displaceThresh2, stopway2, clearway2);
+            DirectedRunway runway1 = new DirectedRunway(airportName, num1, letText1, tora1, toda1, asda1, lda1);
+            DirectedRunway runway2 = new DirectedRunway(airportName, num2, letText2, tora2, toda2, asda2, lda2);
             runway1.setOtherRunway(runway2);
             runway2.setOtherRunway(runway1);
             Runway runway = new Runway(runway1, runway2);
             airportConfigController.addRunway(runway);
+            System.out.println("---ADDED---");
+            System.out.println("airportName: " + runway1.getAirportName());
+            System.out.println("Runway 1: " + "\n" + "Runway Number: " + runway1.getRunwayNum() + "\n" + "Runway Letter: " + runway1.getRunwayLet() + "\n" + "TORA: " + runway1.getTORA() + "\n" + "TODA: " + runway1.getTODA() + "\n" + "ASDA: " + runway1.getASDA() + "\n" + "LDA: " + runway1.getLDA() + "\n" + "Displaced Threshold: " + runway1.getDisplacedThreshold() + "\n" + "Stopway: " + runway1.getStopway() + "\n" + "Clearway: " + runway1.getClearway());
+            System.out.println("Runway 2: " + "\n" + "Runway Number: " + runway2.getRunwayNum() + "\n" + "Runway Letter: " + runway2.getRunwayLet() + "\n" + "TORA: " + runway2.getTORA() + "\n" + "TODA: " + runway2.getTODA() + "\n" + "ASDA: " + runway2.getASDA() + "\n" + "LDA: " + runway2.getLDA() + "\n" + "Displaced Threshold: " + runway2.getDisplacedThreshold() + "\n" + "Stopway: " + runway2.getStopway() + "\n" + "Clearway: " + runway2.getClearway());
+            closeWindow(event); //Close window when there's a successful runway added
         } catch (Exception e) {
-            showAlert("Error: " + e.getMessage());
+            showAlert(e.getMessage());
             System.err.println(e.getMessage());
         }
-        closeWindow(event);
     }
 
     public void setAiportConfigController(AirportConfigController airportConfigController) {

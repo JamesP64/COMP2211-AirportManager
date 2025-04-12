@@ -36,11 +36,13 @@ public class EditObstacleController extends AddObstacleController {
         }
       }
 
-      // Check the height is a positive integer
-      if (!isPosInt(heightText)) {
-        showAlert("Error: Height must be a positive integer!");
-        return;
-      }
+
+        // Check the left threshold distance is an integer
+        if (!isInt(heightText)) {
+            showAlert("Error: Height must be an integer!");
+            return;
+
+        }
 
       // Check the left threshold distance is an integer
       if (!isInt(leftThreshText)) {
@@ -70,12 +72,12 @@ public class EditObstacleController extends AddObstacleController {
         try {
             Obstacle newObstacle = new Obstacle(name, height, leftThreshold, rightThreshold, centreline);
             obstacleConfigController.editObstacle(obstacle, newObstacle);
+            closeWindow(event); //Close window when there's a successful obstacle added
         } catch (Exception e){
             System.err.println(e.getMessage());
-            showAlert("Error: " + e.getMessage());
+            showAlert(e.getMessage());
         }
 
-        closeWindow(event);
     }
 
     // Set the text entries for the obstacle to edit
@@ -85,6 +87,7 @@ public class EditObstacleController extends AddObstacleController {
         heightField.setText(String.valueOf(obstacle.getHeight()));
         leftThresholdField.setText(String.valueOf(obstacle.getLeftThresholdDistance()));
         rightThresholdField.setText(String.valueOf(obstacle.getRightThresholdDistance()));
+        centrelineField.setText(String.valueOf(obstacle.getCentreLineDistance()));
     }
 
 }
