@@ -14,6 +14,8 @@ public class TopView {
 
     private Runway runway; // The reference to the runway that the view is based on
     private double runwayLength; // The length of the current runway
+    private int leftNo = 0;
+    private int rightNo = 0;
 
     private RunwayStrip runwayStrip;
     private Polygon gradedArea; // Area that has been smoothed and levelled for aircraft
@@ -67,7 +69,7 @@ public class TopView {
 
 
         // Initialise shapes
-        runwayStrip = new RunwayStrip(0.15, 0.85, 10);
+        runwayStrip = new RunwayStrip(0.15, 0.85, 10,leftNo,rightNo);
         gradedArea = new Polygon();
         clearedArea = new Rectangle();
 
@@ -103,6 +105,8 @@ public class TopView {
         // If runway is different then change it
         if (this.runway != runway) {
             this.runway = runway;
+            leftNo = runway.getLeftRunway().getRunwayNum();
+            rightNo = runway.getRightRunway().getRunwayNum();
 
             showRunway();
             initView();
