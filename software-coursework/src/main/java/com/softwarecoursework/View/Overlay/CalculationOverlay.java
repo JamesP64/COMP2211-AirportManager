@@ -48,24 +48,10 @@ public class CalculationOverlay {
     // Add overlay for a runway
     public void addOverlay(Runway runway) {
 
-        // Step 1: Clear previous visual elements
+        // Clear previous visual elements
         pane.getChildren().removeIf(node -> node instanceof Arrow || node instanceof Guideline);
 
-        /*
-        pane.getChildren().removeIf(node -> {
-            // Keep nodes with "background-" prefix (e.g., runway, grass, etc.)
-            if (node.getId() != null && node.getId().startsWith("background-")) {
-                return false;
-            }
-            // Only remove arrows, guidelines, RESA rectangles, and obstacle labels
-            return node instanceof Arrow ||
-                    node instanceof Guideline ||
-                    node instanceof Rectangle ||
-                    node instanceof Label;
-        })
-         */
-
-        // Step 2: Draw base arrows and guidelines
+        // Draw base arrows and guidelines
         if (currentRunway != runway) {
             currentRunway = runway;
             currentLength = runway.getLeftRunway().getTORA(); // Assume runway length is obtained from LeftRunway
@@ -87,29 +73,6 @@ public class CalculationOverlay {
         pane.getChildren().addAll(arrowList);
 
         Platform.runLater(this::addGuidelines);
-
-        /*
-        // Step 3: Draw RESA area
-        drawRESA(runway);
-
-        // Step 4: Dynamically calculate and draw obstacle position
-        if (currentObstacle != null) {
-            // Calculate position based on obstacle properties
-            double runwayLength = currentLength;
-            double xPos = calculateObstacleX(currentObstacle, runwayLength);
-            double yPos = calculateObstacleY(currentObstacle);
-
-            // Create obstacle label
-            Label obstacleLabel = new Label(
-                    "Obstacle: " + currentObstacle.getName() +
-                            "\nHeight: " + currentObstacle.getHeight() + "m"
-            );
-            obstacleLabel.setLayoutX(xPos);
-            obstacleLabel.setLayoutY(yPos);
-            obstacleLabel.getStyleClass().add("obstacle-label");
-            Platform.runLater(() -> pane.getChildren().add(obstacleLabel));
-        }
-         */
     }
 
     // Do the overlay for one of the directed runways
@@ -221,7 +184,6 @@ public class CalculationOverlay {
             double x = guideline.isLeft() ? arrow.getStartX() : arrow.getEndX();
 
             double yStart = arrow.getStartY();
-            //double yEnd = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
             double yEnd = topView.getCentreRunway();
 
             guideline.setStartX(x);
@@ -229,42 +191,6 @@ public class CalculationOverlay {
             guideline.setStartY(yStart);
             guideline.setEndY(yEnd);
         }
-    }
-
-    // Calculate the X coordinates of obstacles
-    private double calculateObstacleX(Obstacle obstacle, double runwayLength) {
-        // Select the threshold terminal that is closer
-        if (obstacle.getLeftThresholdDistance() < obstacle.getRightThresholdDistance()) {
-            return obstacle.getLeftThresholdDistance();
-        } else {
-            return runwayLength - obstacle.getRightThresholdDistance();
-        }
-    }
-
-    // Calculate the Y coordinates of obstacles
-    private double calculateObstacleY(Obstacle obstacle) {
-        // The center line is in the middle of the view
-        double runwayCenterY = topView.getTopRunway() + (topView.getBottomRunway() - topView.getTopRunway()) / 2;
-        return runwayCenterY + obstacle.getCentreLineDistance();
-    }
-
-    private void drawRESA(Runway runway) {
-        int resaValue = RunwayCalculator.getInstance().getRESA();
-        DirectedRunway directedRunway = runway.getLeftRunway();
-
-        // Calculate RESA region location
-        double resaX = directedRunway.getDisplacedThreshold() + resaValue;
-        double resaWidth = resaValue;
-        double resaHeight = topView.getBottomRunway() - topView.getTopRunway();
-
-        Rectangle resaRect = new Rectangle(resaX, topView.getTopRunway(), resaWidth, resaHeight);
-        resaRect.setFill(Color.rgb(255, 0, 0, 0.3));
-        resaRect.getStyleClass().add("resa-overlay");
-        pane.getChildren().add(resaRect);
-    }
-
-    public void setCurrentObstacle(Obstacle obstacle) {
-        this.currentObstacle = obstacle;
     }
 
 }
