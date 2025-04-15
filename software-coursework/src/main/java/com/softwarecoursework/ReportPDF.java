@@ -178,10 +178,10 @@ public class ReportPDF {
             recalcPDFTable.addCell(runway.getRunwayName());
             recalcPDFTable.addCell(String.valueOf(runway.getRunwayNum()));
             recalcPDFTable.addCell(runway.getRunwayLet());
-            recalcPDFTable.addCell(String.valueOf(runway.getTORA()));
-            recalcPDFTable.addCell(String.valueOf(runway.getTODA()));
-            recalcPDFTable.addCell(String.valueOf(runway.getASDA()));
-            recalcPDFTable.addCell(String.valueOf(runway.getLDA()));
+            recalcPDFTable.addCell(String.valueOf(runway.getReducedTora()));
+            recalcPDFTable.addCell(String.valueOf(runway.getReducedToda()));
+            recalcPDFTable.addCell(String.valueOf(runway.getReducedAsda()));
+            recalcPDFTable.addCell(String.valueOf(runway.getReducedLda()));
             recalcPDFTable.addCell(String.valueOf(runway.getDisplacedThreshold()));
             recalcPDFTable.addCell(String.valueOf(runway.getStopway()));
             recalcPDFTable.addCell(String.valueOf(runway.getClearway()));
