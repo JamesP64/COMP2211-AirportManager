@@ -26,21 +26,15 @@ public class RunwayList {
                 runway1L.setOtherRunway(runway1R);
                 runway1R.setOtherRunway(runway1L);
 
-                DirectedRunway runway2R = new DirectedRunway("Gatwick", 9, "R", 123, 123, 123, 123);
-                DirectedRunway runway2L = new DirectedRunway("Gatwick", 27, "L", 345, 345, 345, 345);
+                DirectedRunway runway2R = new DirectedRunway("Heathrow", 9, "R", 3660, 3660, 3660, 3353);
+                DirectedRunway runway2L = new DirectedRunway("Heathrow", 27, "L", 3660, 3660, 3660, 3660);
                 runway2R.setOtherRunway(runway2L);
                 runway2L.setOtherRunway(runway2R);
-
-                DirectedRunway runway3C1 = new DirectedRunway("Gatwick", 9, "C", 123, 123, 123, 123);
-                DirectedRunway runway3C2 = new DirectedRunway("Gatwick", 27, "C", 345, 345, 345, 345);
-                runway3C1.setOtherRunway(runway3C2);
-                runway3C2.setOtherRunway(runway3C1);
 
 
                 instance = new RunwayList(new ArrayList<>(List.of(
                         new Runway(runway1L, runway1R),
-                        new Runway(runway2R, runway2L),
-                        new Runway(runway3C1, runway3C2))));
+                        new Runway(runway2R, runway2L))));
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
