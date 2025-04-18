@@ -499,6 +499,7 @@ public class TopViewController implements Initializable {
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
+            topCalcOverlay.addObstacle(selectedObstacle);
         } else if (selectedRunway != null) {
             System.out.println("No Obstacle selected");
             calculator.resetValues(selectedRunway);
@@ -507,6 +508,7 @@ public class TopViewController implements Initializable {
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
+            topCalcOverlay.removeObstacle();
         } else {
             System.out.println("No runway or obstacle selected");
         }
