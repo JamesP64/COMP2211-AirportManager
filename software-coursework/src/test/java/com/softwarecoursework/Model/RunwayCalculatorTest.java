@@ -67,9 +67,9 @@ class RunwayCalculatorTest {
         //"09L" (take off away, landing over)
         System.out.println("\nTesting take off away, landing over");
         System.out.println("Expected results:");
-        System.out.println("TORA: 3346m");
-        System.out.println("ASDA: 3346m");
-        System.out.println("TODA: 3346m");
+        System.out.println("TORA: 3345m");
+        System.out.println("ASDA: 3345m");
+        System.out.println("TODA: 3345m");
         System.out.println("LDA: 2985m");
         assertEquals(3345,leftRunway.getReducedTora());
         assertEquals(3345,leftRunway.getReducedAsda());
@@ -220,9 +220,9 @@ class RunwayCalculatorTest {
         //"09L"(take off towards, landing towards)
         System.out.println("\nTesting take off towards, landing towards");
         System.out.println("Expected results:");
-        System.out.println("TORA: 2792m");
-        System.out.println("ASDA: 2792m");
-        System.out.println("TODA: 2792m");
+        System.out.println("TORA: 2793m");
+        System.out.println("ASDA: 2793m");
+        System.out.println("TODA: 2793m");
         System.out.println("LDA: 3246m");
         assertEquals(2793,runway09L.getReducedTora());
         assertEquals(2793,runway09L.getReducedAsda());

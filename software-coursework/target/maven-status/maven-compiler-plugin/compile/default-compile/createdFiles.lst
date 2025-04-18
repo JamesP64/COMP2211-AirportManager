@@ -7,7 +7,6 @@ com\softwarecoursework\ReportPDF.class
 com\softwarecoursework\View\Controllers\AddObstacleController.class
 com\softwarecoursework\GeneratePNG.class
 com\softwarecoursework\Model\CalculationBreakdown.class
-com\softwarecoursework\View\App.class
 com\softwarecoursework\View\Controllers\EditObstacleController.class
 com\softwarecoursework\Model\DirectedRunway.class
 com\softwarecoursework\View\Overlay\Arrow.class
