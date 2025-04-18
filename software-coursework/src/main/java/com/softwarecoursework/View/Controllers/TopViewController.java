@@ -190,7 +190,7 @@ public class TopViewController implements Initializable {
         sideView = new SideView(sideViewPane, 0.1);
 
         topCalcOverlay = new CalculationOverlay(topViewPane, topView);
-        sideCalcOverlay = new CalculationOverlay(sideViewPane, topView);
+        sideCalcOverlay = new CalculationOverlay(sideViewPane, sideView);
 
         oValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
         oValsBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.3));
@@ -499,7 +499,7 @@ public class TopViewController implements Initializable {
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
-            topCalcOverlay.addObstacle(selectedObstacle);
+            showObstacle(selectedObstacle);
         } else if (selectedRunway != null) {
             System.out.println("No Obstacle selected");
             calculator.resetValues(selectedRunway);
@@ -509,9 +509,16 @@ public class TopViewController implements Initializable {
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
             topCalcOverlay.removeObstacle();
+            sideCalcOverlay.removeObstacle();
         } else {
             System.out.println("No runway or obstacle selected");
         }
+    }
+
+    // Display the obstacle on the top and side views
+    private void showObstacle(Obstacle obstacle) {
+        topCalcOverlay.addObstacle(obstacle);
+        sideCalcOverlay.addObstacle(obstacle);
     }
 
     // Display the correct runway, obstacle and overlaid calculations

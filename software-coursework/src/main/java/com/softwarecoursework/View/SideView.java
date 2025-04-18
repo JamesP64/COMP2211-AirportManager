@@ -29,12 +29,6 @@ public class SideView {
     private double runwayHeight;
     private double runwayAndAreaLen;
 
-    //private double gradedGainStart;
-    //private double gradedGainEnd;
-    //private double cgEdgeNearHeight;
-    //private double cgEdgeFarHeight;
-    //private double clearedWidth;
-
     private final double defaultWidth = 1000;
     private final double defaultHeight = 300;
 
@@ -59,12 +53,6 @@ public class SideView {
         stripEnd = 60 / width; // strip end is 60m
         runwayHeight = 25 / height; // runway height is 25m for this (random but good for visuals)
         runwayAndAreaLen = (runwayLength + 2 * 60) / width; // The length of the whole runway and area
-
-        //gradedGainStart = (60 + 150) / width; // graded area gets bigger 150m from either end of runway
-        //gradedGainEnd = (60 + 300) / width; // graded area stops getting bigger 300m from either end of runway
-        //cgEdgeNearHeight = 75 / height; // distance from centre line to lowest edge of cleared and graded area is 75m
-        //cgEdgeFarHeight = 105 / height; // distance from centre line to highest edge of cleared and graded area is 105m
-        //clearedWidth = 300 / height; // distance from centre line to edge of cleared area is 150m so 300m total
 
         // Initialise shapes
         runwayStrip = new Rectangle();
@@ -136,21 +124,6 @@ public class SideView {
         runwayStrip.setX(xOffset + stripEnd * actualRunwayWidth);
         runwayStrip.setY((paneHeight - (runwayHeight * paneHeight)) / 2 + (runwayHeight * paneHeight) / 2);
     }
-
-    // Get y pos of top of runway
-    //public double getTopRunway() { return runwayStrip.getLayoutY(); }
-
-    // Get y pos of bottom of runway
-    //public double getBottomRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight(); }
-
-    // Get y pos of centre of runway
-    //public double getCentreRunway() { return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight() / 2; }
-
-    // Get x pos of start of runway
-    //public double getStartRunway() { return runwayStrip.getLayoutX(); }
-
-    // Get x pos of end of runway
-    //public double getEndRunway() { return runwayStrip.getLayoutX() + runwayStrip.getPrefWidth(); }
 
     // Get the runway which the view is constructed from
     public Runway getRunway() { return runway; }
