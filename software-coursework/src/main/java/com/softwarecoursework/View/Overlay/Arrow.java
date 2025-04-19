@@ -1,5 +1,6 @@
 package com.softwarecoursework.View.Overlay;
 
+import com.softwarecoursework.View.SideView;
 import javafx.scene.Group;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
@@ -16,7 +17,9 @@ public class Arrow extends Group {
     private Polygon arrowHead;
     private Text arrowLabel;
 
-    private final TopView topView;
+    private TopView topView;
+    private SideView sideView;
+
     private final Pane pane;
 
 
@@ -28,9 +31,23 @@ public class Arrow extends Group {
     private double labelPos;
     private double arrowSize;
 
-    // Constructor for the arrow
+    // Constructor for the arrow given a top view
     public Arrow(TopView topView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double length, double labelPos) {
         this.topView = topView;
+        this.pane = pane;
+        this.yPos = yPos;
+        this.isRight = isRight;
+        this.colour = colour;
+        this.value = value;
+        this.length = length;
+        this.labelPos = labelPos;
+
+        initArrow(label);
+    }
+
+    // Constructor for the arrow given a side view
+    public Arrow(SideView sideView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double length, double labelPos) {
+        this.sideView = sideView;
         this.pane = pane;
         this.yPos = yPos;
         this.isRight = isRight;
@@ -75,17 +92,15 @@ public class Arrow extends Group {
         double paneHeight = pane.getLayoutBounds().getHeight();
 
         // Start and end positions
-        double startX = topView.getStartRunway();
-        double endX = topView.getEndRunway();
-
-        //double midY = imageViewHeight / 2 + yPos;
+        double startX = topView != null ? topView.getStartRunway() : sideView.getStartRunway();
+        double endX = topView != null ? topView.getEndRunway() : sideView.getEndRunway();
 
         // Arrow size relative to image
         arrowSize = paneHeight * 0.05;
 
         // Set line position
         if (isRight) {
-           endX += (length - 1) * (topView.getEndRunway() - topView.getStartRunway());
+           endX += topView != null ? (length - 1) * (topView.getEndRunway() - topView.getStartRunway()) : (length - 1) * (sideView.getEndRunway() - sideView.getStartRunway());
 
             // Set line x pos
             arrowLine.setStartX(startX);
@@ -102,7 +117,7 @@ public class Arrow extends Group {
             arrowHead.setLayoutX(endX);
         }
         else {
-            startX += (length - 1) * (topView.getStartRunway() - topView.getEndRunway());
+            startX += topView != null ? (length - 1) * (topView.getStartRunway() - topView.getEndRunway()) : (length - 1) * (sideView.getStartRunway() - sideView.getEndRunway());
 
             // Set line x pos
             arrowLine.setStartX(startX + arrowSize);
@@ -120,7 +135,10 @@ public class Arrow extends Group {
         }
 
         // Position arrow vertically relative to runway
-        double yPosToUse = (yPos >= 0) ? topView.getTopRunway() - yPos * topView.getTopRunway() : topView.getBottomRunway() - yPos * topView.getTopRunway();
+        double yPosToUse;
+
+        if (topView != null) yPosToUse = (yPos >= 0) ? topView.getTopRunway() - yPos * topView.getTopRunway() : topView.getBottomRunway() - yPos * topView.getTopRunway();
+        else yPosToUse = (yPos >= 0) ? sideView.getTopRunway() - yPos * sideView.getTopRunway() : sideView.getBottomRunway() - yPos * sideView.getTopRunway();
 
         // Set line y pos
         arrowLine.setStartY(yPosToUse);

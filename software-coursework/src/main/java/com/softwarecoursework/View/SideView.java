@@ -137,4 +137,19 @@ public class SideView {
         }
         else throw new IllegalArgumentException("Padding must be between 0 and 0.5!");
     }
+
+    // Get y pos of top of runway
+    public double getTopRunway() { return runwayStrip.getY(); }
+
+    // Get y pos of bottom of runway
+    public double getBottomRunway() { return runwayStrip.getY() + runwayStrip.getHeight(); }
+
+    // Get x pos of start of runway
+    public double getStartRunway() { return runwayStrip.getX(); }
+
+    // Get x pos of end of runway
+    public double getEndRunway() { return runwayStrip.getX() + runwayStrip.getWidth(); }
+
+    // Get y pos of centre of runway
+    public double getCentreRunway() { return runwayStrip.getY() + runwayStrip.getHeight() / 2; }
 }

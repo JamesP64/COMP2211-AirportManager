@@ -102,10 +102,23 @@ public class CalculationOverlay {
 
         double topMult = isTop ? 1 : -1;
 
-        Arrow todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
-        Arrow asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
-        Arrow toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
-        Arrow ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+        Arrow todaArrow, asdaArrow, toraArrow, ldaArrow;
+
+        // Top View is being used
+        if (topView != null) {
+            todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
+            asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
+            toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
+            ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+        }
+        // Side view is being used
+        else {
+            todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
+            asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
+            toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
+            ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+        }
+
 
         arrowList.add(todaArrow);
         arrowList.add(asdaArrow);
@@ -127,30 +140,17 @@ public class CalculationOverlay {
             Guideline guideR = new Guideline(arrow, false);
 
             boolean isAbove = arrow.getYPos() >= 0;
-            //double yPos = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
-            double centreY = topView.getCentreRunway();
+            double centreY = topView != null ? topView.getCentreRunway() : sideView.getCentreRunway();
 
             attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), centreY, guideL, isAbove);
             attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), centreY, guideR, isAbove);
         }
 
-        // Handle window resizing
-        // Remove existing listener before adding a new one
-        if (layoutListener != null) {
-            pane.layoutBoundsProperty().removeListener(layoutListener);
-        }
-
-        // Store the listener reference and add it
-        layoutListener = (observable, oldValue, newValue) -> updateGuidelines();
-        pane.layoutBoundsProperty().addListener(layoutListener);
-
-        //pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> updateGuidelines());
+        pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> updateGuidelines());
     }
 
     // Try to add a guideline
     private void attemptAddGuideline(double x, double yStart, double yEnd, Guideline guideline, boolean isAbove) {
-
-        //System.out.println("Attempt add guideline: " + x);
 
         Map<Double, Guideline> guidelineMap = isAbove ? guidelineMapAbove : guidelineMapBelow;
 
