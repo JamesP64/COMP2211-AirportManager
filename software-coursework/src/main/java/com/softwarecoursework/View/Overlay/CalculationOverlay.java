@@ -197,7 +197,7 @@ public class CalculationOverlay {
             double x = guideline.isLeft() ? arrow.getStartX() : arrow.getEndX();
 
             double yStart = arrow.getStartY();
-            double yEnd = topView.getCentreRunway();
+            double yEnd = topView != null ? topView.getCentreRunway() : sideView.getCentreRunway();
 
             guideline.setStartX(x);
             guideline.setEndX(x);
