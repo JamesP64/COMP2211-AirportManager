@@ -152,4 +152,13 @@ public class SideView {
 
     // Get y pos of centre of runway
     public double getCentreRunway() { return runwayStrip.getY() + runwayStrip.getHeight() / 2; }
+
+    // Get the runway length in metres
+    public double getRunwayLength() { return runwayLength; }
+
+    // Get the view width in metres
+    public double getViewWidth() { return width; }
+
+    // Get the view height in metres
+    public double getViewHeight() { return height; }
 }

@@ -3,11 +3,9 @@ package com.softwarecoursework.View.Overlay;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
-import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -46,7 +44,7 @@ public class CalculationOverlay {
     private double obstacleRightDist;
     private double distFromCentreline;
 
-    private Rectangle topObstacle;
+    private Rectangle visualObstacle;
 
     // Constructor for the calculation overlay for a top view
     public CalculationOverlay(Pane pane, TopView topView) {
@@ -224,11 +222,11 @@ public class CalculationOverlay {
             distFromCentreline = obstacle.getCentreLineDistance();
 
             // Initialise shapes
-            topObstacle = new Rectangle();
+            visualObstacle = new Rectangle();
 
-            topObstacle.setFill(Color.RED);
+            visualObstacle.setFill(Color.RED);
 
-            pane.getChildren().add(topObstacle);
+            pane.getChildren().add(visualObstacle);
 
             setObstaclePosition();
 
@@ -239,7 +237,7 @@ public class CalculationOverlay {
     // Remove the current object from the view
     public void removeObstacle() {
 
-        pane.getChildren().remove(topObstacle);
+        pane.getChildren().remove(visualObstacle);
         currentObstacle = null;
     }
 
@@ -261,27 +259,46 @@ public class CalculationOverlay {
             double centrelineY = topView.getCentreRunway();  // Centreline of the runway in pixels
 
             // Obstacle size
-            double obstacleMetersWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
-            double obstacleWidth = (obstacleMetersWide / viewWidth) * paneWidth; // Convert the width of the obstacle to pixels
-            double obstacleHeight = (25 / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
+            double obstacleMetresWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
+            double obstacleWidth = (obstacleMetresWide / viewWidth) * paneWidth; // Convert the width of the obstacle to pixels
+            double obstacleHeightPixels = (25 / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
 
             // Obstacle position
             double xPosition = startRunway + (obstacleLeftDist / viewWidth) * paneWidth; // Get the x position of the object
             double centrelineOffset = (distFromCentreline / viewHeight) * paneHeight; // Distance from centreline in pixels
-            double yPosition = centrelineY - (obstacleHeight / 2) - centrelineOffset; // Get the y position of the object
+            double yPosition = centrelineY - (obstacleHeightPixels / 2) - centrelineOffset; // Get the y position of the object
 
             // Set the values
-            topObstacle.setWidth(obstacleWidth);
-            topObstacle.setHeight(obstacleHeight);
-            topObstacle.setX(xPosition);
-            topObstacle.setY(yPosition);
-
+            visualObstacle.setWidth(obstacleWidth);
+            visualObstacle.setHeight(obstacleHeightPixels);
+            visualObstacle.setX(xPosition);
+            visualObstacle.setY(yPosition);
         }
 
         // For the side view
         else if (sideView != null) {
 
             // Relevant runway and view values in metres and pixels
+            double runwayLength = sideView.getRunwayLength(); // Length in metres
+            double viewWidth = sideView.getViewWidth();       // View width in metres
+            double viewHeight = sideView.getViewHeight();     // View height in metres
+            double startRunway = sideView.getStartRunway();   // Start of the runway in pixels
+            double topRunway = sideView.getTopRunway();  // Centreline of the runway in pixels
+
+            // Obstacle size
+            double obstacleMetresWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
+            double obstacleWidth = (obstacleMetresWide / viewWidth) * paneWidth; // Convert the width of the obstacle to pixels
+            double obstacleHeightPixels = (obstacleHeight / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
+
+            // Obstacle position
+            double xPosition = startRunway + (obstacleLeftDist / viewWidth) * paneWidth; // Get the x position of the object
+            double yPosition = topRunway - obstacleHeightPixels; // Get the y position of the object
+
+            // Set the values
+            visualObstacle.setWidth(obstacleWidth);
+            visualObstacle.setHeight(obstacleHeightPixels);
+            visualObstacle.setX(xPosition);
+            visualObstacle.setY(yPosition);
         }
 
     }

@@ -158,7 +158,7 @@ public class ImportExportUtils {
         int leftDist = Integer.parseInt(getTextContent(elem, "leftThresholdDist"));
         int rightDist = Integer.parseInt(getTextContent(elem, "rightThresholdDist"));
         int centreline = Integer.parseInt(getTextContent(elem, "centrelineDist"));
-        return new Obstacle(name, height, leftDist, rightDist,centreline);
+        return new Obstacle(name, height, leftDist, rightDist,centreline, null);
     }
 
     
