@@ -7,6 +7,7 @@ import javafx.beans.property.StringProperty;
 
 // This class holds the information about a directed runway which makes up the two direction in a single physical runway
 public class DirectedRunway {
+    private int id; // Used for MYSQL connection
 
     private StringProperty airportName;
     private StringProperty runwayName;
@@ -156,6 +157,16 @@ public class DirectedRunway {
         return redLda;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public int getRunwayNumber() { return runwayNum; }
+
+    public String getDesignator() {return runwayLet;}
+
+
+
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
@@ -197,6 +208,10 @@ public class DirectedRunway {
             throw new NullPointerException("Runway can't be null");
         }
         this.otherRunway = otherRunway;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     //--------------------------------------------------------------------------------------------------------------

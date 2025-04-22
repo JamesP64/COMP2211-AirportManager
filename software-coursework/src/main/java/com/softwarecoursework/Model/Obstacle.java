@@ -64,6 +64,14 @@ public class Obstacle {
         return centreLineDist;
     }
 
+    public int getDistanceFromThreshold(){
+        return 0;
+    }
+
+    public int getBearing() {
+        return 0;
+    }
+
     // Get the slope calculation
     public int getSlopCalc() {
         return slopeCalc;
