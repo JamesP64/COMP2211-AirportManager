@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.ObstacleConfigController">
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.ObstacleConfigController">
 <!-- Title -->
 <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Obstacle Configuration Settings" textAlignment="CENTER">
     <font>
@@ -41,6 +48,7 @@
 <!-- Table -->
 <TableView fx:id="obstacleTable" prefHeight="1300.0" prefWidth="969.0">
     <columns>
+         <TableColumn fx:id="runway" prefWidth="122.6666259765625" text="Runway" />
         <TableColumn fx:id="name" prefWidth="122.6666259765625" text="Obstacle Name" />
         <TableColumn fx:id="height" prefWidth="82.0" text="Height (m)" />
         <TableColumn fx:id="leftThresholdDist" prefWidth="163.33335876464844" text="leftThresholdDist (m)" />

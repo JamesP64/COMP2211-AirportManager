@@ -3,11 +3,9 @@ package com.softwarecoursework.View.Overlay;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.Model.RunwayCalculator;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
-import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -22,7 +20,7 @@ import java.util.Map;
 public class CalculationOverlay {
 
     private final Pane pane;
-    private final TopView topView;
+    private TopView topView;
     private SideView sideView;
 
     private List<Arrow> arrowList;
@@ -37,35 +35,36 @@ public class CalculationOverlay {
     // Length of the current runway
     private double currentLength;
 
+    // Obstacle being displayed
     private Obstacle currentObstacle;
 
-    // Constructor for the calculation overlay where you set the references where everything will be drawn
+    // Various obstacle related values
+    private double obstacleHeight;
+    private double obstacleLeftDist;
+    private double obstacleRightDist;
+    private double distFromCentreline;
+
+    private Rectangle visualObstacle;
+
+    // Constructor for the calculation overlay for a top view
     public CalculationOverlay(Pane pane, TopView topView) {
         this.pane = pane;
         this.topView = topView;
     }
 
+    // Constructor for the calculation overlay for a side view
+    public CalculationOverlay(Pane pane, SideView sideView) {
+        this.pane = pane;
+        this.sideView = sideView;
+    }
+
     // Add overlay for a runway
     public void addOverlay(Runway runway) {
 
-        // Step 1: Clear previous visual elements
+        // Clear previous visual elements
         pane.getChildren().removeIf(node -> node instanceof Arrow || node instanceof Guideline);
 
-        /*
-        pane.getChildren().removeIf(node -> {
-            // Keep nodes with "background-" prefix (e.g., runway, grass, etc.)
-            if (node.getId() != null && node.getId().startsWith("background-")) {
-                return false;
-            }
-            // Only remove arrows, guidelines, RESA rectangles, and obstacle labels
-            return node instanceof Arrow ||
-                    node instanceof Guideline ||
-                    node instanceof Rectangle ||
-                    node instanceof Label;
-        })
-         */
-
-        // Step 2: Draw base arrows and guidelines
+        // Draw base arrows and guidelines
         if (currentRunway != runway) {
             currentRunway = runway;
             currentLength = runway.getLeftRunway().getTORA(); // Assume runway length is obtained from LeftRunway
@@ -87,29 +86,6 @@ public class CalculationOverlay {
         pane.getChildren().addAll(arrowList);
 
         Platform.runLater(this::addGuidelines);
-
-        /*
-        // Step 3: Draw RESA area
-        drawRESA(runway);
-
-        // Step 4: Dynamically calculate and draw obstacle position
-        if (currentObstacle != null) {
-            // Calculate position based on obstacle properties
-            double runwayLength = currentLength;
-            double xPos = calculateObstacleX(currentObstacle, runwayLength);
-            double yPos = calculateObstacleY(currentObstacle);
-
-            // Create obstacle label
-            Label obstacleLabel = new Label(
-                    "Obstacle: " + currentObstacle.getName() +
-                            "\nHeight: " + currentObstacle.getHeight() + "m"
-            );
-            obstacleLabel.setLayoutX(xPos);
-            obstacleLabel.setLayoutY(yPos);
-            obstacleLabel.getStyleClass().add("obstacle-label");
-            Platform.runLater(() -> pane.getChildren().add(obstacleLabel));
-        }
-         */
     }
 
     // Do the overlay for one of the directed runways
@@ -124,10 +100,23 @@ public class CalculationOverlay {
 
         double topMult = isTop ? 1 : -1;
 
-        Arrow todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
-        Arrow asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
-        Arrow toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
-        Arrow ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+        Arrow todaArrow, asdaArrow, toraArrow, ldaArrow;
+
+        // Top View is being used
+        if (topView != null) {
+            todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
+            asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
+            toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
+            ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+        }
+        // Side view is being used
+        else {
+            todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
+            asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
+            toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
+            ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+        }
+
 
         arrowList.add(todaArrow);
         arrowList.add(asdaArrow);
@@ -149,30 +138,17 @@ public class CalculationOverlay {
             Guideline guideR = new Guideline(arrow, false);
 
             boolean isAbove = arrow.getYPos() >= 0;
-            //double yPos = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
-            double centreY = topView.getCentreRunway();
+            double centreY = topView != null ? topView.getCentreRunway() : sideView.getCentreRunway();
 
             attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), centreY, guideL, isAbove);
             attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), centreY, guideR, isAbove);
         }
 
-        // Handle window resizing
-        // Remove existing listener before adding a new one
-        if (layoutListener != null) {
-            pane.layoutBoundsProperty().removeListener(layoutListener);
-        }
-
-        // Store the listener reference and add it
-        layoutListener = (observable, oldValue, newValue) -> updateGuidelines();
-        pane.layoutBoundsProperty().addListener(layoutListener);
-
-        //pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> updateGuidelines());
+        pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> updateGuidelines());
     }
 
     // Try to add a guideline
     private void attemptAddGuideline(double x, double yStart, double yEnd, Guideline guideline, boolean isAbove) {
-
-        //System.out.println("Attempt add guideline: " + x);
 
         Map<Double, Guideline> guidelineMap = isAbove ? guidelineMapAbove : guidelineMapBelow;
 
@@ -221,8 +197,7 @@ public class CalculationOverlay {
             double x = guideline.isLeft() ? arrow.getStartX() : arrow.getEndX();
 
             double yStart = arrow.getStartY();
-            //double yEnd = isAbove ? topView.getTopRunway() : topView.getBottomRunway();
-            double yEnd = topView.getCentreRunway();
+            double yEnd = topView != null ? topView.getCentreRunway() : sideView.getCentreRunway();
 
             guideline.setStartX(x);
             guideline.setEndX(x);
@@ -231,40 +206,101 @@ public class CalculationOverlay {
         }
     }
 
-    // Calculate the X coordinates of obstacles
-    private double calculateObstacleX(Obstacle obstacle, double runwayLength) {
-        // Select the threshold terminal that is closer
-        if (obstacle.getLeftThresholdDistance() < obstacle.getRightThresholdDistance()) {
-            return obstacle.getLeftThresholdDistance();
-        } else {
-            return runwayLength - obstacle.getRightThresholdDistance();
+    // Add obstacle to the overlay
+    public void addObstacle(Obstacle obstacle) {
+
+        // Check not the same as existing
+        if (currentObstacle != obstacle) {
+
+            removeObstacle(); // Remove the obstacle
+
+            // Get values
+            currentObstacle = obstacle;
+            obstacleHeight = obstacle.getHeight();
+            obstacleLeftDist = obstacle.getLeftThresholdDistance();
+            obstacleRightDist = obstacle.getRightThresholdDistance();
+            distFromCentreline = obstacle.getCentreLineDistance();
+
+            // Initialise shapes
+            visualObstacle = new Rectangle();
+
+            visualObstacle.setFill(Color.RED);
+
+            pane.getChildren().add(visualObstacle);
+
+            setObstaclePosition();
+
+            pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> setObstaclePosition());
         }
     }
 
-    // Calculate the Y coordinates of obstacles
-    private double calculateObstacleY(Obstacle obstacle) {
-        // The center line is in the middle of the view
-        double runwayCenterY = topView.getTopRunway() + (topView.getBottomRunway() - topView.getTopRunway()) / 2;
-        return runwayCenterY + obstacle.getCentreLineDistance();
+    // Remove the current object from the view
+    public void removeObstacle() {
+
+        pane.getChildren().remove(visualObstacle);
+        currentObstacle = null;
     }
 
-    private void drawRESA(Runway runway) {
-        int resaValue = RunwayCalculator.getInstance().getRESA();
-        DirectedRunway directedRunway = runway.getLeftRunway();
+    // Set the position of the obstacle on a pane
+    private void setObstaclePosition() {
 
-        // Calculate RESA region location
-        double resaX = directedRunway.getDisplacedThreshold() + resaValue;
-        double resaWidth = resaValue;
-        double resaHeight = topView.getBottomRunway() - topView.getTopRunway();
+        // Current size of the pane
+        double paneWidth = pane.getWidth();
+        double paneHeight = pane.getHeight();
 
-        Rectangle resaRect = new Rectangle(resaX, topView.getTopRunway(), resaWidth, resaHeight);
-        resaRect.setFill(Color.rgb(255, 0, 0, 0.3));
-        resaRect.getStyleClass().add("resa-overlay");
-        pane.getChildren().add(resaRect);
-    }
+        // For the top view
+        if (topView != null) {
 
-    public void setCurrentObstacle(Obstacle obstacle) {
-        this.currentObstacle = obstacle;
+            // Relevant runway and view values in metres and pixels
+            double runwayLength = topView.getRunwayLength(); // Length in metres
+            double viewWidth = topView.getViewWidth();       // View width in metres
+            double viewHeight = topView.getViewHeight();     // View height in metres
+            double startRunway = topView.getStartRunway();   // Start of the runway in pixels
+            double centrelineY = topView.getCentreRunway();  // Centreline of the runway in pixels
+
+            // Obstacle size
+            double obstacleMetresWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
+            double obstacleWidth = (obstacleMetresWide / viewWidth) * paneWidth; // Convert the width of the obstacle to pixels
+            double obstacleHeightPixels = (25 / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
+
+            // Obstacle position
+            double xPosition = startRunway + (obstacleLeftDist / viewWidth) * paneWidth; // Get the x position of the object
+            double centrelineOffset = (distFromCentreline / viewHeight) * paneHeight; // Distance from centreline in pixels
+            double yPosition = centrelineY - (obstacleHeightPixels / 2) - centrelineOffset; // Get the y position of the object
+
+            // Set the values
+            visualObstacle.setWidth(obstacleWidth);
+            visualObstacle.setHeight(obstacleHeightPixels);
+            visualObstacle.setX(xPosition);
+            visualObstacle.setY(yPosition);
+        }
+
+        // For the side view
+        else if (sideView != null) {
+
+            // Relevant runway and view values in metres and pixels
+            double runwayLength = sideView.getRunwayLength(); // Length in metres
+            double viewWidth = sideView.getViewWidth();       // View width in metres
+            double viewHeight = sideView.getViewHeight();     // View height in metres
+            double startRunway = sideView.getStartRunway();   // Start of the runway in pixels
+            double topRunway = sideView.getTopRunway();  // Centreline of the runway in pixels
+
+            // Obstacle size
+            double obstacleMetresWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
+            double obstacleWidth = (obstacleMetresWide / viewWidth) * paneWidth; // Convert the width of the obstacle to pixels
+            double obstacleHeightPixels = (obstacleHeight / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
+
+            // Obstacle position
+            double xPosition = startRunway + (obstacleLeftDist / viewWidth) * paneWidth; // Get the x position of the object
+            double yPosition = topRunway - obstacleHeightPixels; // Get the y position of the object
+
+            // Set the values
+            visualObstacle.setWidth(obstacleWidth);
+            visualObstacle.setHeight(obstacleHeightPixels);
+            visualObstacle.setX(xPosition);
+            visualObstacle.setY(yPosition);
+        }
+
     }
 
 }

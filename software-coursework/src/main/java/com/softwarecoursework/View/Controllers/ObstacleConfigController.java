@@ -35,6 +35,9 @@ public class ObstacleConfigController implements Initializable {
     private TableView<Obstacle> obstacleTable;
 
     @FXML
+    private TableColumn<Obstacle, String> runway;
+
+    @FXML
     private TableColumn<Obstacle, String> name;
 
     @FXML
@@ -84,21 +87,23 @@ public class ObstacleConfigController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Obstacle Configuration Initialized");
+
+        obstacleTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         // Initialize the columns
+
+        // Set the runway as the name rather than id
+        runway.setCellValueFactory(data -> {
+            Runway runway = data.getValue().getRunway();
+            return new javafx.beans.property.SimpleStringProperty(runway != null ? runway.getName() : "N/A");
+        });
+
+        // Set the other values
         name.setCellValueFactory(new PropertyValueFactory<>("name"));
-        name.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
-
         height.setCellValueFactory(new PropertyValueFactory<>("height"));
-        height.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
-
         leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
-        leftThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
-
         rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
-        rightThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
-
         centrelineDist.setCellValueFactory(new PropertyValueFactory<>("centreLineDistance"));
-        centrelineDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.19));
 
         //UI Design
         title.styleProperty().bind(

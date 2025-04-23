@@ -154,9 +154,6 @@ public class TopViewController implements Initializable {
         setupRecalculatedValuesTableInitial();
         setupOriginalValuesTableInitial();
 
-//        runwayImageView.fitWidthProperty().bind(rootContainer.widthProperty().multiply(0.7));
-//        runwayImageView.fitHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
-
         topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
         topRightBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
 
@@ -190,7 +187,7 @@ public class TopViewController implements Initializable {
         sideView = new SideView(sideViewPane, 0.1);
 
         topCalcOverlay = new CalculationOverlay(topViewPane, topView);
-        sideCalcOverlay = new CalculationOverlay(sideViewPane, topView);
+        sideCalcOverlay = new CalculationOverlay(sideViewPane, sideView);
 
         oValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
         oValsBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.3));
@@ -280,6 +277,7 @@ public class TopViewController implements Initializable {
             System.out.println("Selected Runway: " + runway.getName());
             runwayDropdown.setText(runway.getName());
             setSelectedRunway(runway);
+            loadObstacleDropdown();
             calculate();
         });
 
@@ -326,15 +324,26 @@ public class TopViewController implements Initializable {
         obstacleDropdown.getItems().add(selectItem);
 
         for (Obstacle obstacle : obstacleList.getObstacleList()) {
-            MenuItem item = new MenuItem(obstacle.getName());
-            item.setOnAction(event -> {
-                System.out.println("Selected Obstacle: " + obstacle.getName());
-                obstacleDropdown.setText(obstacle.getName());
-                setSelectedObstacle(obstacle);
-                calculate(); // update calculation
-            });
-            obstacleDropdown.getItems().add(item);
+            Runway runway = obstacle.getRunway();
+            if (runway != null && runway.equals(selectedRunway)) {
+                MenuItem item = new MenuItem(obstacle.getName());
+                item.setOnAction(event -> {
+                    System.out.println("Selected Obstacle: " + obstacle.getName());
+                    obstacleDropdown.setText(obstacle.getName());
+                    setSelectedObstacle(obstacle);
+                    calculate(); // update calculation
+                });
+                obstacleDropdown.getItems().add(item);
+            }
+            else System.out.println(runway + " and " + selectedRunway);
         }
+
+        /*
+        if (obstacleDropdown.getItems().size() == 1) {
+            obstacleDropdown.setText("None");
+        } else {
+            obstacleDropdown.setText("Select Obstacle");
+        }*/
     }
 
     private void loadAllRunwayDropdown() {
@@ -499,6 +508,7 @@ public class TopViewController implements Initializable {
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
+            showObstacle(selectedObstacle);
         } else if (selectedRunway != null) {
             System.out.println("No Obstacle selected");
             calculator.resetValues(selectedRunway);
@@ -507,9 +517,17 @@ public class TopViewController implements Initializable {
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
+            topCalcOverlay.removeObstacle();
+            sideCalcOverlay.removeObstacle();
         } else {
             System.out.println("No runway or obstacle selected");
         }
+    }
+
+    // Display the obstacle on the top and side views
+    private void showObstacle(Obstacle obstacle) {
+        topCalcOverlay.addObstacle(obstacle);
+        sideCalcOverlay.addObstacle(obstacle);
     }
 
     // Display the correct runway, obstacle and overlaid calculations

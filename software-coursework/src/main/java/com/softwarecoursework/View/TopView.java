@@ -170,6 +170,18 @@ public class TopView {
     // Get the runway which the view is constructed from
     public Runway getRunway() { return runway; }
 
+    // Get the runway length in metres
+    public double getRunwayLength() { return runwayLength; }
+
+    // Get the runway width
+    public double getRunwayWidth() { return runwayWidth; }
+
+    // Get the view width in metres
+    public double getViewWidth() { return width; }
+
+    // Get the view height in metres
+    public double getViewHeight() { return height; }
+
     // Change the padding of the top view (for zooming purposes)
     public void setPadding(double padding) {
         if (padding >= 0 && padding <= 0.5) {

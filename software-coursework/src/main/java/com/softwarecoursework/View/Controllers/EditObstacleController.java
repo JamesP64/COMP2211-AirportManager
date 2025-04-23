@@ -2,6 +2,7 @@ package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
+import com.softwarecoursework.Model.Runway;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 
@@ -30,7 +31,7 @@ public class EditObstacleController extends AddObstacleController {
       }
 
       for (Obstacle obs : obstacleList.getObstacleList()) {
-        if (obs.getName().equalsIgnoreCase(name)) {
+        if (obs.getName().equalsIgnoreCase(name) && obs != obstacle) {
           showAlert("Error: Name already exists!");
           return;
         }
@@ -67,10 +68,17 @@ public class EditObstacleController extends AddObstacleController {
         int rightThreshold = Integer.parseInt(rightThreshText);
         int centreline = Integer.parseInt(centrelineText);
 
+        Runway runway = runwayComboBox.getSelectionModel().getSelectedItem();
+
+        if (runway == null) {
+            showAlert("Error: Please select a runway!");
+            return;
+        }
+
         System.out.println("Obstacle Name: " + name + "\n" + "Height: " + height + "\n" + "Left Threshold Distance: " + leftThreshold + "\n" + "Right Threshold Distance: " + rightThreshold + "\n" + "Centre Line Distance: " + centreline);
 
         try {
-            Obstacle newObstacle = new Obstacle(name, height, leftThreshold, rightThreshold, centreline);
+            Obstacle newObstacle = new Obstacle(name, height, leftThreshold, rightThreshold, centreline, runway);
             obstacleConfigController.editObstacle(obstacle, newObstacle);
             closeWindow(event); //Close window when there's a successful obstacle added
         } catch (Exception e){
@@ -83,6 +91,7 @@ public class EditObstacleController extends AddObstacleController {
     // Set the text entries for the obstacle to edit
     public void setObstacleToEdit(Obstacle obstacle) {
         this.obstacle = obstacle;
+        runwayComboBox.getSelectionModel().select(obstacle.getRunway());
         obstacleNameField.setText(obstacle.getName());
         heightField.setText(String.valueOf(obstacle.getHeight()));
         leftThresholdField.setText(String.valueOf(obstacle.getLeftThresholdDistance()));

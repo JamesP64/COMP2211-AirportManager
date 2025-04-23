@@ -13,8 +13,10 @@ public class Obstacle {
     private int centreLineDist;
     private int slopeCalc; // The height multiplied by ratio
 
+    private Runway runway;
+
     // Constructor for the obstacle class
-    public Obstacle(String name, int height, int leftThresholdDist, int rightThresholdDist, int centreLineDist) throws Exception {
+    public Obstacle(String name, int height, int leftThresholdDist, int rightThresholdDist, int centreLineDist, Runway runway) throws Exception {
 
         //Error Messages for invalid inputs for Runway
         if (name == null){
@@ -35,6 +37,7 @@ public class Obstacle {
         this.leftThresholdDist = leftThresholdDist;
         this.rightThresholdDist = rightThresholdDist;
         this.centreLineDist = centreLineDist;
+        this.runway = runway;
         slopeCalc = height * ratio;
 
     }
@@ -59,10 +62,13 @@ public class Obstacle {
         return rightThresholdDist;
     }
 
-    //Get the distance from the centre line
+    // Get the distance from the centre line
     public int getCentreLineDistance() {
         return centreLineDist;
     }
+
+    // Get the associated runway with the obstacle
+    public Runway getRunway() { return runway; }
 
     // Get the slope calculation
     public int getSlopCalc() {
@@ -79,6 +85,7 @@ public class Obstacle {
         this.leftThresholdDist = obstacle.getLeftThresholdDistance();
         this.rightThresholdDist = obstacle.getRightThresholdDistance();
         this.centreLineDist = obstacle.getCentreLineDistance();
+        this.runway = obstacle.getRunway();
         slopeCalc = height * ratio;
     }
 

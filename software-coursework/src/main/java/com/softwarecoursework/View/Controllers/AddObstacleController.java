@@ -3,11 +3,18 @@ package com.softwarecoursework.View.Controllers;
 import com.softwarecoursework.InputForm;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
+import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.Model.RunwayList;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 
 public class AddObstacleController extends InputForm {
+
+    @FXML
+    protected ComboBox<Runway> runwayComboBox;
 
     @FXML
     protected TextField obstacleNameField;
@@ -24,7 +31,35 @@ public class AddObstacleController extends InputForm {
     protected TextField centrelineField;
 
     protected ObstacleConfigController obstacleConfigController;
-    private ObstacleList obstacleList = ObstacleList.getInstance();
+
+    private RunwayList runwayList = RunwayList.getInstance();
+
+    // Initialise the combo box
+    @FXML
+    public void initialize() {
+
+        // Add all runways to the combo box
+        ObservableList<Runway> runways = runwayList.getRunways();
+        runwayComboBox.getItems().addAll(runways);
+
+        // Update the items in the dropdown to show the runway name rather than object id
+        runwayComboBox.setCellFactory(param -> new javafx.scene.control.ListCell<>() {
+            @Override
+            protected void updateItem(Runway runway, boolean empty) {
+                super.updateItem(runway, empty);
+                setText((runway == null || empty) ? null : runway.getName());
+            }
+        });
+
+        // Update the item being displayed in the combo box to show the runway name rather than object id
+        runwayComboBox.setButtonCell(new javafx.scene.control.ListCell<>() {
+            @Override
+            protected void updateItem(Runway runway, boolean empty) {
+                super.updateItem(runway, empty);
+                setText((runway == null || empty) ? null : runway.getName());
+            }
+        });
+    }
 
     @FXML
     protected void cancelButtonClicked(ActionEvent event) {
@@ -78,10 +113,17 @@ public class AddObstacleController extends InputForm {
         int rightThreshold = Integer.parseInt(rightThreshText);
         int centreline = Integer.parseInt(centrelineText);
 
+        Runway runway = runwayComboBox.getSelectionModel().getSelectedItem();
+
+        if (runway == null) {
+            showAlert("Error: Please select a runway!");
+            return;
+        }
+
         System.out.println("Obstacle Name: " + inputname + "\n" + "Height: " + height + "\n" + "Left Threshold Distance: " + leftThreshold + "\n" + "Right Threshold Distance: " + rightThreshold + "\n" + "Centre Line Distance: " + centreline);
 
         try {
-            Obstacle obstacle = new Obstacle(inputname, height, leftThreshold, rightThreshold,centreline);
+            Obstacle obstacle = new Obstacle(inputname, height, leftThreshold, rightThreshold, centreline, runway);
             obstacleConfigController.addObstacle(obstacle);
             closeWindow(event); //Close window when there's a successful obstacle added
         } catch (Exception e){

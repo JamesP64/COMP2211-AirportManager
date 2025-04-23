@@ -13,6 +13,7 @@ com\softwarecoursework\Model\DirectedRunway.class
 com\softwarecoursework\View\Overlay\Arrow.class
 com\softwarecoursework\View\TopView.class
 com\softwarecoursework\Authenticator.class
+com\softwarecoursework\View\Controllers\AddObstacleController$1.class
 com\softwarecoursework\View\Overlay\CalculationOverlay.class
 com\softwarecoursework\View\Controllers\TopViewController.class
 com\softwarecoursework\View\Controllers\EditRunwayController.class
@@ -24,6 +25,7 @@ com\softwarecoursework\View\Controllers\SettingsController.class
 com\softwarecoursework\Model\RunwayCalculator.class
 com\softwarecoursework\View\Controllers\AddRunwayController.class
 com\softwarecoursework\Utils\ImportExportUtils.class
+com\softwarecoursework\View\Controllers\AddObstacleController$2.class
 com\softwarecoursework\View1.class
 com\softwarecoursework\Main.class
 com\softwarecoursework\View\Controllers\LoginController.class
