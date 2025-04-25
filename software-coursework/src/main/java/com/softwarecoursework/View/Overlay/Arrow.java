@@ -9,6 +9,7 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import com.softwarecoursework.View.TopView;
+import javafx.scene.transform.Rotate;
 
 
 public class Arrow extends Group {
@@ -30,9 +31,10 @@ public class Arrow extends Group {
     private double length;
     private double labelPos;
     private double arrowSize;
+    private int rotateValue;
 
     // Constructor for the arrow given a top view
-    public Arrow(TopView topView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double length, double labelPos) {
+    public Arrow(TopView topView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double length, double labelPos,int rotateValue) {
         this.topView = topView;
         this.pane = pane;
         this.yPos = yPos;
@@ -41,6 +43,7 @@ public class Arrow extends Group {
         this.value = value;
         this.length = length;
         this.labelPos = labelPos;
+        this.rotateValue = rotateValue;
 
         initArrow(label);
     }
@@ -75,9 +78,16 @@ public class Arrow extends Group {
         arrowLabel.setFill(Color.WHITE);
 
         arrowHead.setFill(colour);
+      Group arrowGroup = new Group(arrowLine, arrowHead,arrowLabel);
 
+      if (topView != null) {
+        Rotate rotate = new Rotate(rotateValue);
+        rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
+        rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
+        arrowGroup.getTransforms().add(rotate);
+      }
+      this.getChildren().addAll(arrowGroup);
 
-        this.getChildren().addAll(arrowHead, arrowLine, arrowLabel);
 
         setArrowLayout();
 
@@ -153,8 +163,6 @@ public class Arrow extends Group {
 
         // Adjust font size
         arrowLabel.setFont(Font.font((paneWidth + paneHeight) / 100));
-
-
         // Ensure arrow is visible
         arrowHead.toFront();
         arrowLabel.toFront(); // Position label to the left of the arrowhead

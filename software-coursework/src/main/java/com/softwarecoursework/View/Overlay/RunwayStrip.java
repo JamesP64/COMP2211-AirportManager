@@ -53,10 +53,15 @@ public class RunwayStrip extends Pane {
 
     // Add text labels at the ends of the centrelines
     private void addTextLabels() {
+      if (leftNo != -1 || rightNo != -1) {
         leftText = new Text(String.format("%02d", leftNo));
         rightText = new Text(String.format("%02d", rightNo));
+      } else {
+        leftText = new Text(String.format("%02d", 0));
+        rightText = new Text(String.format("%02d", 0));
+      }
 
-        // Style the text to match runway numbering
+      // Style the text to match runway numbering
         leftText.setFill(Color.WHITE);
         rightText.setFill(Color.WHITE);
 

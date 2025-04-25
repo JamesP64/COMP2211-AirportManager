@@ -18,7 +18,7 @@ public class Runway {
                   DirectedRunway rightRunway) throws Exception {
         if (leftRunway == null || rightRunway == null){
             throw new NullPointerException("Error: Runway is null");
-        } else if (((leftRunway.getRunwayNum() + 18) % 36 != rightRunway.getRunwayNum())) {
+        } else if (((leftRunway.getRunwayNum() + 18) % 36 != rightRunway.getRunwayNum()) && !(leftRunway.getRunwayNum() == 18 && rightRunway.getRunwayNum() == 36) && !(rightRunway.getRunwayNum() == 18 && leftRunway.getRunwayNum() == 36)) {
             throw new Exception("Error: Runway numbers must face opposite directions");
         } else if ((Objects.equals(leftRunway.getRunwayLet(), "C") && !Objects.equals(rightRunway.getRunwayLet(), "C"))) {
             throw new Exception("Error: Invalid Runway Designator Combinations \n Runway Combination should be: (R, L) (L, R) (C, C)");

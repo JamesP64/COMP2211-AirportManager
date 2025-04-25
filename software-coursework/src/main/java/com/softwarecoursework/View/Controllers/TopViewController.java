@@ -171,7 +171,7 @@ public class TopViewController implements Initializable {
 
         runwayPane.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.75));
         topRightBox.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.25));
-        runwayPane.prefHeightProperty().bind(runwayPane.prefWidthProperty().divide(16.0 / 9.0));
+        runwayPane.prefHeightProperty().bind(runwayPane.prefWidthProperty());
 
         topViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
         topViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
@@ -183,7 +183,7 @@ public class TopViewController implements Initializable {
         sideViewPane.setVisible(false);
 
         // Instantiate views
-        topView = new TopView(topViewPane, 0.1);
+        topView = new TopView(topViewPane, 1);
         sideView = new SideView(sideViewPane, 0.1);
 
         topCalcOverlay = new CalculationOverlay(topViewPane, topView);
@@ -501,7 +501,7 @@ public class TopViewController implements Initializable {
     // Calculate given values
     private void calculate() {
 
-        if (selectedRunway != null && selectedObstacle != null) {
+        if (selectedRunway != null && selectedObstacle != null) { //If both runway and obstacle is selected
             System.out.println("Runway and Obstacle selected");
             calculator.recalculateValues(selectedRunway, selectedObstacle);
             displayBreakdown();
@@ -509,7 +509,7 @@ public class TopViewController implements Initializable {
             setupRecalculatedValuesTableAirport();
             showCalculation(selectedRunway);
             showObstacle(selectedObstacle);
-        } else if (selectedRunway != null) {
+        } else if (selectedRunway != null) { //If only the runway has been selected
             System.out.println("No Obstacle selected");
             calculator.resetValues(selectedRunway);
             displayBreakdownTA("None");
@@ -533,7 +533,7 @@ public class TopViewController implements Initializable {
     // Display the correct runway, obstacle and overlaid calculations
     private void showCalculation(Runway runway) {
 
-        // Set the view runway, if different than current, change it
+        // Set the view runway, if different from current, change it
         topView.setRunway(runway);
         sideView.setRunway(runway);
 

@@ -1,11 +1,14 @@
 package com.softwarecoursework.View.Overlay;
 
+import static java.lang.Math.abs;
+
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
+import javafx.scene.Group;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -15,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javafx.scene.transform.Rotate;
 
 // This class handles the overlay of the calculations on the view
 public class CalculationOverlay {
@@ -70,14 +74,15 @@ public class CalculationOverlay {
             currentLength = runway.getLeftRunway().getTORA(); // Assume runway length is obtained from LeftRunway
         }
 
-        DirectedRunway runwayTop = runway.getLeftRunway();
-        DirectedRunway runwayBottom = runway.getRightRunway();
+        DirectedRunway runwayTop; //Has the smaller runway Designator
+        DirectedRunway runwayBottom;
 
-        // Ensure correct runway orientation
-        if (runwayBottom.getRunwayNum() < runwayTop.getRunwayNum()) {
-            DirectedRunway temp = runwayTop;
-            runwayTop = runwayBottom;
-            runwayBottom = temp;
+        if(runway.getLeftRunway().getRunwayNum() <= runway.getRightRunway().getRunwayNum()) {
+          runwayTop = runway.getLeftRunway();
+          runwayBottom = runway.getRightRunway();
+        } else {
+          runwayTop = runway.getRightRunway();
+          runwayBottom = runway.getLeftRunway();
         }
 
         arrowList = new ArrayList<>();
@@ -85,12 +90,23 @@ public class CalculationOverlay {
         createArrows(runwayBottom, false);
         pane.getChildren().addAll(arrowList);
 
-        Platform.runLater(this::addGuidelines);
+      Platform.runLater(() -> addGuidelines(calcRotateValue(runwayTop)));    }
+
+  private int calcRotateValue(DirectedRunway runway) {
+      int runwayNo = runway.getRunwayNum();
+    if (runwayNo > 18){
+      runwayNo = runwayNo - 18;
+      return runwayNo*10-90;
+    } else {
+      return runwayNo*10-90;
     }
 
-    // Do the overlay for one of the directed runways
+  }
+
+  // Do the overlay for one of the directed runways
     private void createArrows(DirectedRunway runway, boolean isTop) {
 
+        int rotateValue = calcRotateValue(runway);
         double toda = runway.getReducedToda();
         double asda = runway.getReducedAsda();
         double tora = runway.getReducedTora();
@@ -104,10 +120,10 @@ public class CalculationOverlay {
 
         // Top View is being used
         if (topView != null) {
-            todaArrow = new Arrow(topView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
-            asdaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
-            toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
-            ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+            todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.1,rotateValue);
+            asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.2,rotateValue);
+            toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.3,rotateValue);
+            ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.4,rotateValue);
         }
         // Side view is being used
         else {
@@ -117,7 +133,6 @@ public class CalculationOverlay {
             ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
         }
 
-
         arrowList.add(todaArrow);
         arrowList.add(asdaArrow);
         arrowList.add(toraArrow);
@@ -125,7 +140,7 @@ public class CalculationOverlay {
     }
 
     // Add the guidelines
-    private void addGuidelines() {
+    private void addGuidelines(int rotateValue) {
 
         // Store the guidelines based on their x position and positions of guidelines
         guidelineMapAbove = new HashMap<>();
@@ -140,15 +155,15 @@ public class CalculationOverlay {
             boolean isAbove = arrow.getYPos() >= 0;
             double centreY = topView != null ? topView.getCentreRunway() : sideView.getCentreRunway();
 
-            attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), centreY, guideL, isAbove);
-            attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), centreY, guideR, isAbove);
+            attemptAddGuideline(arrow.getStartX(), arrow.getStartY(), centreY, guideL, isAbove,rotateValue);
+            attemptAddGuideline(arrow.getEndX(), arrow.getStartY(), centreY, guideR, isAbove,rotateValue);
         }
 
         pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> updateGuidelines());
     }
 
     // Try to add a guideline
-    private void attemptAddGuideline(double x, double yStart, double yEnd, Guideline guideline, boolean isAbove) {
+    private void attemptAddGuideline(double x, double yStart, double yEnd, Guideline guideline, boolean isAbove, int rotateValue) {
 
         Map<Double, Guideline> guidelineMap = isAbove ? guidelineMapAbove : guidelineMapBelow;
 
@@ -164,7 +179,7 @@ public class CalculationOverlay {
             double newYPos = newGuideArrow.getYPos();
 
             // Compare magnitudes of y positions
-            if (Math.abs(newYPos) > Math.abs(currentYPos)) {
+            if (abs(newYPos) > abs(currentYPos)) {
                 pane.getChildren().remove(currentGuideline);
                 pane.getChildren().add(guideline);
                 guidelineMap.put(x, guideline);
@@ -179,6 +194,14 @@ public class CalculationOverlay {
         guideline.setEndX(x);
         guideline.setStartY(yStart);
         guideline.setEndY(yEnd);
+
+      // inside attemptAddGuideline(...)
+      Rotate rotate = new Rotate(rotateValue); //FIXME put in rotateValue
+      rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
+      rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
+      guideline.getTransforms().add(rotate);
+
+
     }
 
     // Update the guidelines if the pane is resized
