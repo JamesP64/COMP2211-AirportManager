@@ -1,5 +1,6 @@
 package com.softwarecoursework.Utils;
 
+import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
@@ -149,6 +150,11 @@ public class ImportExportUtils {
         }
     }
 
+    // Add functionality to this
+    public static void importEverything(File xmlFile, List<Obstacle> obstacles, List<Runway> runways, List<Airport> airports) {
+        // DO somthing
+    }
+
     
     //Parses an Obstacle from XML element
      
@@ -216,6 +222,11 @@ public class ImportExportUtils {
         String fileName = "runways_export_" + System.currentTimeMillis() + ".xml";
         File outputFile = new File(exportDirectory + File.separator + fileName);
         exportObstaclesAndRunways(outputFile, new ArrayList<>(), runways);
+    }
+
+    // Add functionality to this
+    public static void exportAirports(List<Airport> airpots) {
+        // do something...
     }
 
     public static void exportObstacles(List<Obstacle> obstacles) {

@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
@@ -11,9 +12,8 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-<?import javafx.scene.control.TextField?>
 
-<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.AirportConfigController">
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.Settings.AirportConfigController">
     <!-- Title -->
     <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Airport Configuration Settings" textAlignment="CENTER">
         <font>
@@ -29,8 +29,8 @@
                     <Font size="20.0" />
                 </font>
             </Text>
-            <Button fx:id="findFileButton" mnemonicParsing="false" prefHeight="70.0" prefWidth="320.0" text="Find File" onAction="#handleFindFile" />
-            <TextField fx:id="importFilePathField" promptText="No file selected" editable="false" />
+            <Button fx:id="findFileButton" mnemonicParsing="false" onAction="#handleFindFile" prefHeight="70.0" prefWidth="320.0" text="Find File" />
+            <TextField fx:id="importFilePathField" editable="false" promptText="No file selected" />
         </VBox>
 
 
@@ -40,35 +40,28 @@
                     <Font size="20.0" />
                 </font>
             </Text>
-            <Button fx:id="setExportButton" mnemonicParsing="false" prefHeight="57.0" prefWidth="320.0" text="Set Export location" onAction="#handleSetExport" />
-            <TextField fx:id="exportDirPathField" promptText="No directory selected" editable="false" />
-            <Button fx:id="exportButton" mnemonicParsing="false" prefHeight="57.0" prefWidth="320.0" text="Export Data" onAction="#handleExport" />
+            <Button fx:id="setExportButton" mnemonicParsing="false" onAction="#handleSetExport" prefHeight="57.0" prefWidth="320.0" text="Set Export location" />
+            <TextField fx:id="exportDirPathField" editable="false" promptText="No directory selected" />
+            <Button fx:id="exportButton" mnemonicParsing="false" onAction="#handleExport" prefHeight="57.0" prefWidth="320.0" text="Export Data" />
         </VBox>
     </HBox>
 
     <!-- Table -->
-    <TableView fx:id="airportTV" prefHeight="1300.0" prefWidth="969.0">
+    <TableView fx:id="runwayTV" prefHeight="1300.0" prefWidth="969.0">
         <columns>
-            <TableColumn fx:id="airportTC" text="Airport" />
-            <TableColumn fx:id="runwayNameTC" text="Runway Name" />
-            <TableColumn fx:id="runwayNoTC" text="Runway Number" />
-            <TableColumn fx:id="runwayLetterTC" text="Runway Letter" />
-            <TableColumn fx:id="toraTC" text="TORA (m)" />
-            <TableColumn fx:id="todaTC" text="TODA (m)" />
-            <TableColumn fx:id="asdaTC" text="ASDA (m)" />
-            <TableColumn fx:id="ldaTC" text="LDA (m)" />
-            <TableColumn fx:id="displacedThreshTC" text="Displaced Threshold (m)" />
-            <TableColumn fx:id="stopwayTC" text="Stopway (m)" />
-            <TableColumn fx:id="clearwayTC" text="Clearway (m)" />
+            <TableColumn fx:id="airportTC" text="Airport Name" />
+         <TableColumn fx:id="cityTC" text="City" />
+         <TableColumn fx:id="latitudeTC" text="Latitude" />
+         <TableColumn fx:id="longitudeTC" text="Longitude" />
         </columns>
     </TableView>
    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
       <children>
-           <Button alignment="CENTER" mnemonicParsing="false" onAction="#addRunwayButtonClicked" prefHeight="60.0" prefWidth="500.0" text="Add Runway" />
+           <Button alignment="CENTER" mnemonicParsing="false" onAction="#addAirportButtonClicked" prefHeight="60.0" prefWidth="500.0" text="Add Airport" />
          <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-         <Button mnemonicParsing="false" onAction="#editRunwayButtonClicked" prefHeight="60.0" prefWidth="450.0" text="Edit Runway" HBox.hgrow="ALWAYS" />
+         <Button mnemonicParsing="false" onAction="#editAirportButtonClicked" prefHeight="60.0" prefWidth="450.0" text="Edit Airport" HBox.hgrow="ALWAYS" />
          <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-         <Button mnemonicParsing="false" onAction="#deleteRunwayButtonClicked" prefHeight="60.0" prefWidth="450.0" text="Delete Runway" HBox.hgrow="ALWAYS" />
+         <Button mnemonicParsing="false" onAction="#deleteAirportButtonClicked" prefHeight="60.0" prefWidth="450.0" text="Delete Airport" HBox.hgrow="ALWAYS" />
       </children>
    </HBox>
 

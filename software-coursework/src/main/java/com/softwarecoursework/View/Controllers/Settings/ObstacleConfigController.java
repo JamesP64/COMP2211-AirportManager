@@ -1,4 +1,4 @@
-package com.softwarecoursework.View.Controllers;
+package com.softwarecoursework.View.Controllers.Settings;
 
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;

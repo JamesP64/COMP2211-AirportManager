@@ -1,48 +1,17 @@
-package com.softwarecoursework.View.Controllers;
+package com.softwarecoursework.View.Controllers.Settings;
 
-import com.softwarecoursework.InputForm;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Runway;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
 
-public class AddRunwayController extends InputForm {
+public class EditRunwayController extends AddRunwayController {
 
-    // The text field for the airport that the runway is in
-    @FXML
-    protected TextField airportNameField;
-
-    // The text field for the number associated with the heading direction of each runway
-    @FXML
-    protected TextField numField1, numField2;
-
-    // The text field for the letter used to distinguish between parallel runways
-    @FXML
-    protected TextField letField1, letField2;
-
-    // The text field for the TORA of each runway
-    @FXML
-    protected TextField toraField1, toraField2;
-
-    // The text field for the TODA of each runway
-    @FXML
-    protected TextField todaField1, todaField2;
-
-    // The text field for the ASDA of each runway
-    @FXML
-    protected TextField asdaField1, asdaField2;
-
-    // The text field for the LDA of each runway
-    @FXML
-    protected TextField ldaField1, ldaField2;
-
-    protected AirportConfigController airportConfigController;
-
+    private Runway runway;
 
     @FXML
-    void addButtonClicked(ActionEvent event) {
-
+    void confirmButtonClicked(ActionEvent event) {
+        System.out.println("Confirm Button Pressed");
 
         String airportName = airportNameField.getText();
         String numText1 = numField1.getText();
@@ -57,7 +26,6 @@ public class AddRunwayController extends InputForm {
         String asdaText2 = asdaField2.getText();
         String ldaText1 = ldaField1.getText();
         String ldaText2 = ldaField2.getText();
-
 
         // Check if airport has a valid name
         if (airportName.trim().isEmpty()) {
@@ -82,38 +50,38 @@ public class AddRunwayController extends InputForm {
         try {
             DirectedRunway runway1 = new DirectedRunway(airportName, num1, letText1, tora1, toda1, asda1, lda1);
             DirectedRunway runway2 = new DirectedRunway(airportName, num2, letText2, tora2, toda2, asda2, lda2);
-            runway1.setOtherRunway(runway2);
-            runway2.setOtherRunway(runway1);
-            Runway runway = new Runway(runway1, runway2);
-            airportConfigController.addRunway(runway);
+            Runway newRunway = new Runway(runway1, runway2);
+            runwayConfigController.editRunway(runway, newRunway);
             System.out.println("---ADDED---");
             System.out.println("airportName: " + runway1.getAirportName());
             System.out.println("Runway 1: " + "\n" + "Runway Number: " + runway1.getRunwayNum() + "\n" + "Runway Letter: " + runway1.getRunwayLet() + "\n" + "TORA: " + runway1.getTORA() + "\n" + "TODA: " + runway1.getTODA() + "\n" + "ASDA: " + runway1.getASDA() + "\n" + "LDA: " + runway1.getLDA() + "\n" + "Displaced Threshold: " + runway1.getDisplacedThreshold() + "\n" + "Stopway: " + runway1.getStopway() + "\n" + "Clearway: " + runway1.getClearway());
             System.out.println("Runway 2: " + "\n" + "Runway Number: " + runway2.getRunwayNum() + "\n" + "Runway Letter: " + runway2.getRunwayLet() + "\n" + "TORA: " + runway2.getTORA() + "\n" + "TODA: " + runway2.getTODA() + "\n" + "ASDA: " + runway2.getASDA() + "\n" + "LDA: " + runway2.getLDA() + "\n" + "Displaced Threshold: " + runway2.getDisplacedThreshold() + "\n" + "Stopway: " + runway2.getStopway() + "\n" + "Clearway: " + runway2.getClearway());
             closeWindow(event); //Close window when there's a successful runway added
         } catch (Exception e) {
-            showAlert(e.getMessage());
             System.err.println(e.getMessage());
+            showAlert(e.getMessage());
         }
+
     }
 
-    public void setAiportConfigController(AirportConfigController airportConfigController) {
-        this.airportConfigController = airportConfigController;
+    // Set the text entries for the runway to edit
+    public void setRunwayToEdit(Runway runway) {
+        this.runway = runway;
+        DirectedRunway runway1 = runway.getLeftRunway();
+        DirectedRunway runway2 = runway.getRightRunway();
+        airportNameField.setText(runway1.getAirportName());
+        numField1.setText(String.valueOf(runway1.getRunwayNum()));
+        numField2.setText(String.valueOf(runway2.getRunwayNum()));
+        letField1.setText(runway1.getRunwayLet());
+        letField2.setText(runway2.getRunwayLet());
+        toraField1.setText(String.valueOf(runway1.getTORA()));
+        toraField2.setText(String.valueOf(runway2.getTORA()));
+        todaField1.setText(String.valueOf(runway1.getTODA()));
+        todaField2.setText(String.valueOf(runway2.getTODA()));
+        asdaField1.setText(String.valueOf(runway1.getASDA()));
+        asdaField2.setText(String.valueOf(runway2.getASDA()));
+        ldaField1.setText(String.valueOf(runway1.getLDA()));
+        ldaField2.setText(String.valueOf(runway2.getLDA()));
     }
-
-    @FXML
-    void cancelButtonClicked(ActionEvent event) {
-        closeWindow(event);
-    }
-
-    // Returns true if the text is an integer from 1 to 36
-    protected boolean isDirNum(String str) {
-        try {
-            int val = Integer.parseInt(str);
-            return val >= 1 && val <= 36;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
-
 }
+

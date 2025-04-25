@@ -1,4 +1,4 @@
-package com.softwarecoursework.View.Controllers;
+package com.softwarecoursework.View.Controllers.Settings;
 
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
@@ -30,14 +30,14 @@ import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-public class AirportConfigController implements Initializable {
+public class RunwayConfigController implements Initializable {
 
 
     // Flatten the data
     ObservableList<DirectedRunway> flattenedData = FXCollections.observableArrayList();
     //For the Table
     @FXML
-    private TableView<DirectedRunway> airportTV;
+    private TableView<DirectedRunway> runwayTV;
     @FXML
     private TableColumn<DirectedRunway, String> airportTC;
     @FXML
@@ -198,7 +198,7 @@ public class AirportConfigController implements Initializable {
     void deleteRunwayButtonClicked(ActionEvent event) {
         System.out.println("delete runway button clicked");
 
-        DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+        DirectedRunway runway1 = runwayTV.getSelectionModel().getSelectedItem();
 
         // Check this directed runway is valid
         if (runway1 == null) {
@@ -221,7 +221,7 @@ public class AirportConfigController implements Initializable {
     void editRunwayButtonClicked(ActionEvent event) {
         System.out.println("edit runway button clicked");
 
-        DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+        DirectedRunway runway1 = runwayTV.getSelectionModel().getSelectedItem();
 
         // Check this directed runway is valid
         if (runway1 == null) {
@@ -302,7 +302,7 @@ public class AirportConfigController implements Initializable {
         }
 
         // Force set table data source
-        airportTV.setItems(flattenedData);
+        runwayTV.setItems(flattenedData);
     }
 
     public void addRunway(Runway runway) throws IOException {
@@ -314,7 +314,7 @@ public class AirportConfigController implements Initializable {
         DirectedRunway right = runway.getRightRunway();
         flattenedData.add(right);
         // display runways
-        airportTV.setItems(flattenedData);
+        runwayTV.setItems(flattenedData);
 
     }
 
@@ -322,7 +322,7 @@ public class AirportConfigController implements Initializable {
         runwayLst.removeRunwaywithDirected(runway1);
         flattenedData.remove(runway1);
         flattenedData.remove(runway2);
-        airportTV.setItems(flattenedData);
+        runwayTV.setItems(flattenedData);
     }
 
     // Edit the runway with new values
@@ -349,7 +349,7 @@ public class AirportConfigController implements Initializable {
                 dr.changeVals(newRunway.getRightRunway());
             }
         }
-        airportTV.refresh();
+        runwayTV.refresh();
     }
 
     // Shows an alert message if there is an error
@@ -389,7 +389,7 @@ public class AirportConfigController implements Initializable {
                 }
                 // Force refresh the table
                 loadRunwayData();
-                airportTV.refresh(); // Explicitly refresh the table view
+                runwayTV.refresh(); // Explicitly refresh the table view
 
                 showSuccessAlert("Successfully imported " + importedRunways.size() + " runway records!");
             } catch (Exception e) {
@@ -398,7 +398,7 @@ public class AirportConfigController implements Initializable {
                 runwayLst.getRunways().clear();
                 runwayLst.getRunways().setAll(oldList);
                 loadRunwayData();
-                airportTV.refresh();
+                runwayTV.refresh();
             }
         }
     }

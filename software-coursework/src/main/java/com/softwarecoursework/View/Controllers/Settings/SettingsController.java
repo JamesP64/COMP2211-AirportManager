@@ -1,7 +1,8 @@
-package com.softwarecoursework.View.Controllers;
+package com.softwarecoursework.View.Controllers.Settings;
 
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.View.Controllers.TopViewController;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -77,10 +78,34 @@ public class SettingsController {
         }
     }
 
+    // Runway settings button is clicked so open up runway settings
+    @FXML
+    void runwaySettingButtonClicked(ActionEvent event) {
+        System.out.println("runwaySettingButtonClicked");
+
+        // Try load the runway settings scene
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/runwayConfig.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Parent root = loader.load();
+
+            stage.setTitle("Runway Management System - Runway Configuration");
+            Scene scene = new Scene(root, 1100, 700);
+
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
+            stage.show();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
     // Airport settings button is clicked so open up airport settings
     @FXML
     void airportSettingButtonClicked(ActionEvent event) {
-        System.out.println("airportSettingButtonClicked");
+        System.out.println("airportSettingsButtonClicked");
 
         // Try load the airport settings scene
         try {
@@ -103,7 +128,7 @@ public class SettingsController {
 
     // Obstacle settings button is clicked so open up obstacle settings
     @FXML
-    void obstacleSettingsButtonClicked(ActionEvent event) {
+    void obstacleSettingButtonClicked(ActionEvent event) {
         System.out.println("obstacleSettingsButtonClicked");
 
         // Try load the obstacle settings scene
