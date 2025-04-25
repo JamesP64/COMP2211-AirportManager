@@ -12,6 +12,7 @@ public class ObstacleList {
 
     private static ObstacleList instance;
     private final ObservableList<Obstacle> obstacleList;
+    private static final RunwayList runwayList = RunwayList.getInstance();
 
     //If instantiated with a predefined list of obstacles
     public ObstacleList(List<Obstacle> obstacleList) {
@@ -22,10 +23,10 @@ public class ObstacleList {
         if (instance == null) {
             try {
                 instance = new ObstacleList(new ArrayList<>(List.of(
-                        new Obstacle("o1", 12, -50, 3646, 0, null),
-                        new Obstacle("o2", 25, 500, 2853, -20, null),
-                        new Obstacle("o3", 15, 3203, 150, 60, null),
-                        new Obstacle("o4", 20, 3546, 50, 20, null))));
+                        new Obstacle("o1", 12, -50, 3646, 0, runwayList.getRunway("Heathrow 9L / 27R")),
+                        new Obstacle("o2", 25, 500, 2853, -20, runwayList.getRunway("Heathrow 9R / 27L")),
+                        new Obstacle("o3", 15, 3203, 150, 60, runwayList.getRunway("Heathrow 9R / 27L")),
+                        new Obstacle("o4", 20, 3546, 50, 20, runwayList.getRunway("Heathrow 9L / 27R")))));
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
