@@ -1,5 +1,6 @@
 package com.softwarecoursework.View.Controllers.Settings;
 
+import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.View.Controllers.TopViewController;
@@ -26,7 +27,7 @@ public class SettingsController {
     // To remember what is in the dropdowns
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
     // 1 == pdf, 2 == docx
     private static int format = 1;
@@ -167,7 +168,7 @@ public class SettingsController {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
     }
 

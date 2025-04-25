@@ -18,6 +18,17 @@ public class Airport {
         this.longitude = longitude;
     }
 
+    // Change the values of an airport if edited
+    public void changeVals(Airport airport) {
+        if (airport == null) {
+            throw new NullPointerException("Airport is null");
+        }
+        this.name = airport.getName();
+        this.city = airport.getCity();
+        this.latitude = airport.getLatitude();
+        this.longitude = airport.getLongitude();
+    }
+
     // Get the name of the airport
     public String getName() { return name; }
 

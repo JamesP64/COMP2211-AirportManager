@@ -1,12 +1,7 @@
 package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.GeneratePNG;
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.ObstacleList;
-import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.Model.RunwayCalculator;
-import com.softwarecoursework.Model.RunwayList;
+import com.softwarecoursework.Model.*;
 import com.softwarecoursework.View.Controllers.Settings.SettingsController;
 import com.softwarecoursework.View.Overlay.CalculationOverlay;
 import com.softwarecoursework.View.TopView;
@@ -49,6 +44,7 @@ public class TopViewController implements Initializable {
 
     private final ObstacleList obstacleList = ObstacleList.getInstance();
     private final RunwayList runwayList = RunwayList.getInstance();
+    private final AirportList airportList = AirportList.getInstance();
 
     //Parameter Dropdown
     @FXML
@@ -118,7 +114,7 @@ public class TopViewController implements Initializable {
     private RunwayCalculator calculator = RunwayCalculator.getInstance();
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
     @FXML
     private HBox topHBox;
@@ -241,7 +237,7 @@ public class TopViewController implements Initializable {
         originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
         for (Runway runway : runwayList.getRunways()) {
-            if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
+            if (runway.getLeftRunway().getAirport().equals(selectedAirport)) {
                 originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
             }
         }
@@ -252,7 +248,7 @@ public class TopViewController implements Initializable {
         recalcValuesTable.getItems().clear(); // Clear the table before adding new items
 
         for (Runway runway : runwayList.getRunways()) {
-            if (runway.getLeftRunway().getAirportName().equals(selectedAirport)) {
+            if (runway.getLeftRunway().getAirport().equals(selectedAirport)) {
                 recalcValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
             }
         }
@@ -261,11 +257,11 @@ public class TopViewController implements Initializable {
     //--------------------------------------------------------------------------------------------------------------
     //Dropdowns
 
-    private void loadAirportRunwaysDropdown(String airport) {
+    private void loadAirportRunwaysDropdown(Airport airport) {
         runwayDropdown.getItems().clear();
 
         for (Runway runway : runwayList.getRunways()) {
-            if (runway.getLeftRunway().getAirportName().equals(airport)) {
+            if (runway.getLeftRunway().getAirport().equals(airport)) {
                 createRunwayMenuItems(runway);
             }
         }
@@ -359,7 +355,7 @@ public class TopViewController implements Initializable {
     private void loadAirportDropdown() {
         System.out.println(selectedAirport);
         if (selectedAirport != null) {
-            airportDropdown.setText(selectedAirport);
+            airportDropdown.setText(selectedAirport.getName());
         }
         MenuItem selectItem = new MenuItem("None");
         selectItem.setOnAction(event -> {
@@ -371,11 +367,11 @@ public class TopViewController implements Initializable {
         });
         airportDropdown.getItems().add(selectItem);
 
-        for (String airport : runwayList.getAirportList()) {
-            MenuItem airportDropdownItem = new MenuItem(airport);
+        for (Airport airport : airportList.getAirports()) {
+            MenuItem airportDropdownItem = new MenuItem(airport.getName());
             airportDropdownItem.setOnAction(event -> {
                 System.out.println("Airport selected: " + airport);
-                airportDropdown.setText(airport);
+                airportDropdown.setText(airport.getName());
                 setSelectedAirport(airport);
                 loadAirportRunwaysDropdown(airport);
                 setupOriginalValuesTableAirport();
@@ -604,7 +600,7 @@ public class TopViewController implements Initializable {
             String choice = result.get();
 
             if ("PDF".equals(choice)) {
-                ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
+                ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport.getName(), isObstacle);
             } else if ("PNG".equals(choice)) {
                 GeneratePNG.generatePNG(selectedView);
             }
@@ -635,17 +631,17 @@ public class TopViewController implements Initializable {
     // Setters
 
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
-        if (airportDropdown != null) {
-            airportDropdown.setText(_airport);
+        if (airportDropdown != null && _airport != null) {
+            airportDropdown.setText(_airport.getName());
         }
     }
 
     public void setSelectedRunway(Runway _runway) {
         this.selectedRunway = _runway;
         if (runwayDropdown != null && _runway != null) {
-            runwayDropdown.setText(_runway.getLeftRunway().getAirportName() + " " + _runway.getLeftRunway().getRunwayName());
+            runwayDropdown.setText(_runway.getLeftRunway().getAirport().getName() + " " + _runway.getLeftRunway().getRunwayName());
         }
     }
 

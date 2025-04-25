@@ -93,7 +93,7 @@ public class ImportExportUtils {
     private static Element createDirectedRunwayElement(Document doc, DirectedRunway dr, String tagName) {
         Element elem = doc.createElement(tagName);
 
-        createTextElement(doc, elem, "airportName", dr.getAirportName());
+        createTextElement(doc, elem, "airportName", dr.getAirport().getName());
         createTextElement(doc, elem, "runwayNum", String.valueOf(dr.getRunwayNum()));
         createTextElement(doc, elem, "runwayLet", dr.getRunwayLet());
         createTextElement(doc, elem, "TORA", String.valueOf(dr.getTORA()));
@@ -197,7 +197,7 @@ public class ImportExportUtils {
         int asda = Integer.parseInt(getTextContent(elem, "ASDA"));
         int lda = Integer.parseInt(getTextContent(elem, "LDA"));
         
-        return new DirectedRunway(airportName,num, let, tora, toda, asda, lda);
+        return new DirectedRunway(null,num, let, tora, toda, asda, lda);
     }
 
     

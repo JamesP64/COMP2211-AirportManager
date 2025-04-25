@@ -47,7 +47,7 @@
     </HBox>
 
     <!-- Table -->
-    <TableView fx:id="runwayTV" prefHeight="1300.0" prefWidth="969.0">
+    <TableView fx:id="airportTV" prefHeight="1300.0" prefWidth="969.0">
         <columns>
             <TableColumn fx:id="airportTC" text="Airport Name" />
          <TableColumn fx:id="cityTC" text="City" />

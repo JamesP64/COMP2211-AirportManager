@@ -4,6 +4,7 @@ com\softwarecoursework\View\SideView.class
 com\softwarecoursework\InputForm.class
 com\softwarecoursework\View\Controllers\Settings\AddObstacleController$2.class
 com\softwarecoursework\View\Controllers\Settings\AirportConfigController.class
+com\softwarecoursework\View\Controllers\Settings\AddRunwayController$1.class
 com\softwarecoursework\Model\RunwayList.class
 com\softwarecoursework\ReportPDF.class
 com\softwarecoursework\View\Controllers\Settings\EditRunwayController.class
@@ -14,6 +15,7 @@ com\softwarecoursework\View\Controllers\Settings\ObstacleConfigController.class
 com\softwarecoursework\Model\DirectedRunway.class
 com\softwarecoursework\View\Overlay\Arrow.class
 com\softwarecoursework\View\TopView.class
+com\softwarecoursework\View\Controllers\Settings\EditAirportController.class
 com\softwarecoursework\Authenticator.class
 com\softwarecoursework\View\Controllers\Settings\AddRunwayController.class
 com\softwarecoursework\View\Overlay\CalculationOverlay.class
@@ -24,6 +26,7 @@ com\softwarecoursework\View\Controllers\Settings\RunwayConfigController.class
 com\softwarecoursework\Model\ObstacleList.class
 com\softwarecoursework\View\Controllers\Settings\AddObstacleController.class
 com\softwarecoursework\View\Overlay\RunwayStrip.class
+com\softwarecoursework\View\Controllers\Settings\AddRunwayController$2.class
 com\softwarecoursework\Model\RunwayCalculator.class
 com\softwarecoursework\Utils\ImportExportUtils.class
 com\softwarecoursework\View1.class

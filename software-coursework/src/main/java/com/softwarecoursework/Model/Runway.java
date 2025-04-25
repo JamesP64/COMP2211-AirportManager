@@ -25,8 +25,8 @@ public class Runway {
         }
 
         name.bind(Bindings.createStringBinding(() ->
-                leftRunway.getAirportName() + " " + leftRunway.getRunwayName() + " / " + rightRunway.getRunwayName(),
-                leftRunway.airportNameProperty(),  // Assuming these property methods exist
+                leftRunway.getAirport().getName() + " " + leftRunway.getRunwayName() + " / " + rightRunway.getRunwayName(),
+                leftRunway.airportProperty(),  // Assuming these property methods exist
                 leftRunway.runwayNameProperty(),
                 rightRunway.runwayNameProperty()));
         this.leftRunway = leftRunway;
@@ -34,9 +34,9 @@ public class Runway {
     }
 
     public String getName() {
-        return name.get();
+        return (leftRunway.getAirport().getName() + " " + leftRunway.getRunwayName() + " / " + rightRunway.getRunwayName());
     }
-    public String getReverseName() { return (rightRunway.getAirportName() + " " + rightRunway.getRunwayName() + " / " + leftRunway.getRunwayName());}
+    public String getReverseName() { return (rightRunway.getAirport().getName() + " " + rightRunway.getRunwayName() + " / " + leftRunway.getRunwayName());}
 
     public void setName(String name) {
         this.name = new SimpleStringProperty(name);

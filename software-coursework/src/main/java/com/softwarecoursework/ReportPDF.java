@@ -2,18 +2,13 @@ package com.softwarecoursework;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Date;
 import java.util.List;
 import java.util.regex.Pattern;
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.BaseFont;
-import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.RunwayList;
 import javafx.scene.control.TableView;
 
 public class ReportPDF {
@@ -150,7 +145,7 @@ public class ReportPDF {
         //Populate table
         List<DirectedRunway> runwayList = originalValuesTable.getItems();
         for (DirectedRunway runway : runwayList) {
-            pdfTable.addCell(runway.getAirportName());
+            pdfTable.addCell(runway.getAirport().getName());
             pdfTable.addCell(runway.getRunwayName());
             pdfTable.addCell(String.valueOf(runway.getRunwayNum()));
             pdfTable.addCell(runway.getRunwayLet());
@@ -174,7 +169,7 @@ public class ReportPDF {
         //Populate table
         List<DirectedRunway> recalcRunwayList = recalcValuesTable.getItems();
         for (DirectedRunway runway : recalcRunwayList) {
-            recalcPDFTable.addCell(runway.getAirportName());
+            recalcPDFTable.addCell(runway.getAirport().getName());
             recalcPDFTable.addCell(runway.getRunwayName());
             recalcPDFTable.addCell(String.valueOf(runway.getRunwayNum()));
             recalcPDFTable.addCell(runway.getRunwayLet());

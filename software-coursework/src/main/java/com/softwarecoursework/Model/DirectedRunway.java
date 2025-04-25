@@ -8,7 +8,7 @@ import javafx.beans.property.StringProperty;
 // This class holds the information about a directed runway which makes up the two direction in a single physical runway
 public class DirectedRunway {
 
-    private StringProperty airportName;
+    private Airport airport;
     private StringProperty runwayName;
     private int runwayNum; // Number which indicates the degree of heading direction from north for the runway
     private String runwayLet; // A letter which indicates position in case of parallel runways
@@ -27,7 +27,7 @@ public class DirectedRunway {
     private DirectedRunway otherRunway; // The other directed runway from other heading direction
 
     // Constructor for the directed runway class
-    public DirectedRunway(String airportName, int runwayNum, String runwayLet, int tora, int toda,
+    public DirectedRunway(Airport airport, int runwayNum, String runwayLet, int tora, int toda,
                           int asda, int lda) throws Exception {
 
         //Error Messages for invalid inputs for Runway
@@ -54,7 +54,7 @@ public class DirectedRunway {
         }
 
         // Just set the values for now
-        this.airportName = new SimpleStringProperty(airportName);
+        this.airport = airport;
         this.runwayName = new SimpleStringProperty(runwayNum + runwayLet);
         this.runwayNum = runwayNum;
         this.runwayLet = runwayLet;
@@ -76,10 +76,8 @@ public class DirectedRunway {
     //--------------------------------------------------------------------------------------------------------------
     // Getters
 
-    //Get airport name
-    public String getAirportName() {
-        return airportName.get();
-    }
+    //Get airport
+    public Airport getAirport() { return airport; }
 
     //Get other runway
     public DirectedRunway getOtherRunway() {
@@ -202,9 +200,7 @@ public class DirectedRunway {
     //--------------------------------------------------------------------------------------------------------------
     // Properties
 
-    public StringProperty airportNameProperty() {
-        return airportName;
-    }
+    public StringProperty airportProperty() { return airport.airportNameProperty(); }
 
     public StringProperty runwayNameProperty() {
         return runwayName;
@@ -270,7 +266,7 @@ public class DirectedRunway {
         if (runway == null) {
             throw new NullPointerException("Runway can't be null");
         }
-        this.airportName.set(runway.getAirportName());
+        this.airport = runway.getAirport();
         runwayName = new SimpleStringProperty(runway.getRunwayName());
         this.runwayNum = runway.getRunwayNum();
         this.runwayLet = runway.getRunwayLet();

@@ -71,7 +71,7 @@ public class AirportConfigController implements Initializable {
     // To remember what is in the dropdowns
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
 
     @Override
@@ -157,70 +157,35 @@ public class AirportConfigController implements Initializable {
         }
     }
 
-    /*
     @FXML
-    void deleteRunwayButtonClicked(ActionEvent event) {
-        System.out.println("delete runway button clicked");
+    void deleteAirportButtonClicked(ActionEvent event) throws Exception {
+        System.out.println("delete airport button clicked");
 
-        DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+        Airport airport = airportTV.getSelectionModel().getSelectedItem();
 
-        // Check this directed runway is valid
-        if (runway1 == null) {
-            showAlert("Error: Please select a runway to delete!");
+        // Check this airport is valid
+        if (airport == null) {
+            showAlert("Error: Please select an airport to delete!");
             return;
         }
 
-        DirectedRunway runway2 = runway1.getOtherRunway();
-
-        // Check the other runway is valid
-        if (runway2 == null) {
-            showAlert("Error: Runway doesn't have other runway!");
-            return;
-        }
-
-        removeRunway(runway1,runway2);
+        removeAirport(airport);
     }
 
-     */
-
-    /*
     @FXML
-    void editRunwayButtonClicked(ActionEvent event) {
-        System.out.println("edit runway button clicked");
+    void editAirportButtonClicked(ActionEvent event) {
+        System.out.println("edit airport button clicked");
 
-        DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+        Airport airport = airportTV.getSelectionModel().getSelectedItem();
 
-        // Check this directed runway is valid
-        if (runway1 == null) {
-            showAlert("Error: Please select a runway to edit!");
+        // Check this airport is valid
+        if (airport == null) {
+            showAlert("Error: Please select an airport to edit!");
             return;
         }
-
-        DirectedRunway runway2 = runway1.getOtherRunway();
-
-        // Check the other runway is valid
-        if (runway2 == null) {
-            showAlert("Error: Runway doesn't have other runway!");
-            return;
-        }
-
-
 
         // Try edit it
         try {
-            Runway runway;
-
-            // Set runway correctly
-            if (runway1.getRunwayNum() < runway2.getRunwayNum())
-                runway = new Runway(runway1, runway2);
-            else
-                runway = new Runway(runway2, runway1);
-
-            // Check the physical runway is valid
-            if (runway == null) {
-                showAlert("Error: Runway attempt failed!");
-                return;
-            }
 
             // Check there is no window already open
             if (editRunwayStage != null && editRunwayStage.isShowing()) {
@@ -228,26 +193,24 @@ public class AirportConfigController implements Initializable {
                 return;
             }
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/editRunway.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/editAirport.fxml"));
             Parent root = loader.load();
-            var editRunwayControl = (EditRunwayController) loader.getController();
+            var editRunwayControl = (EditAirportController) loader.getController();
             editRunwayControl.setAiportConfigController(this);
-            editRunwayControl.setRunwayToEdit(runway);
+            editRunwayControl.setAirportToEdit(airport);
             editRunwayStage = new Stage();
-            editRunwayStage.setTitle("Edit Runway");
+            editRunwayStage.setTitle("Edit Airport");
             Scene scene = new Scene(root);
             editRunwayStage.setResizable(false);
             editRunwayStage.setScene(scene);
             editRunwayStage.show();
         } catch (Exception e) {
             showAlert(e.getMessage());
-            System.err.println("Error: " + e.getMessage() + "\n AirportConfigController.class editRunwayButtonClicked");
+            System.err.println("Error: " + e.getMessage() + "\n AirportConfigController.class editAirportButtonClicked");
         }
 
 
     }
-
-     */
 
 
     private void loadAirportData() {
@@ -256,8 +219,8 @@ public class AirportConfigController implements Initializable {
 
         for (Airport airport : airportList.getAirports()) {
 
-            // Check if airport isn't null
-            if (airport != null) {
+            // Check if airport is null
+            if (airport == null) {
                 showAlert("Error: Imported airport data is incomplete!");
                 return;
             }
@@ -279,41 +242,20 @@ public class AirportConfigController implements Initializable {
 
     }
 
-    /*
-    public void removeRunway(DirectedRunway runway1,DirectedRunway runway2) {
-        airportList.removeRunwaywithDirected(runway1);
-        flattenedData.remove(runway1);
-        flattenedData.remove(runway2);
+    // Remove an airport
+    public void removeAirport(Airport airport) throws Exception {
+        airportList.removeAirport(airport);
+        flattenedData.remove(airport);
         airportTV.setItems(flattenedData);
     }
 
-    // Edit the runway with new values
-    public void editRunway(Runway oldRunway, Runway newRunway) throws Exception{
-        System.out.println("Editing " + oldRunway.getName() + " to " + newRunway.getName());
-        Runway runway = airportList.getRunway(oldRunway.getName());
-        System.out.println(runway.getName());
-        for (Runway runwayElement : airportList.getRunways()) {
-            if (!(runwayElement.getName().equals(oldRunway.getName()) || runwayElement.getReverseName().equals(oldRunway.getName()))) {
-                if (runwayElement.getName().equals(newRunway.getName()) || runwayElement.getReverseName().equals(newRunway.getName())) {
-                    System.out.println(runwayElement.getName() + "  " + newRunway.getName());
-                    throw new IOException("Runway already exists: " + runwayElement.getName());
-                }
-            }
-        }
-        runway.setName(newRunway.getName());
-
-        // Update the existing DirectedRunway entries in-place
-        for (DirectedRunway dr : flattenedData) {
-            if (dr.equals(runway.getLeftRunway())) {
-                dr.changeVals(newRunway.getLeftRunway());  // Assuming changeVals exists
-            }
-            if (dr.equals(runway.getRightRunway())) {
-                dr.changeVals(newRunway.getRightRunway());
-            }
-        }
+    // Edit the airport with new values
+    public void editAirport(Airport oldAirport, Airport newAirport) throws Exception{
+        System.out.println("Editing " + oldAirport.getName() + " to " + newAirport.getName());
+        Airport airport = airportList.getAirport(oldAirport.getName());
+        airport.changeVals(newAirport);
         airportTV.refresh();
     }
-    */
 
     // Shows an alert message if there is an error
     protected void showAlert(String message) {
@@ -412,7 +354,7 @@ public class AirportConfigController implements Initializable {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
     }
 

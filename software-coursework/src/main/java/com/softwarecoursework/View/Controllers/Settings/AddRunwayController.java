@@ -1,17 +1,18 @@
 package com.softwarecoursework.View.Controllers.Settings;
 
 import com.softwarecoursework.InputForm;
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.Model.*;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 
 public class AddRunwayController extends InputForm {
 
     // The text field for the airport that the runway is in
     @FXML
-    protected TextField airportNameField;
+    protected ComboBox<Airport> airportComboBox;
 
     // The text field for the number associated with the heading direction of each runway
     @FXML
@@ -39,12 +40,41 @@ public class AddRunwayController extends InputForm {
 
     protected RunwayConfigController runwayConfigController;
 
+    private AirportList airportList = AirportList.getInstance();
+
+
+    // Initialise the combo box
+    @FXML
+    public void initialize() {
+
+        // Add all runways to the combo box
+        ObservableList<Airport> airports = airportList.getAirports();
+        airportComboBox.getItems().addAll(airports);
+
+        // Update the items in the dropdown to show the runway name rather than object id
+        airportComboBox.setCellFactory(param -> new javafx.scene.control.ListCell<>() {
+            @Override
+            protected void updateItem(Airport airport, boolean empty) {
+                super.updateItem(airport, empty);
+                setText((airport == null || empty) ? null : airport.getName());
+            }
+        });
+
+        // Update the item being displayed in the combo box to show the runway name rather than object id
+        airportComboBox.setButtonCell(new javafx.scene.control.ListCell<>() {
+            @Override
+            protected void updateItem(Airport airport, boolean empty) {
+                super.updateItem(airport, empty);
+                setText((airport == null || empty) ? null : airport.getName());
+            }
+        });
+    }
 
     @FXML
     void addButtonClicked(ActionEvent event) {
 
 
-        String airportName = airportNameField.getText();
+        Airport airport = airportComboBox.getSelectionModel().getSelectedItem();
         String numText1 = numField1.getText();
         String numText2 = numField2.getText();
         String letText1 = letField1.getText();
@@ -60,8 +90,8 @@ public class AddRunwayController extends InputForm {
 
 
         // Check if airport has a valid name
-        if (airportName.trim().isEmpty()) {
-            showAlert("Error: Airport name can't be empty!");
+        if (airport.getName().trim().isEmpty()) {
+            showAlert("Error: Airport can't be empty!");
             return;
         }
 
@@ -80,14 +110,14 @@ public class AddRunwayController extends InputForm {
         int lda2 = Integer.parseInt(ldaText2);
 
         try {
-            DirectedRunway runway1 = new DirectedRunway(airportName, num1, letText1, tora1, toda1, asda1, lda1);
-            DirectedRunway runway2 = new DirectedRunway(airportName, num2, letText2, tora2, toda2, asda2, lda2);
+            DirectedRunway runway1 = new DirectedRunway(airport, num1, letText1, tora1, toda1, asda1, lda1);
+            DirectedRunway runway2 = new DirectedRunway(airport, num2, letText2, tora2, toda2, asda2, lda2);
             runway1.setOtherRunway(runway2);
             runway2.setOtherRunway(runway1);
             Runway runway = new Runway(runway1, runway2);
             runwayConfigController.addRunway(runway);
             System.out.println("---ADDED---");
-            System.out.println("airportName: " + runway1.getAirportName());
+            System.out.println("airportName: " + runway1.getAirport());
             System.out.println("Runway 1: " + "\n" + "Runway Number: " + runway1.getRunwayNum() + "\n" + "Runway Letter: " + runway1.getRunwayLet() + "\n" + "TORA: " + runway1.getTORA() + "\n" + "TODA: " + runway1.getTODA() + "\n" + "ASDA: " + runway1.getASDA() + "\n" + "LDA: " + runway1.getLDA() + "\n" + "Displaced Threshold: " + runway1.getDisplacedThreshold() + "\n" + "Stopway: " + runway1.getStopway() + "\n" + "Clearway: " + runway1.getClearway());
             System.out.println("Runway 2: " + "\n" + "Runway Number: " + runway2.getRunwayNum() + "\n" + "Runway Letter: " + runway2.getRunwayLet() + "\n" + "TORA: " + runway2.getTORA() + "\n" + "TODA: " + runway2.getTODA() + "\n" + "ASDA: " + runway2.getASDA() + "\n" + "LDA: " + runway2.getLDA() + "\n" + "Displaced Threshold: " + runway2.getDisplacedThreshold() + "\n" + "Stopway: " + runway2.getStopway() + "\n" + "Clearway: " + runway2.getClearway());
             closeWindow(event); //Close window when there's a successful runway added

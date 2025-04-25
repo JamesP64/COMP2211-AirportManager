@@ -2,8 +2,6 @@ package com.softwarecoursework.Model;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.logging.Logger;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class DirectedRunwayTest {
@@ -232,7 +230,7 @@ class DirectedRunwayTest {
         dr.changeVals(dr1);
 
         System.out.println("Checking that values were correctly changed...\n");
-        assertEquals("Gatwick", dr.getAirportName());
+        assertEquals("Gatwick", dr.getAirport());
         assertEquals(27, dr.getRunwayNum());
         assertEquals("L", dr.getRunwayLet());
         assertEquals(3884, dr.getTORA());

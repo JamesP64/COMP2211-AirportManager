@@ -6,13 +6,13 @@ import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.Alert;
 
 // This class stores the runways into a List so that users are able to select different runways
 public class RunwayList {
 
     private static RunwayList instance;
     private final ObservableList<Runway> runwayList;
+    private static final AirportList airportList = AirportList.getInstance();
 
     public RunwayList(List<Runway> runwayList) {
         this.runwayList = FXCollections.observableArrayList(runwayList);
@@ -21,13 +21,13 @@ public class RunwayList {
     public static RunwayList getInstance() {
         if (instance == null) {
             try {
-                DirectedRunway runway1L = new DirectedRunway("Heathrow", 9, "L", 3902, 3902, 3902, 3595);
-                DirectedRunway runway1R = new DirectedRunway("Heathrow", 27, "R", 3884, 3962, 3884, 3884);
+                DirectedRunway runway1L = new DirectedRunway(airportList.getAirport("Heathrow"), 9, "L", 3902, 3902, 3902, 3595);
+                DirectedRunway runway1R = new DirectedRunway(airportList.getAirport("Heathrow"), 27, "R", 3884, 3962, 3884, 3884);
                 runway1L.setOtherRunway(runway1R);
                 runway1R.setOtherRunway(runway1L);
 
-                DirectedRunway runway2R = new DirectedRunway("Heathrow", 9, "R", 3660, 3660, 3660, 3353);
-                DirectedRunway runway2L = new DirectedRunway("Heathrow", 27, "L", 3660, 3660, 3660, 3660);
+                DirectedRunway runway2R = new DirectedRunway(airportList.getAirport("Heathrow"), 9, "R", 3660, 3660, 3660, 3353);
+                DirectedRunway runway2L = new DirectedRunway(airportList.getAirport("Heathrow"), 27, "L", 3660, 3660, 3660, 3660);
                 runway2R.setOtherRunway(runway2L);
                 runway2L.setOtherRunway(runway2R);
 
@@ -97,17 +97,6 @@ public class RunwayList {
         } else {
             throw new RuntimeException("Directed Runway not found with Airport Runway: " + dr.getRunwayName());
         }
-    }
-
-    public ArrayList<String> getAirportList() {
-        ArrayList<String> airportList = new ArrayList<>();
-        for (Runway runway : runwayList) {
-            String airportName = (runway.getLeftRunway().getAirportName());
-            if (!airportList.contains(airportName)) {
-                airportList.add(airportName);
-            }
-        }
-        return airportList;
     }
 
     public void clear() {

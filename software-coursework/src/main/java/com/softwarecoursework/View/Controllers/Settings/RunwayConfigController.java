@@ -1,9 +1,6 @@
 package com.softwarecoursework.View.Controllers.Settings;
 
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.Model.RunwayList;
+import com.softwarecoursework.Model.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -87,7 +84,7 @@ public class RunwayConfigController implements Initializable {
     // To remember what is in the dropdowns
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
 
     @Override
@@ -95,7 +92,7 @@ public class RunwayConfigController implements Initializable {
         System.out.println("Airport Configuration Settings Initialized");
 
         // Initialize the columns
-        airportTC.setCellValueFactory(cellData -> cellData.getValue().airportNameProperty());
+        airportTC.setCellValueFactory(cellData -> cellData.getValue().airportProperty());
         airportTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
 
         runwayNameTC.setCellValueFactory(cellData -> cellData.getValue().runwayNameProperty());
@@ -448,7 +445,7 @@ public class RunwayConfigController implements Initializable {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
     }
 

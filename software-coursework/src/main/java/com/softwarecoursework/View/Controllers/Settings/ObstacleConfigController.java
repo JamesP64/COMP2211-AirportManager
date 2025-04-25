@@ -1,5 +1,6 @@
 package com.softwarecoursework.View.Controllers.Settings;
 
+import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
 
@@ -81,7 +82,7 @@ public class ObstacleConfigController implements Initializable {
     // To remember what is in the dropdowns
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
 
     @Override
@@ -347,7 +348,7 @@ public class ObstacleConfigController implements Initializable {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
     }
 
