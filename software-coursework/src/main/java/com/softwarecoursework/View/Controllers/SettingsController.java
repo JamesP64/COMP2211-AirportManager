@@ -2,13 +2,16 @@ package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
+import java.net.URL;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -27,6 +30,8 @@ public class SettingsController {
     private Obstacle selectedObstacle;
     private String selectedAirport;
 
+    private static boolean rotateBool = true;
+
     // 1 == pdf, 2 == docx
     private static int format = 1;
 
@@ -43,6 +48,15 @@ public class SettingsController {
                 Bindings.concat("-fx-font-size: ", rootContainer.widthProperty().divide(45).asString(), ";")
         );
 
+        if (!rotateBool) {
+          String path = "/Images/togglableFalse.png";
+          URL imageUrl = getClass().getResource(path);
+          if (imageUrl == null) {
+            System.err.println("Could not load image: " + path);
+            return;
+          }
+          toggleImage.setImage(new Image(imageUrl.toExternalForm()));
+        }
         toggleImage.fitWidthProperty().bind(rootContainer.widthProperty().divide(5));
         toggleImage.fitHeightProperty().bind(rootContainer.heightProperty().divide(10));
     }
@@ -122,7 +136,27 @@ public class SettingsController {
             stage.show();
         } catch (Exception e) {
             System.err.println(e.getMessage());
+
         }
+    }
+
+
+  @FXML
+  void rotateToggleClicked(Event event) {
+    System.out.println("Toggle Clicked");
+    System.out.println(toggleImage.getImage().getUrl());
+    System.out.println(rotateBool);
+    String path = rotateBool
+        ? "/Images/togglableFalse.png"
+        : "/Images/togglableTrue.png";
+    rotateBool = !rotateBool;
+
+    URL imageUrl = getClass().getResource(path);
+    if (imageUrl == null) {
+      System.err.println("Could not load image: " + path);
+      return;
+    }
+    toggleImage.setImage(new Image(imageUrl.toExternalForm()));
     }
 
 //    @FXML
@@ -152,6 +186,10 @@ public class SettingsController {
 
     public void setSelectedObstacle(Obstacle _obstacle) {
         this.selectedObstacle = _obstacle;
+    }
+
+    public static boolean getRotateBool() {
+      return rotateBool;
     }
 
 }

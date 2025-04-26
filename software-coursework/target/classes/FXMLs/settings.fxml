@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <!-- Main VBox -->
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
-<VBox style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.SettingsController">
+
+<VBox fx:id="rootContainer" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #FFFFFF" stylesheets="/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.softwarecoursework.View.Controllers.SettingsController">
     <children>
         <!-- Title -->
         <Text fx:id="title" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Settings" textAlignment="CENTER">
@@ -22,14 +18,14 @@
         </Text>
 
         <!-- Airport Settings Button -->
-        <Button mnemonicParsing="false" onAction="#airportSettingButtonClicked" prefHeight="120.0" prefWidth="700.0" id="button" text="Airport Configuration Settings" textFill="WHITE">
+        <Button id="button" mnemonicParsing="false" onAction="#airportSettingButtonClicked" prefHeight="120.0" prefWidth="700.0" text="Airport Configuration Settings" textFill="WHITE">
             <font>
                 <Font name="Inter Regular" size="21.0" />
             </font>
         </Button>
 
         <!-- Obstacle Settings Button -->
-        <Button mnemonicParsing="false" onAction="#obstacleSettingsButtonClicked" prefHeight="120.0" prefWidth="700.0" id="button" text="Obstacle Configuration Settings" textFill="WHITE">
+        <Button id="button" mnemonicParsing="false" onAction="#obstacleSettingsButtonClicked" prefHeight="120.0" prefWidth="700.0" text="Obstacle Configuration Settings" textFill="WHITE">
             <font>
                 <Font name="Inter Regular" size="21.0" />
             </font>
@@ -54,14 +50,14 @@
         <HBox alignment="CENTER" spacing="20">
             <!-- Compass Text -->
             <VBox>
-                <Text styleClass="compass-title" fx:id="compassTitle" strokeType="OUTSIDE" strokeWidth="0.0" text="Compass Auto-Rotation">
+                <Text fx:id="compassTitle" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="compass-title" text="Compass Auto-Rotation">
                 </Text>
-                <Text styleClass="compass-subtitle" fx:id="compassDescription" layoutX="109.0" layoutY="338.0" strokeType="OUTSIDE" text="Automatically rotate the runway strip to match it’s compass heading" wrappingWidth="317.80963134765625">
+                <Text fx:id="compassDescription" layoutX="109.0" layoutY="338.0" strokeType="OUTSIDE" styleClass="compass-subtitle" text="Automatically rotate the runway strip to match it’s compass heading" wrappingWidth="317.80963134765625">
                 </Text>
             </VBox>
 
             <!-- Toggle -->
-            <ImageView fx:id="toggleImage" fitHeight="60.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="toggleImage" fitHeight="60.0" fitWidth="120.0" onMouseClicked="#rotateToggleClicked" pickOnBounds="true" preserveRatio="true">
                 <image>
                     <Image url="@../Images/togglableTrue.png" />
                 </image>
@@ -84,6 +80,6 @@
     </children>
 
     <padding>
-        <Insets left="20.0" right="20.0" bottom="10"/>
+        <Insets bottom="10" left="20.0" right="20.0" />
     </padding>
 </VBox>

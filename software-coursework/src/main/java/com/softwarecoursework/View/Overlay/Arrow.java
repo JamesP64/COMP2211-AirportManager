@@ -1,5 +1,6 @@
 package com.softwarecoursework.View.Overlay;
 
+import com.softwarecoursework.View.Controllers.SettingsController;
 import com.softwarecoursework.View.SideView;
 import javafx.scene.Group;
 import javafx.scene.layout.Pane;
@@ -80,8 +81,8 @@ public class Arrow extends Group {
         arrowHead.setFill(colour);
       Group arrowGroup = new Group(arrowLine, arrowHead,arrowLabel);
 
-      if (topView != null) {
-        Rotate rotate = new Rotate(rotateValue);
+      if (topView != null && SettingsController.getRotateBool()) {
+        Rotate rotate = new Rotate(rotateValue); //FIXME need to check toggleutton
         rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
         rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
         arrowGroup.getTransforms().add(rotate);

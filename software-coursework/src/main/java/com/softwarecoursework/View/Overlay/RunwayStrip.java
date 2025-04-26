@@ -116,13 +116,13 @@ public class RunwayStrip extends Pane {
         // Update text positions
         if (leftText != null && rightText != null) {
             // Position left text at the start of the first centreline
-            leftText.setLayoutX(startPos - 90); // 30 is offset to place it before the line
+            leftText.setLayoutX(startPos - 90); // 90 is offset to place it before the line
             leftText.setLayoutY((paneHeight / 2) + (leftText.getLayoutBounds().getWidth() / 2));
             leftText.rotateProperty().setValue(90);
 
             // Position right text at the end of the last centreline
             double lastLineEndX = startPos + availableLength;
-            rightText.setLayoutX(lastLineEndX + 70); // 10 is offset to place it after the line
+            rightText.setLayoutX(lastLineEndX + 70); // 70 is offset to place it after the line
             rightText.setLayoutY((paneHeight / 2) + (rightText.getLayoutBounds().getWidth() / 2));
             rightText.rotateProperty().setValue(270);
         }

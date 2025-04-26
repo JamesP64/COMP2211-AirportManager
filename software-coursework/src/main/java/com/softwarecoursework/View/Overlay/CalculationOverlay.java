@@ -5,6 +5,7 @@ import static java.lang.Math.abs;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.View.Controllers.SettingsController;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -196,11 +197,12 @@ public class CalculationOverlay {
         guideline.setEndY(yEnd);
 
       // inside attemptAddGuideline(...)
-      Rotate rotate = new Rotate(rotateValue); //FIXME put in rotateValue
-      rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
-      rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
-      guideline.getTransforms().add(rotate);
-
+      if (topView != null&& SettingsController.getRotateBool()) {
+        Rotate rotate = new Rotate(rotateValue); //FIXME put in rotateValue
+        rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
+        rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
+        guideline.getTransforms().add(rotate);
+      }
 
     }
 

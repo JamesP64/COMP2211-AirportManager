@@ -1,6 +1,7 @@
 package com.softwarecoursework.View;
 
 import com.softwarecoursework.Model.Runway;
+import com.softwarecoursework.View.Controllers.SettingsController;
 import com.softwarecoursework.View.Overlay.RunwayStrip;
 import javafx.application.Platform;
 import javafx.scene.Group;
@@ -84,20 +85,26 @@ public class TopView {
 
     Group runwayGroup = new Group(clearedArea, gradedArea, runwayStrip);
 
-
     pane.getChildren().addAll(runwayGroup);
 
     setLayout();
-    applyRotation(runwayGroup);
+    if (SettingsController.getRotateBool()) {
+      applyRotation(runwayGroup);
+    }
 
-    pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> {setLayout();applyRotation(runwayGroup);});
+    pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> {
+      setLayout();
+      if (SettingsController.getRotateBool()) {
+        applyRotation(runwayGroup);
+      }
+    });
   }
 
   private void applyRotation(Group runwayGroup) { //TODO rotation occurs here
     if (leftNo == -1 || rightNo == -1) {
       runwayGroup.setRotate(0);
     } else {
-      runwayGroup.setRotate((leftNo * 10) - 90 );
+      runwayGroup.setRotate((leftNo * 10) - 90);
     }
   }
 
