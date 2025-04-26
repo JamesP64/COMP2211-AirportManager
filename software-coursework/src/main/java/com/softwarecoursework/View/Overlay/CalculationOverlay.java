@@ -196,8 +196,7 @@ public class CalculationOverlay {
         guideline.setStartY(yStart);
         guideline.setEndY(yEnd);
 
-      // inside attemptAddGuideline(...)
-      if (topView != null&& SettingsController.getRotateBool()) {
+      if (topView != null && SettingsController.getRotateBool()) {
         Rotate rotate = new Rotate(rotateValue); //FIXME put in rotateValue
         rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
         rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
@@ -251,9 +250,18 @@ public class CalculationOverlay {
 
             visualObstacle.setFill(Color.RED);
 
+
+
             pane.getChildren().add(visualObstacle);
 
             setObstaclePosition();
+
+          if (topView != null && SettingsController.getRotateBool()) {
+            Rotate rotate = new Rotate(calcRotateValue(topView.getRunway().getLeftRunway()));
+            rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
+            rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
+            visualObstacle.getTransforms().add(rotate);
+          }
 
             pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> setObstaclePosition());
         }
@@ -298,6 +306,7 @@ public class CalculationOverlay {
             visualObstacle.setHeight(obstacleHeightPixels);
             visualObstacle.setX(xPosition);
             visualObstacle.setY(yPosition);
+
         }
 
         // For the side view
