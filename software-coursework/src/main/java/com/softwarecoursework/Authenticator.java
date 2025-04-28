@@ -57,7 +57,7 @@ public class Authenticator {
             MongoCollection<Document> collection = database.getCollection("users");
 
             // Check if username already exists
-            Document existingUser = collection.find(new Document("username", name)).first();
+            Document existingUser = collection.find(new Document("username", username)).first();
             if (existingUser != null) {
                 System.err.println("Username already exists.");
                 return false;
