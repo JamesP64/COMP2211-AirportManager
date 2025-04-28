@@ -49,7 +49,6 @@ public class EditRunwayController extends AddRunwayController {
         int lda2 = Integer.parseInt(ldaText2);
 
         try {
-            System.out.println("TESTEST");
             DirectedRunway runway1 = new DirectedRunway(airport, num1, letText1, tora1, toda1, asda1, lda1);
             DirectedRunway runway2 = new DirectedRunway(airport, num2, letText2, tora2, toda2, asda2, lda2);
             Runway newRunway = new Runway(runway1, runway2);
