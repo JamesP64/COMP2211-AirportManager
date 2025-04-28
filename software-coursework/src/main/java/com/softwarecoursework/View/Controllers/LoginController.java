@@ -48,16 +48,23 @@ public class LoginController
 
             topViewController = loader.getController();
 
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                Scene scene = stage.getScene();
+                scene.setRoot(root);
 
-            stage.setTitle("Runway Management System");
-            Scene scene = new Scene(root, 1100, 700);
-
-            stage.setScene(scene);
-            stage.setMinWidth(400);
-            stage.setMinHeight(300);
-            stage.setResizable(true);
-            stage.show();
+                stage.setTitle("Runway Management System");
+                stage.setScene(scene);
+                stage.setMinWidth(400);
+                stage.setMinHeight(300);
+                stage.setResizable(true);
+                stage.show();
+            }
+        } catch (SQLException e) {
+            Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+            errorAlert.setHeaderText("Database Error");
+            errorAlert.setContentText("An error occurred while accessing the database.");
+            errorAlert.showAndWait();
+            e.printStackTrace();
         }
     }
 

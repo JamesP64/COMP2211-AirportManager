@@ -11,8 +11,9 @@ import javafx.scene.control.Alert;
 // This class stores the runways into a List so that users are able to select different runways
 public class RunwayList {
 
-  private static RunwayList instance;
-  private final ObservableList<Runway> runwayList;
+    private static RunwayList instance;
+    private final ObservableList<Runway> runwayList;
+    private static final AirportList airportList = AirportList.getInstance();
 
   public RunwayList(List<Runway> runwayList) {
     this.runwayList = FXCollections.observableArrayList(runwayList);
@@ -26,10 +27,10 @@ public class RunwayList {
         runway1L.setOtherRunway(runway1R);
         runway1R.setOtherRunway(runway1L);
 
-        DirectedRunway runway2R = new DirectedRunway("Heathrow", 9, "R", 3660, 3660, 3660, 3353);
-        DirectedRunway runway2L = new DirectedRunway("Heathrow", 27, "L", 3660, 3660, 3660, 3660);
-        runway2R.setOtherRunway(runway2L);
-        runway2L.setOtherRunway(runway2R);
+                DirectedRunway runway2R = new DirectedRunway(airportList.getAirport("Heathrow"), 9, "R", 3660, 3660, 3660, 3353);
+                DirectedRunway runway2L = new DirectedRunway(airportList.getAirport("Heathrow"), 27, "L", 3660, 3660, 3660, 3660);
+                runway2R.setOtherRunway(runway2L);
+                runway2L.setOtherRunway(runway2R);
 
         DirectedRunway runway3R = new DirectedRunway("Gatwick", 4, "R", 3660, 3660, 3660, 3353);
         DirectedRunway runway3L = new DirectedRunway("Gatwick", 22, "L", 3660, 3660, 3660, 3660);

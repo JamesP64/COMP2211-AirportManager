@@ -1,8 +1,9 @@
-package com.softwarecoursework.View.Controllers;
+package com.softwarecoursework.View.Controllers.Settings;
 
+import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
-import java.net.URL;
+import com.softwarecoursework.View.Controllers.TopViewController;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
@@ -28,7 +29,7 @@ public class SettingsController {
     // To remember what is in the dropdowns
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
     private static boolean rotateBool = true;
 
@@ -69,7 +70,6 @@ public class SettingsController {
         // Try load the top view scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
             // To remember what is in the dropdowns
@@ -78,9 +78,36 @@ public class SettingsController {
             topViewController.setSelectedObstacle(selectedObstacle);
             topViewController.setSelectedRunway(selectedRunway);
 
-            stage.setTitle("Runway Management System");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System");
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
+            stage.show();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+    // Runway settings button is clicked so open up runway settings
+    @FXML
+    void runwaySettingButtonClicked(ActionEvent event) {
+        System.out.println("runwaySettingButtonClicked");
+
+        // Try load the runway settings scene
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/runwayConfig.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
+
+            stage.setTitle("Runway Management System - Runway Configuration");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -94,17 +121,18 @@ public class SettingsController {
     // Airport settings button is clicked so open up airport settings
     @FXML
     void airportSettingButtonClicked(ActionEvent event) {
-        System.out.println("airportSettingButtonClicked");
+        System.out.println("airportSettingsButtonClicked");
 
         // Try load the airport settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/airportConfig.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
-            stage.setTitle("Runway Management System - Airport Configuration");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Airport Configuration");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -117,18 +145,19 @@ public class SettingsController {
 
     // Obstacle settings button is clicked so open up obstacle settings
     @FXML
-    void obstacleSettingsButtonClicked(ActionEvent event) {
+    void obstacleSettingButtonClicked(ActionEvent event) {
         System.out.println("obstacleSettingsButtonClicked");
 
         // Try load the obstacle settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/obstacleConfig.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
-            stage.setTitle("Runway Management System - Obstacle Configuration");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Obstacle Configuration");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -176,7 +205,7 @@ public class SettingsController {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
     }
 

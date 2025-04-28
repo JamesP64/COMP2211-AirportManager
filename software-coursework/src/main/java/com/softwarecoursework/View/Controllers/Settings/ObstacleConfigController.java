@@ -1,5 +1,6 @@
-package com.softwarecoursework.View.Controllers;
+package com.softwarecoursework.View.Controllers.Settings;
 
+import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.ObstacleList;
 
@@ -81,7 +82,7 @@ public class ObstacleConfigController implements Initializable {
     // To remember what is in the dropdowns
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
 
     @Override
@@ -91,6 +92,7 @@ public class ObstacleConfigController implements Initializable {
         obstacleTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         // Initialize the columns
+        int numColumns = obstacleTable.getColumns().size();
 
         // Set the runway as the name rather than id
         runway.setCellValueFactory(data -> {
@@ -100,10 +102,19 @@ public class ObstacleConfigController implements Initializable {
 
         // Set the other values
         name.setCellValueFactory(new PropertyValueFactory<>("name"));
+        name.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
+
         height.setCellValueFactory(new PropertyValueFactory<>("height"));
+        height.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
+
         leftThresholdDist.setCellValueFactory(new PropertyValueFactory<>("leftThresholdDistance"));
+        leftThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
+
         rightThresholdDist.setCellValueFactory(new PropertyValueFactory<>("rightThresholdDistance"));
+        rightThresholdDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
+
         centrelineDist.setCellValueFactory(new PropertyValueFactory<>("centreLineDistance"));
+        centrelineDist.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         //UI Design
         title.styleProperty().bind(
@@ -113,8 +124,6 @@ public class ObstacleConfigController implements Initializable {
         backButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
         backButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
-        //addObstacleButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
-        //addObstacleButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
         loadObstacleData();
     }
@@ -126,7 +135,6 @@ public class ObstacleConfigController implements Initializable {
         // Try load the settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
             // To remember what is in the dropdowns
@@ -135,9 +143,11 @@ public class ObstacleConfigController implements Initializable {
             settingsController.setSelectedObstacle(selectedObstacle);
             settingsController.setSelectedRunway(selectedRunway);
 
-            stage.setTitle("Runway Management System - Settings");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Settings");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -347,7 +357,7 @@ public class ObstacleConfigController implements Initializable {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
     }
 

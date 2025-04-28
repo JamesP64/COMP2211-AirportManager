@@ -1,9 +1,6 @@
-package com.softwarecoursework.View.Controllers;
+package com.softwarecoursework.View.Controllers.Settings;
 
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.Model.RunwayList;
+import com.softwarecoursework.Model.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -30,14 +27,14 @@ import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-public class AirportConfigController implements Initializable {
+public class RunwayConfigController implements Initializable {
 
 
     // Flatten the data
     ObservableList<DirectedRunway> flattenedData = FXCollections.observableArrayList();
     //For the Table
     @FXML
-    private TableView<DirectedRunway> airportTV;
+    private TableView<DirectedRunway> runwayTV;
     @FXML
     private TableColumn<DirectedRunway, String> airportTC;
     @FXML
@@ -87,7 +84,7 @@ public class AirportConfigController implements Initializable {
     // To remember what is in the dropdowns
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
-    private String selectedAirport;
+    private Airport selectedAirport;
 
 
     @Override
@@ -95,39 +92,40 @@ public class AirportConfigController implements Initializable {
         System.out.println("Airport Configuration Settings Initialized");
 
         // Initialize the columns
-        airportTC.setCellValueFactory(cellData -> cellData.getValue().airportNameProperty());
-        airportTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        int numColumns = runwayTV.getColumns().size();
+
+        airportTC.setCellValueFactory(cellData -> cellData.getValue().airportProperty());
+        airportTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         runwayNameTC.setCellValueFactory(cellData -> cellData.getValue().runwayNameProperty());
-        runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         runwayNoTC.setCellValueFactory(cellData -> cellData.getValue().runwayNumProperty().asObject());
-        runwayNoTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        runwayNoTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         runwayLetterTC.setCellValueFactory(cellData -> cellData.getValue().runwayLetProperty());
-        runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        runwayLetterTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         toraTC.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asObject());
-        toraTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        toraTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         todaTC.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asObject());
-        todaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        todaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         asdaTC.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asObject());
-        asdaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        asdaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         ldaTC.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asObject());
-        ldaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        ldaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
-        displacedThreshTC.setCellValueFactory(
-                cellData -> cellData.getValue().displaceThreshProperty().asObject());
-        displacedThreshTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        displacedThreshTC.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asObject());
+        displacedThreshTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         stopwayTC.setCellValueFactory(cellData -> cellData.getValue().stopwayProperty().asObject());
-        stopwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        stopwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         clearwayTC.setCellValueFactory(cellData -> cellData.getValue().clearwayProperty().asObject());
-        clearwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        clearwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         //UI Design
         title.styleProperty().bind(
@@ -137,8 +135,6 @@ public class AirportConfigController implements Initializable {
         backButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
         backButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
-        //addRunwayButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
-        //addRunwayButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
         loadRunwayData();
     }
@@ -150,7 +146,6 @@ public class AirportConfigController implements Initializable {
         // Try load the settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
             // To remember what is in the dropdowns
@@ -159,9 +154,11 @@ public class AirportConfigController implements Initializable {
             settingsController.setSelectedObstacle(selectedObstacle);
             settingsController.setSelectedRunway(selectedRunway);
 
-            stage.setTitle("Runway Management System - Settings");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Settings");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -198,7 +195,7 @@ public class AirportConfigController implements Initializable {
     void deleteRunwayButtonClicked(ActionEvent event) {
         System.out.println("delete runway button clicked");
 
-        DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+        DirectedRunway runway1 = runwayTV.getSelectionModel().getSelectedItem();
 
         // Check this directed runway is valid
         if (runway1 == null) {
@@ -221,7 +218,7 @@ public class AirportConfigController implements Initializable {
     void editRunwayButtonClicked(ActionEvent event) {
         System.out.println("edit runway button clicked");
 
-        DirectedRunway runway1 = airportTV.getSelectionModel().getSelectedItem();
+        DirectedRunway runway1 = runwayTV.getSelectionModel().getSelectedItem();
 
         // Check this directed runway is valid
         if (runway1 == null) {
@@ -302,7 +299,7 @@ public class AirportConfigController implements Initializable {
         }
 
         // Force set table data source
-        airportTV.setItems(flattenedData);
+        runwayTV.setItems(flattenedData);
     }
 
     public void addRunway(Runway runway) throws IOException {
@@ -314,7 +311,7 @@ public class AirportConfigController implements Initializable {
         DirectedRunway right = runway.getRightRunway();
         flattenedData.add(right);
         // display runways
-        airportTV.setItems(flattenedData);
+        runwayTV.setItems(flattenedData);
 
     }
 
@@ -322,7 +319,7 @@ public class AirportConfigController implements Initializable {
         runwayLst.removeRunwayWithDirected(runway1);
         flattenedData.remove(runway1);
         flattenedData.remove(runway2);
-        airportTV.setItems(flattenedData);
+        runwayTV.setItems(flattenedData);
     }
 
     // Edit the runway with new values
@@ -349,7 +346,7 @@ public class AirportConfigController implements Initializable {
                 dr.changeVals(newRunway.getRightRunway());
             }
         }
-        airportTV.refresh();
+        runwayTV.refresh();
     }
 
     // Shows an alert message if there is an error
@@ -389,7 +386,7 @@ public class AirportConfigController implements Initializable {
                 }
                 // Force refresh the table
                 loadRunwayData();
-                airportTV.refresh(); // Explicitly refresh the table view
+                runwayTV.refresh(); // Explicitly refresh the table view
 
                 showSuccessAlert("Successfully imported " + importedRunways.size() + " runway records!");
             } catch (Exception e) {
@@ -398,7 +395,7 @@ public class AirportConfigController implements Initializable {
                 runwayLst.getRunways().clear();
                 runwayLst.getRunways().setAll(oldList);
                 loadRunwayData();
-                airportTV.refresh();
+                runwayTV.refresh();
             }
         }
     }
@@ -448,7 +445,7 @@ public class AirportConfigController implements Initializable {
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
-    public void setSelectedAirport(String _airport) {
+    public void setSelectedAirport(Airport _airport) {
         this.selectedAirport = _airport;
     }
 

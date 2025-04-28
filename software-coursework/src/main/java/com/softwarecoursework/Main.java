@@ -36,10 +36,10 @@ public class Main extends Application{
   public void start(Stage primaryStage) throws Exception {
 
       // Directed runways based on example calculations at heathrow
-      DirectedRunway R09 = new DirectedRunway("test",9, "R", 3660, 3660, 3660, 3353);
-      DirectedRunway L27 = new DirectedRunway("test",27, "L", 3660, 3660, 3660, 3660);
-      DirectedRunway L09 = new DirectedRunway("test",9, "L", 3902, 3902, 3902, 3595);
-      DirectedRunway R27 = new DirectedRunway("test",27, "R", 3884, 3962, 3884, 3884);
+      //DirectedRunway R09 = new DirectedRunway("test",9, "R", 3660, 3660, 3660, 3353);
+      //DirectedRunway L27 = new DirectedRunway("test",27, "L", 3660, 3660, 3660, 3660);
+      //DirectedRunway L09 = new DirectedRunway("test",9, "L", 3902, 3902, 3902, 3595);
+      //DirectedRunway R27 = new DirectedRunway("test",27, "R", 3884, 3962, 3884, 3884);
 
       /*
       // Scenario 1

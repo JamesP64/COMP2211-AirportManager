@@ -1,5 +1,6 @@
 package com.softwarecoursework.Utils;
 
+import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
@@ -92,7 +93,7 @@ public class ImportExportUtils {
     private static Element createDirectedRunwayElement(Document doc, DirectedRunway dr, String tagName) {
         Element elem = doc.createElement(tagName);
 
-        createTextElement(doc, elem, "airportName", dr.getAirportName());
+        createTextElement(doc, elem, "airportName", dr.getAirport().getName());
         createTextElement(doc, elem, "runwayNum", String.valueOf(dr.getRunwayNum()));
         createTextElement(doc, elem, "runwayLet", dr.getRunwayLet());
         createTextElement(doc, elem, "TORA", String.valueOf(dr.getTORA()));
@@ -149,6 +150,11 @@ public class ImportExportUtils {
         }
     }
 
+    // Add functionality to this
+    public static void importEverything(File xmlFile, List<Obstacle> obstacles, List<Runway> runways, List<Airport> airports) {
+        // DO somthing
+    }
+
     
     //Parses an Obstacle from XML element
      
@@ -191,7 +197,7 @@ public class ImportExportUtils {
         int asda = Integer.parseInt(getTextContent(elem, "ASDA"));
         int lda = Integer.parseInt(getTextContent(elem, "LDA"));
         
-        return new DirectedRunway(airportName,num, let, tora, toda, asda, lda);
+        return new DirectedRunway(null,num, let, tora, toda, asda, lda);
     }
 
     
@@ -216,6 +222,11 @@ public class ImportExportUtils {
         String fileName = "runways_export_" + System.currentTimeMillis() + ".xml";
         File outputFile = new File(exportDirectory + File.separator + fileName);
         exportObstaclesAndRunways(outputFile, new ArrayList<>(), runways);
+    }
+
+    // Add functionality to this
+    public static void exportAirports(List<Airport> airpots) {
+        // do something...
     }
 
     public static void exportObstacles(List<Obstacle> obstacles) {
