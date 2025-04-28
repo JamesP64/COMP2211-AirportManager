@@ -37,35 +37,27 @@ public class LoginController
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        try {
-            if (!authenticator.authenticate(username, password)) {
-                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
-                errorAlert.setHeaderText("Input not valid");
-                errorAlert.setContentText("Username or password is incorrect");
-                errorAlert.showAndWait();
-            } else {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
-                Parent root = loader.load();
-
-                topViewController = loader.getController();
-
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-                stage.setTitle("Runway Management System");
-                Scene scene = new Scene(root, 1100, 700);
-
-                stage.setScene(scene);
-                stage.setMinWidth(400);
-                stage.setMinHeight(300);
-                stage.setResizable(true);
-                stage.show();
-            }
-        } catch (SQLException e) {
+        if (!authenticator.authenticate(username, password)) {
             Alert errorAlert = new Alert(Alert.AlertType.ERROR);
-            errorAlert.setHeaderText("Database Error");
-            errorAlert.setContentText("An error occurred while accessing the database.");
+            errorAlert.setHeaderText("Input not valid");
+            errorAlert.setContentText("Username or password is incorrect");
             errorAlert.showAndWait();
-            e.printStackTrace();
+        } else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
+            Parent root = loader.load();
+
+            topViewController = loader.getController();
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            stage.setTitle("Runway Management System");
+            Scene scene = new Scene(root, 1100, 700);
+
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
+            stage.show();
         }
     }
 
@@ -126,31 +118,22 @@ public class LoginController
                 return;
             }
 
-            try {
-                boolean added = authenticator.addUser(username, password, "Viewer");
+            boolean added = authenticator.addUser(username, password, "Viewer");
 
-                if (added) {
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("User Added");
-                    alert.setHeaderText(null);
-                    alert.setContentText("User '" + username + "' added successfully.");
-                    alert.showAndWait();
-                } else {
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Error");
-                    alert.setHeaderText("User not added");
-                    alert.setContentText("Username already exists or an error occurred.");
-                    alert.showAndWait();
-                }
-
-            } catch (SQLException e) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Database Error");
-                alert.setHeaderText("Database Error");
-                alert.setContentText("An error occurred while accessing the database: " + e.getMessage());
+            if (added) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("User Added");
+                alert.setHeaderText(null);
+                alert.setContentText("User '" + username + "' added successfully.");
                 alert.showAndWait();
-                e.printStackTrace();
+            } else {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("User not added");
+                alert.setContentText("Username already exists or an error occurred.");
+                alert.showAndWait();
             }
+
         });
     }
 }

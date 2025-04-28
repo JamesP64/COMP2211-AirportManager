@@ -9,34 +9,37 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.nio.charset.StandardCharsets;
 import org.mindrot.jbcrypt.BCrypt;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.MongoCollection;
+import org.bson.Document;
 
 public class Authenticator {
 
-    private static final String URL = "jdbc:mysql://grp38db.c1oq84coih42.eu-north-1.rds.amazonaws.com:3306/authentication";
-    private static final String USER = "admin";
-    private static final String PASSWORD = "ef1bg.7464[;[;";
+    private static final String URL = "mongodb+srv://seg38:grp38pwd@cluster0.rrna06i.mongodb.net/sample_mflix?retryWrites=true&w=majority&appName=Cluster0";
 
-    public Boolean authenticate(String username, String password) throws SQLException {
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT password_hash FROM users WHERE username = ?")) {
+    public Boolean authenticate(String username, String password) {
+        try (MongoClient mongoClient = MongoClients.create(URL)) {
+            MongoDatabase database = mongoClient.getDatabase("sample_mflix");
+            MongoCollection<Document> collection = database.getCollection("users");
 
-            preparedStatement.setString(1, username);
-            ResultSet resultSet = preparedStatement.executeQuery();
+            Document user = collection.find(new Document("username", username)).first();
 
-            if (resultSet.next()) {
-                String storedHash = resultSet.getString("password_hash");
+            if (user != null) {
+                String storedHash = user.getString("password_hash");
                 return BCrypt.checkpw(password, storedHash);
             } else {
                 return false;
             }
-
-        } catch (SQLException e) {
+        } catch (Exception e) {
             System.err.println("Database error: " + e.getMessage());
-            throw e;
+            e.printStackTrace();
+            return false;
         }
     }
 
-    public boolean addUser(String username, String password, String userType) throws SQLException {
+    public boolean addUser(String username, String password, String userType) {
         // Validate username
         if (username == null || username.trim().length() < 8) {
             System.err.println("Username must be at least 8 characters long.");
@@ -49,29 +52,38 @@ public class Authenticator {
             return false;
         }
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement preparedStatement = connection.prepareStatement(
-                     "INSERT INTO users (username, password_hash, user_type) VALUES (?, ?, ?)")) {
+        try (MongoClient mongoClient = MongoClients.create(URL)) {
+            MongoDatabase database = mongoClient.getDatabase("sample_mflix");
+            MongoCollection<Document> collection = database.getCollection("users");
 
-            String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
-
-            preparedStatement.setString(1, username.trim()); // trimming to avoid leading/trailing spaces
-            preparedStatement.setString(2, hashedPassword);
-            preparedStatement.setString(3, userType);
-
-            int rowsAffected = preparedStatement.executeUpdate();
-            return rowsAffected > 0;
-
-        } catch (SQLException e) {
-            if (e.getErrorCode() == 1062) {
+            // Check if username already exists
+            Document existingUser = collection.find(new Document("username", username)).first();
+            if (existingUser != null) {
                 System.err.println("Username already exists.");
                 return false;
             }
 
+            // Hash the password
+            String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+
+            // Create the new user document
+            Document newUser = new Document()
+                    .append("username", username.trim())
+                    .append("password_hash", hashedPassword)
+                    .append("user_type", userType);
+
+            // Insert into collection
+            collection.insertOne(newUser);
+
+            return true;
+
+        } catch (Exception e) {
             System.err.println("Database error: " + e.getMessage());
-            throw e;
+            e.printStackTrace();
+            return false;
         }
     }
+
 
 
 }

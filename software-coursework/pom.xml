@@ -22,7 +22,12 @@
       <artifactId>javafx-controls</artifactId>
       <version>17</version>
     </dependency>
-    <dependency>
+      <dependency>
+          <groupId>org.mongodb</groupId>
+          <artifactId>mongodb-driver-sync</artifactId>
+          <version>4.11.1</version> <!-- Latest stable as of 2024 -->
+      </dependency>
+      <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-fxml</artifactId>
       <version>17</version>
