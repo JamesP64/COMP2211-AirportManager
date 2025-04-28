@@ -197,14 +197,28 @@ public class TopViewController implements Initializable {
     // Tables
 
     private void setupOriginalValuesTableInitial() {
-        colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
-                cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+
+        // Initialise the columns
+        int numColumns = originalValuesTable.getColumns().size();
+
+        colRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+        colRunwayDesignator.prefWidthProperty().bind(originalValuesTable.widthProperty().multiply(1.0/numColumns));
+
         colTORA.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asString());
+        colTORA.prefWidthProperty().bind(originalValuesTable.widthProperty().multiply(1.0/numColumns));
+
         colTODA.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asString());
+        colTODA.prefWidthProperty().bind(originalValuesTable.widthProperty().multiply(1.0/numColumns));
+
         colASDA.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asString());
+        colASDA.prefWidthProperty().bind(originalValuesTable.widthProperty().multiply(1.0/numColumns));
+
         colLDA.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asString());
-        colDisplacedThreshold.setCellValueFactory(
-                cellData -> cellData.getValue().displaceThreshProperty().asString());
+        colLDA.prefWidthProperty().bind(originalValuesTable.widthProperty().multiply(1.0/numColumns));
+
+        colDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
+        colDisplacedThreshold.prefWidthProperty().bind(originalValuesTable.widthProperty().multiply(1.0/numColumns));
+
         originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
         for (Runway runway : runwayList.getRunways()) {
@@ -217,14 +231,28 @@ public class TopViewController implements Initializable {
     }
 
     private void setupRecalculatedValuesTableInitial() {
-        rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(
-                cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+
+        // Initialise the columns
+        int numColumns = recalcValuesTable.getColumns().size();
+
+        rColRunwayDesignator.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRunwayNum() + cellData.getValue().getRunwayLet()));
+        rColRunwayDesignator.prefWidthProperty().bind(recalcValuesTable.widthProperty().multiply(1.0/numColumns));
+
         rColTORA.setCellValueFactory(cellData -> cellData.getValue().toraPropertyReduced().asString());
+        rColTORA.prefWidthProperty().bind(recalcValuesTable.widthProperty().multiply(1.0/numColumns));
+
         rColTODA.setCellValueFactory(cellData -> cellData.getValue().todaPropertyReduced().asString());
+        rColTODA.prefWidthProperty().bind(recalcValuesTable.widthProperty().multiply(1.0/numColumns));
+
         rColASDA.setCellValueFactory(cellData -> cellData.getValue().asdaPropertyReduced().asString());
+        rColASDA.prefWidthProperty().bind(recalcValuesTable.widthProperty().multiply(1.0/numColumns));
+
         rColLDA.setCellValueFactory(cellData -> cellData.getValue().ldaPropertyReduced().asString());
-        rColDisplacedThreshold.setCellValueFactory(
-                cellData -> cellData.getValue().displaceThreshProperty().asString());
+        rColLDA.prefWidthProperty().bind(recalcValuesTable.widthProperty().multiply(1.0/numColumns));
+
+        rColDisplacedThreshold.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asString());
+        rColDisplacedThreshold.prefWidthProperty().bind(recalcValuesTable.widthProperty().multiply(1.0/numColumns));
+
         recalcValuesTable.getItems().clear(); // Clear the table before adding new items
 
         colRunwayDesignator.setSortType(SortType.ASCENDING);
@@ -335,12 +363,6 @@ public class TopViewController implements Initializable {
             else System.out.println(runway + " and " + selectedRunway);
         }
 
-        /*
-        if (obstacleDropdown.getItems().size() == 1) {
-            obstacleDropdown.setText("None");
-        } else {
-            obstacleDropdown.setText("Select Obstacle");
-        }*/
     }
 
     private void loadAllRunwayDropdown() {
@@ -473,7 +495,6 @@ public class TopViewController implements Initializable {
         System.out.println("settingsButtonClicked");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
             // To remember what is in the dropdowns
@@ -482,9 +503,11 @@ public class TopViewController implements Initializable {
             settingsController.setSelectedObstacle(selectedObstacle);
             settingsController.setSelectedRunway(selectedRunway);
 
-            stage.setTitle("Runway Management System - Settings");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Settings");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);

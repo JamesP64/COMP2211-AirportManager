@@ -27,6 +27,7 @@ com\softwarecoursework\Model\ObstacleList.class
 com\softwarecoursework\View\Controllers\Settings\AddObstacleController.class
 com\softwarecoursework\View\Overlay\RunwayStrip.class
 com\softwarecoursework\View\Controllers\Settings\AddRunwayController$2.class
+com\softwarecoursework\Model\Airport.class
 com\softwarecoursework\Model\RunwayCalculator.class
 com\softwarecoursework\Utils\ImportExportUtils.class
 com\softwarecoursework\View1.class

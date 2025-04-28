@@ -50,10 +50,10 @@ public class LoginController
                 topViewController = loader.getController();
 
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                Scene scene = stage.getScene();
+                scene.setRoot(root);
 
                 stage.setTitle("Runway Management System");
-                Scene scene = new Scene(root, 1100, 700);
-
                 stage.setScene(scene);
                 stage.setMinWidth(400);
                 stage.setMinHeight(300);

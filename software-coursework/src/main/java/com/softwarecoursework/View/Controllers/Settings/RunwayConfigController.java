@@ -92,39 +92,40 @@ public class RunwayConfigController implements Initializable {
         System.out.println("Airport Configuration Settings Initialized");
 
         // Initialize the columns
+        int numColumns = runwayTV.getColumns().size();
+
         airportTC.setCellValueFactory(cellData -> cellData.getValue().airportProperty());
-        airportTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        airportTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         runwayNameTC.setCellValueFactory(cellData -> cellData.getValue().runwayNameProperty());
-        runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         runwayNoTC.setCellValueFactory(cellData -> cellData.getValue().runwayNumProperty().asObject());
-        runwayNoTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        runwayNoTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         runwayLetterTC.setCellValueFactory(cellData -> cellData.getValue().runwayLetProperty());
-        runwayNameTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        runwayLetterTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         toraTC.setCellValueFactory(cellData -> cellData.getValue().toraProperty().asObject());
-        toraTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        toraTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         todaTC.setCellValueFactory(cellData -> cellData.getValue().todaProperty().asObject());
-        todaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        todaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         asdaTC.setCellValueFactory(cellData -> cellData.getValue().asdaProperty().asObject());
-        asdaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        asdaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         ldaTC.setCellValueFactory(cellData -> cellData.getValue().ldaProperty().asObject());
-        ldaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        ldaTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
-        displacedThreshTC.setCellValueFactory(
-                cellData -> cellData.getValue().displaceThreshProperty().asObject());
-        displacedThreshTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        displacedThreshTC.setCellValueFactory(cellData -> cellData.getValue().displaceThreshProperty().asObject());
+        displacedThreshTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         stopwayTC.setCellValueFactory(cellData -> cellData.getValue().stopwayProperty().asObject());
-        stopwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        stopwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         clearwayTC.setCellValueFactory(cellData -> cellData.getValue().clearwayProperty().asObject());
-        clearwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.092));
+        clearwayTC.prefWidthProperty().bind(rootContainer.widthProperty().multiply(1.0/numColumns));
 
         //UI Design
         title.styleProperty().bind(
@@ -134,8 +135,6 @@ public class RunwayConfigController implements Initializable {
         backButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
         backButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
-        //addRunwayButton.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.85));
-        //addRunwayButton.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.15));
 
         loadRunwayData();
     }
@@ -147,7 +146,6 @@ public class RunwayConfigController implements Initializable {
         // Try load the settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/settings.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
             // To remember what is in the dropdowns
@@ -156,9 +154,11 @@ public class RunwayConfigController implements Initializable {
             settingsController.setSelectedObstacle(selectedObstacle);
             settingsController.setSelectedRunway(selectedRunway);
 
-            stage.setTitle("Runway Management System - Settings");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Settings");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);

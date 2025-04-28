@@ -57,7 +57,6 @@ public class SettingsController {
         // Try load the top view scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/topView.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
             // To remember what is in the dropdowns
@@ -66,9 +65,11 @@ public class SettingsController {
             topViewController.setSelectedObstacle(selectedObstacle);
             topViewController.setSelectedRunway(selectedRunway);
 
-            stage.setTitle("Runway Management System");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -87,12 +88,13 @@ public class SettingsController {
         // Try load the runway settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/runwayConfig.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
-            stage.setTitle("Runway Management System - Runway Configuration");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Runway Configuration");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -111,12 +113,13 @@ public class SettingsController {
         // Try load the airport settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/airportConfig.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
-            stage.setTitle("Runway Management System - Airport Configuration");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Airport Configuration");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
@@ -135,12 +138,13 @@ public class SettingsController {
         // Try load the obstacle settings scene
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXMLs/obstacleConfig.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Parent root = loader.load();
 
-            stage.setTitle("Runway Management System - Obstacle Configuration");
-            Scene scene = new Scene(root, 1100, 700);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
+            stage.setTitle("Runway Management System - Obstacle Configuration");
             stage.setScene(scene);
             stage.setMinWidth(400);
             stage.setMinHeight(300);
