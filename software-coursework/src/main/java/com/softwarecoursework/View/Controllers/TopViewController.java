@@ -1,15 +1,11 @@
 package com.softwarecoursework.View.Controllers;
 
-import com.softwarecoursework.GeneratePNG;
-import com.softwarecoursework.Model.DirectedRunway;
-import com.softwarecoursework.Model.Obstacle;
-import com.softwarecoursework.Model.ObstacleList;
-import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.Model.RunwayCalculator;
-import com.softwarecoursework.Model.RunwayList;
+import com.softwarecoursework.Model.*;
+import javafx.embed.swing.SwingFXUtils;
 import com.softwarecoursework.View.Overlay.CalculationOverlay;
 import com.softwarecoursework.View.TopView;
-import javafx.scene.Group;
+import javafx.scene.*;
+import javafx.scene.image.WritableImage;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import com.softwarecoursework.View.SideView;
@@ -25,15 +21,17 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TableColumn.SortType;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+
+import javax.imageio.ImageIO;
 import java.awt.Desktop;
+
+import static com.softwarecoursework.ReportPDF.generatePDF;
 
 
 public class TopViewController implements Initializable {
@@ -543,74 +541,110 @@ public class TopViewController implements Initializable {
     }
 
     @FXML
-    void exportButtonClicked(ActionEvent event) throws IOException {
-
+    void exportButtonClicked(ActionEvent event) {
         if (selectedAirport == null) {
-            Alert alert = new Alert(AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Input Error: Select an option for airport");
-            alert.showAndWait();
-        }else {
-            if (selectedObstacle != null) {
-                isObstacle = true;
-                TODA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                        + calculator.getTowardsBreakdown().getTODACalculation().getValue() + "\n\n"
-                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                        .getTODACalculation().getValue());
-
-                TORA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                        + calculator.getTowardsBreakdown().getTORACalculation().getValue() + "\n\n"
-                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                        .getTORACalculation().getValue());
-
-                ASDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                        + calculator.getTowardsBreakdown().getASDACalculation().getValue() + "\n\n"
-                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                        .getASDACalculation().getValue());
-
-                LDA = (calculator.getTowardsBreakdown().getRunwayName() + "\n"
-                        + calculator.getTowardsBreakdown().getLDACalculation().getValue() + "\n\n"
-                        + calculator.getAwayBreakdown().getRunwayName() + "\n" + calculator.getAwayBreakdown()
-                        .getLDACalculation().getValue());
-            } else {
-                isObstacle = false;
-            }
-            String dateTimeString = getDateTimeString();
-
-            String selectedObstacleReport;
-            if (selectedObstacle == null) {
-                selectedObstacleReport = "None";
-            } else {
-                selectedObstacleReport = selectedObstacle.getName();
-            }
-
-            List<String> choices = new ArrayList<>();
-            choices.add("PDF");
-            choices.add("PNG");
-
-            ChoiceDialog<String> dialog = new ChoiceDialog<>("PDF", choices);
-            dialog.setTitle("Export Options");
-            dialog.setHeaderText("Choose Export Format");
-            dialog.setContentText("Select an export format:");
-
-            Optional<String> result = dialog.showAndWait();
-
-            if (!result.isPresent()) {
-                return;
-            }
-
-            String choice = result.get();
-
-            if ("PDF".equals(choice)) {
-                ReportPDF.generatePDF(dateTimeString, TODA, TORA, ASDA, LDA, originalValuesTable, recalcValuesTable, selectedObstacleReport, selectedAirport, isObstacle);
-            } else if ("PNG".equals(choice)) {
-                GeneratePNG.generatePNG(selectedView);
-            }
+            showAlert(AlertType.ERROR, "Error", null, "Input Error: Select an option for airport");
+            return;
         }
 
+        prepareCalculationResults();
 
+        String selectedObstacleReport = (selectedObstacle != null) ? selectedObstacle.getName() : "None";
+        String dateTimeString = getDateTimeString();
+
+        List<String> choices = List.of("PDF", "PNG");
+
+        ChoiceDialog<String> dialog = new ChoiceDialog<>("PDF", choices);
+        dialog.setTitle("Export Options");
+        dialog.setHeaderText("Choose Export Format");
+        dialog.setContentText("Select an export format:");
+
+        Optional<String> result = dialog.showAndWait();
+
+        if (result.isEmpty()) {
+            return;
+        }
+
+        String choice = result.get();
+        if ("PDF".equals(choice)) {
+            generatePDF(
+                    dateTimeString,
+                    TODA,
+                    TORA,
+                    ASDA,
+                    LDA,
+                    originalValuesTable,
+                    recalcValuesTable,
+                    selectedObstacleReport,
+                    selectedAirport,
+                    isObstacle
+            );
+        } else if ("PNG".equals(choice)) {
+            exportToPNG(event);
+        }
     }
+
+
+    private void prepareCalculationResults() {
+        if (selectedObstacle != null) {
+            isObstacle = true;
+            TODA = formatCalculation("TODA");
+            TORA = formatCalculation("TORA");
+            ASDA = formatCalculation("ASDA");
+            LDA = formatCalculation("LDA");
+        } else {
+            isObstacle = false;
+        }
+    }
+
+    private String formatCalculation(String type) {
+        return calculator.getTowardsBreakdown().getRunwayName() + "\n" +
+                getCalculationValue(type, calculator.getTowardsBreakdown()) + "\n\n" +
+                calculator.getAwayBreakdown().getRunwayName() + "\n" +
+                getCalculationValue(type, calculator.getAwayBreakdown());
+    }
+
+    private String getCalculationValue(String type, CalculationBreakdown breakdown) {
+        return switch (type) {
+            case "TODA" -> breakdown.getTODACalculation().getValue();
+            case "TORA" -> breakdown.getTORACalculation().getValue();
+            case "ASDA" -> breakdown.getASDACalculation().getValue();
+            case "LDA"  -> breakdown.getLDACalculation().getValue();
+            default     -> "";
+        };
+    }
+
+    private void exportToPNG(ActionEvent event) {
+        Pane targetPane = (selectedView == 1) ? topViewPane : sideViewPane;
+        WritableImage snapshot = targetPane.snapshot(new SnapshotParameters(), null);
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save PNG");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PNG Files", "*.png"));
+        File file = fileChooser.showSaveDialog(((Node) event.getSource()).getScene().getWindow());
+
+        if (file != null) {
+            try {
+                String path = file.getAbsolutePath();
+                if (!path.toLowerCase().endsWith(".png")) {
+                    file = new File(path + ".png");
+                }
+                ImageIO.write(SwingFXUtils.fromFXImage(snapshot, null), "png", file);
+            } catch (IOException e) {
+                e.printStackTrace();
+                showAlert(AlertType.ERROR, "Error", "Failed to save PNG", "An error occurred while saving the PNG file.");
+            }
+        }
+    }
+
+    private void showAlert(AlertType type, String title, String header, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
 
     public static String getDateTimeString() {
         LocalDateTime now = LocalDateTime.now();
