@@ -36,6 +36,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javax.imageio.ImageIO;
 import static com.softwarecoursework.ReportPDF.generatePDF;
+import javafx.scene.control.ScrollPane;
 
 
 public class TopViewController implements Initializable {
@@ -129,6 +130,7 @@ public class TopViewController implements Initializable {
     @FXML private Rectangle obstacleKey;
     @FXML private HBox runwayAreaBox;
     @FXML private HBox skyBox;
+    @FXML private ScrollPane rootPane;
 
 
     @FXML
@@ -140,7 +142,6 @@ public class TopViewController implements Initializable {
     private Pane topViewPane;
     @FXML
     private Pane sideViewPane;
-
     @FXML
     private Group overlayGroup;
 
@@ -158,6 +159,8 @@ public class TopViewController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        double maxHeight = rootPane.getPrefViewportHeight() * 2;
+
         loadAirportDropdown();
         loadObstacleDropdown();
         loadAllRunwayDropdown();
@@ -167,23 +170,23 @@ public class TopViewController implements Initializable {
         setupOriginalValuesTableInitial();
 
         topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
-        topRightBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.65));
+        topRightBox.prefHeight(maxHeight*0.65);
 
         buttonsContainer.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.2));
-        buttonsContainer.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.2));
+        buttonsContainer.prefHeight(maxHeight*0.2);
 
         dropdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
-        dropdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
+        dropdownBox.prefHeight(maxHeight*0.35);
 
         dropdownBox2.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
-        dropdownBox2.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.35));
+        dropdownBox2.prefHeight(maxHeight*0.35);
 
         breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
-        breakdownBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.5));
+        breakdownBox.prefHeight(maxHeight*0.5);
 
-        runwayPane.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.75));
+        runwayPane.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.55));
         topRightBox.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.25));
-        runwayPane.prefHeightProperty().bind(runwayPane.prefWidthProperty());
+        runwayPane.prefHeight(maxHeight*0.5);
 
         topViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
         topViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
@@ -423,7 +426,6 @@ public class TopViewController implements Initializable {
         }
     }
 
-
     //--------------------------------------------------------------------------------------------------------------
     //Breakdown
 
@@ -497,7 +499,6 @@ public class TopViewController implements Initializable {
     private void clearBreakdown() {
         breakdownTA.clear();
     }
-
 
     //--------------------------------------------------------------------------------------------------------------
     //Buttons
