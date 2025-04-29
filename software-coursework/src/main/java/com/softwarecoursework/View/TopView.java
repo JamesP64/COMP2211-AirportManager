@@ -87,6 +87,11 @@ public class TopView {
 
     pane.getChildren().addAll(runwayGroup);
 
+    Rectangle clip = new Rectangle();
+    clip.widthProperty().bind(pane.widthProperty());
+    clip.heightProperty().bind(pane.heightProperty());
+    pane.setClip(clip);
+
     setLayout();
     if (SettingsController.getRotateBool()) {
       applyRotation(runwayGroup);
