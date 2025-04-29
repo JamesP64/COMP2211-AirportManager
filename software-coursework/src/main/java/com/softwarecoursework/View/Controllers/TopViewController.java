@@ -526,6 +526,7 @@ public class TopViewController implements Initializable {
             settingsController.setSelectedAirport(selectedAirport);
             settingsController.setSelectedObstacle(selectedObstacle);
             settingsController.setSelectedRunway(selectedRunway);
+            settingsController.setRotation(rotation);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = stage.getScene();

@@ -172,6 +172,10 @@ public class SettingsController {
         }
     }
 
+    public void setRotation (Boolean rotation) {
+        this.rotateBool = rotation;
+    }
+
 
   @FXML
   void rotateToggleClicked() {

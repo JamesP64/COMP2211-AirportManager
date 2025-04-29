@@ -209,6 +209,10 @@ public class TopView {
     return runwayStrip.getLayoutY();
   }
 
+    public Group getRunwayGroup() {
+        return runwayGroup;
+    }
+
   // Get y pos of bottom of runway
   public double getBottomRunway() {
     return runwayStrip.getLayoutY() + runwayStrip.getPrefHeight();
