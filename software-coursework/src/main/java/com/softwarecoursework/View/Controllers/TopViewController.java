@@ -5,6 +5,7 @@ import com.softwarecoursework.Model.*;
 import com.softwarecoursework.View.Controllers.Settings.SettingsController;
 import com.softwarecoursework.View.Overlay.CalculationOverlay;
 import com.softwarecoursework.View.TopView;
+import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.*;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.HBox;
@@ -601,7 +602,7 @@ public class TopViewController implements Initializable {
                     originalValuesTable,
                     recalcValuesTable,
                     selectedObstacleReport,
-                    selectedAirport,
+                    selectedAirport.getName(),
                     isObstacle
             );
         } else if ("PNG".equals(choice)) {

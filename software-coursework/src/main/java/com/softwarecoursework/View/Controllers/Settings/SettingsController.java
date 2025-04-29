@@ -18,6 +18,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.text.Text;
 
+import java.net.URL;
+
 public class SettingsController {
 
     @FXML private VBox rootContainer;

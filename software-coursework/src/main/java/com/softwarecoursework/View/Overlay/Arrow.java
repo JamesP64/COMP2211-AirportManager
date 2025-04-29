@@ -1,6 +1,6 @@
 package com.softwarecoursework.View.Overlay;
 
-import com.softwarecoursework.View.Controllers.SettingsController;
+import com.softwarecoursework.View.Controllers.Settings.SettingsController;
 import com.softwarecoursework.View.SideView;
 import javafx.scene.Group;
 import javafx.scene.layout.Pane;

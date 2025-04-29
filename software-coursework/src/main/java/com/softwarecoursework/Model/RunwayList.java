@@ -22,8 +22,8 @@ public class RunwayList {
   public static RunwayList getInstance() {
     if (instance == null) {
       try {
-        DirectedRunway runway1L = new DirectedRunway("Heathrow", 9, "L", 3902, 3902, 3902, 3595);
-        DirectedRunway runway1R = new DirectedRunway("Heathrow", 27, "R", 3884, 3962, 3884, 3884);
+        DirectedRunway runway1L = new DirectedRunway(airportList.getAirport("Heathrow"), 9, "L", 3902, 3902, 3902, 3595);
+        DirectedRunway runway1R = new DirectedRunway(airportList.getAirport("Heathrow"), 27, "R", 3884, 3962, 3884, 3884);
         runway1L.setOtherRunway(runway1R);
         runway1R.setOtherRunway(runway1L);
 
@@ -32,13 +32,13 @@ public class RunwayList {
                 runway2R.setOtherRunway(runway2L);
                 runway2L.setOtherRunway(runway2R);
 
-        DirectedRunway runway3R = new DirectedRunway("Gatwick", 4, "R", 3660, 3660, 3660, 3353);
-        DirectedRunway runway3L = new DirectedRunway("Gatwick", 22, "L", 3660, 3660, 3660, 3660);
+        DirectedRunway runway3R = new DirectedRunway(airportList.getAirport("Gatwick"), 4, "R", 3660, 3660, 3660, 3353);
+        DirectedRunway runway3L = new DirectedRunway(airportList.getAirport("Gatwick"), 22, "L", 3660, 3660, 3660, 3660);
         runway3R.setOtherRunway(runway3L);
         runway3L.setOtherRunway(runway3R);
 
-        DirectedRunway runway4R = new DirectedRunway("Gatwick", 18, "R", 3902, 3902, 3902, 3595);
-        DirectedRunway runway4L = new DirectedRunway("Gatwick", 36, "L", 3660, 3660, 3660, 3660);
+        DirectedRunway runway4R = new DirectedRunway(airportList.getAirport("Gatwick"), 18, "R", 3902, 3902, 3902, 3595);
+        DirectedRunway runway4L = new DirectedRunway(airportList.getAirport("Gatwick"), 36, "L", 3660, 3660, 3660, 3660);
         runway4R.setOtherRunway(runway4L);
         runway4L.setOtherRunway(runway4R);
 
@@ -115,7 +115,7 @@ public class RunwayList {
   public ArrayList<String> getAirportList() {
     ArrayList<String> airportList = new ArrayList<>();
     for (Runway runway : runwayList) {
-      String airportName = (runway.getLeftRunway().getAirportName());
+      String airportName = (runway.getLeftRunway().getAirport().getName());
       if (!airportList.contains(airportName)) {
         airportList.add(airportName);
       }

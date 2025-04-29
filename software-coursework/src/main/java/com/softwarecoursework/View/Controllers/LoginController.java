@@ -1,7 +1,6 @@
 package com.softwarecoursework.View.Controllers;
 
 import com.softwarecoursework.Authenticator;
-import com.softwarecoursework.Model.CalculationBreakdown;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,20 +8,16 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 import javafx.util.Pair;
 
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
 
-public class LoginController
-{
+public class LoginController {
     @FXML
     private TextField usernameField;
     @FXML
@@ -48,23 +43,16 @@ public class LoginController
 
             topViewController = loader.getController();
 
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                Scene scene = stage.getScene();
-                scene.setRoot(root);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(root);
 
-                stage.setTitle("Runway Management System");
-                stage.setScene(scene);
-                stage.setMinWidth(400);
-                stage.setMinHeight(300);
-                stage.setResizable(true);
-                stage.show();
-            }
-        } catch (SQLException e) {
-            Alert errorAlert = new Alert(Alert.AlertType.ERROR);
-            errorAlert.setHeaderText("Database Error");
-            errorAlert.setContentText("An error occurred while accessing the database.");
-            errorAlert.showAndWait();
-            e.printStackTrace();
+            stage.setTitle("Runway Management System");
+            stage.setScene(scene);
+            stage.setMinWidth(400);
+            stage.setMinHeight(300);
+            stage.setResizable(true);
+            stage.show();
         }
     }
 
@@ -143,4 +131,5 @@ public class LoginController
 
         });
     }
+
 }

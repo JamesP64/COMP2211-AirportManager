@@ -50,7 +50,7 @@ public class Main extends Application{
 
       List<Runway> scenario1RunwayPrimitiveList = new ArrayList<>();
       scenario1RunwayPrimitiveList.add(runway1);
-      scenario1RunwayPrimitiveList.add(runway2); */
+//      scenario1RunwayPrimitiveList.add(runway2); */
 
       RunwayList scenario1RunwayList = RunwayList.getInstance();
 

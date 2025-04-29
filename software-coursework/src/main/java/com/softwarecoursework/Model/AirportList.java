@@ -21,8 +21,9 @@ public class AirportList {
         if (instance == null) {
             try {
                 Airport heathrow = new Airport("Heathrow", "London", 51.4680, 0.4551);
+                Airport gatwick = new Airport("Gatwick", "London", 51.1537, 0.1821);
 
-                instance = new AirportList(new ArrayList<>(List.of(heathrow)));
+                instance = new AirportList(new ArrayList<>(List.of(heathrow, gatwick)));
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }

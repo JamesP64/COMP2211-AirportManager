@@ -5,7 +5,7 @@ import static java.lang.Math.abs;
 import com.softwarecoursework.Model.DirectedRunway;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.View.Controllers.SettingsController;
+import com.softwarecoursework.View.Controllers.Settings.SettingsController;
 import com.softwarecoursework.View.TopView;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;

@@ -1,7 +1,7 @@
 package com.softwarecoursework.View;
 
 import com.softwarecoursework.Model.Runway;
-import com.softwarecoursework.View.Controllers.SettingsController;
+import com.softwarecoursework.View.Controllers.Settings.SettingsController;
 import com.softwarecoursework.View.Overlay.RunwayStrip;
 import javafx.application.Platform;
 import javafx.scene.Group;
