@@ -40,7 +40,7 @@ public class TopView {
   private double runwayAndAreaLen;
 
   private final double defaultWidth = 1000;
-  private final double defaultHeight = 300;
+  private final double defaultHeight = 450;
 
   // Constructor for top view without reference runway (initial view)
   public TopView(Pane pane, double defaultPadding) {

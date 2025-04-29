@@ -58,7 +58,7 @@
                                     <Rectangle fx:id="clearedAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#196523" height="11.0" width="11.0" />
                                     <Text text="Cleared and Graded Area">
                                         <font>
-                                            <Font size="10.0" />
+                                            <Font size="12.0" />
                                         </font>
                                     </Text>
                                 </HBox>
@@ -66,7 +66,7 @@
                                     <Rectangle fx:id="runwayKey" arcHeight="5.0" arcWidth="5.0" fill="#B7B7B7" height="11.0" width="11.0" />
                                     <Text text="Runway">
                                         <font>
-                                            <Font size="10.0" />
+                                            <Font size="12.0" />
                                         </font>
                                     </Text>
                                 </HBox>
@@ -74,7 +74,7 @@
                                     <Rectangle fx:id="obstacleKey" arcHeight="5.0" arcWidth="5.0" fill="#ff0000" height="11.0" width="11.0" />
                                     <Text text="Obstacle">
                                         <font>
-                                            <Font size="10.0" />
+                                            <Font size="12.0" />
                                         </font>
                                     </Text>
                                 </HBox>
@@ -82,7 +82,7 @@
                                     <Rectangle fx:id="runwayAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#870581" height="11.0" width="11.0" />
                                     <Text text="Runway Area">
                                         <font>
-                                            <Font size="10.0" />
+                                            <Font size="12.0" />
                                         </font>
                                     </Text>
                                 </HBox>

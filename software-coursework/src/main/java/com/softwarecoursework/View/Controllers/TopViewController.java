@@ -198,7 +198,7 @@ public class TopViewController implements Initializable {
         sideViewPane.setVisible(false);
 
         // Instantiate views
-        topView = new TopView(topViewPane, 1);
+        topView = new TopView(topViewPane, 0.2);
         sideView = new SideView(sideViewPane, 0.1);
 
         topCalcOverlay = new CalculationOverlay(topViewPane, topView);
