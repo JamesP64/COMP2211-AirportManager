@@ -5,17 +5,22 @@ import javafx.embed.swing.SwingFXUtils;
 import com.softwarecoursework.View.Overlay.CalculationOverlay;
 import com.softwarecoursework.View.TopView;
 import javafx.scene.*;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import com.softwarecoursework.View.SideView;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.paint.Color;
+import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import com.softwarecoursework.ReportPDF;
+import java.util.List;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -27,10 +32,7 @@ import javafx.scene.control.TableColumn.SortType;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-
 import javax.imageio.ImageIO;
-import java.awt.Desktop;
-
 import static com.softwarecoursework.ReportPDF.generatePDF;
 
 
@@ -116,6 +118,15 @@ public class TopViewController implements Initializable {
     private Runway selectedRunway;
     private Obstacle selectedObstacle;
     private String selectedAirport;
+
+    @FXML private Rectangle runwayAreaKey;
+    @FXML private Rectangle clearedAreaKey;
+    @FXML private Rectangle runwayKey;
+    @FXML private Rectangle DTKey;
+    @FXML private Rectangle obstacleKey;
+    @FXML private HBox runwayAreaBox;
+    @FXML private HBox skyBox;
+
 
     @FXML
     private HBox topHBox;
@@ -291,6 +302,8 @@ public class TopViewController implements Initializable {
             //runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/fullRunway.png")));
             selectedView = 1;
 
+            changeKey(selectedView);
+
             System.out.println("Selected Top-Down View");
             topViewPane.setVisible(true);
             sideViewPane.setVisible(false);
@@ -302,6 +315,8 @@ public class TopViewController implements Initializable {
             viewDropdown.setText("Side View");
             //runwayImageView.setImage(new Image(getClass().getResourceAsStream("/Images/sideView.png")));
             selectedView = 2;
+
+            changeKey(selectedView);
 
             System.out.println("Selected Side View");
             topViewPane.setVisible(false);
@@ -584,7 +599,6 @@ public class TopViewController implements Initializable {
         }
     }
 
-
     private void prepareCalculationResults() {
         if (selectedObstacle != null) {
             isObstacle = true;
@@ -645,7 +659,6 @@ public class TopViewController implements Initializable {
         alert.showAndWait();
     }
 
-
     public static String getDateTimeString() {
         LocalDateTime now = LocalDateTime.now();
         int day = now.getDayOfMonth();
@@ -666,7 +679,6 @@ public class TopViewController implements Initializable {
 
     //--------------------------------------------------------------------------------------------------------------
     // Setters
-
 
     public void setSelectedAirport(String _airport) {
         this.selectedAirport = _airport;
@@ -692,6 +704,29 @@ public class TopViewController implements Initializable {
             }
         }
     }
+
+    public void changeKey (int _selectedView) {
+        System.out.println(_selectedView);
+        switch (_selectedView) {
+            case 1:
+                runwayAreaKey.setFill(Color.web("#870581"));
+                clearedAreaKey.setFill(Color.web("#196523"));
+                runwayKey.setFill(Color.web("#B7B7B7"));
+                obstacleKey.setFill(Color.web("#ff0000"));
+                runwayAreaBox.setVisible(true);
+                runwayAreaBox.setManaged(true);
+                skyBox.setVisible(false);
+                skyBox.setManaged(false);
+                break;
+            case 2:
+                runwayAreaBox.setVisible(false);
+                runwayAreaBox.setManaged(false);
+                skyBox.setVisible(true);
+                skyBox.setManaged(true);
+                break;
+        }
+    }
+
 
 }
 
