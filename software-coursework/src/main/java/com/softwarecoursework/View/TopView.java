@@ -118,7 +118,7 @@ public class TopView {
 
     }
 
-  public void applyRotation(Group runwayGroup) { //TODO rotation occurs here
+  public void applyRotation(Group runwayGroup) { //Calculate the amount of rotation to apply
     if (leftNo == -1 || rightNo == -1) {
       runwayGroup.setRotate(0);
     } else {

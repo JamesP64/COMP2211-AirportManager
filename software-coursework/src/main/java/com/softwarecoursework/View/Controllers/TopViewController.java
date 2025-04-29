@@ -202,7 +202,7 @@ public class TopViewController implements Initializable {
         sideViewPane.setVisible(false);
 
         // Instantiate views
-        topView = new TopView(topViewPane, 0.2);
+        topView = new TopView(topViewPane, 0.5);
         sideView = new SideView(sideViewPane, 0.1);
 
         topCalcOverlay = new CalculationOverlay(topViewPane, topView);
@@ -761,15 +761,6 @@ public class TopViewController implements Initializable {
                 skyBox.setManaged(true);
                 break;
         }
-    }
-
-    @FXML
-    private void handleToggleRotation(ActionEvent event) {
-        System.out.println("Toggle Clicked");
-        rotation = !rotation;
-        topView.setRotationEnabled(rotation);
-        topCalcOverlay.setRotation(rotation);
-        sideCalcOverlay.setRotation(rotation);
     }
 
 }

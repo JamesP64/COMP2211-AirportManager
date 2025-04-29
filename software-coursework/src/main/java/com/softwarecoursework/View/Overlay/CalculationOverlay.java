@@ -98,7 +98,7 @@ public class CalculationOverlay {
       Platform.runLater(() -> addGuidelines(calcRotateValue(runwayTop)));    }
 
   private int calcRotateValue(DirectedRunway runway) {
-        if(rotation == true) {
+        if(rotation) {
             int runwayNo = runway.getRunwayNum();
             if (runwayNo > 18){
                 runwayNo = runwayNo - 18;

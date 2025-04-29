@@ -95,9 +95,6 @@
                                         </font>
                                     </Text>
                                 </HBox>
-                                <ToggleButton fx:id="toggle" text="Rotate" onAction="#handleToggleRotation">
-
-                                </ToggleButton>
                             </VBox>
                         </VBox>
 

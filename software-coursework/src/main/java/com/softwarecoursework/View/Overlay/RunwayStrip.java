@@ -1,5 +1,6 @@
 package com.softwarecoursework.View.Overlay;
 
+import javafx.geometry.VPos;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -12,119 +13,136 @@ import java.util.List;
 
 public class RunwayStrip extends Pane {
 
-    private double startCentrelines;
-    private double endCentrelines;
-    private int numCentrelines;
-    private int leftNo;
-    private int rightNo;
+  private final double startCentrelines;
+  private final double endCentrelines;
+  private final int numCentrelines;
+  private final int leftNo;
+  private final int rightNo;
 
-    private List<Rectangle> centrelines;
-    private Text leftText;
-    private Text rightText;
+  private final List<Rectangle> centrelines;
+  private Text leftText;
+  private Text rightText;
 
-    // Runway strip constructor
-    public RunwayStrip(double startCentrelines, double endCentrelines, int numCentrelines, int leftNo, int rightNo) {
-        this.startCentrelines = startCentrelines;
-        this.endCentrelines = endCentrelines;
-        this.numCentrelines = numCentrelines;
-        this.leftNo = leftNo;
-        this.rightNo = rightNo;
+  // Runway strip constructor
+  public RunwayStrip(double startCentrelines, double endCentrelines, int numCentrelines, int leftNo,
+      int rightNo) {
+    this.startCentrelines = startCentrelines;
+    this.endCentrelines = endCentrelines;
+    this.numCentrelines = numCentrelines;
+    this.leftNo = leftNo;
+    this.rightNo = rightNo;
 
-        centrelines = new ArrayList<>();
-        this.setStyle("-fx-background-color: grey;");
+    centrelines = new ArrayList<>();
+    this.setStyle("-fx-background-color: grey;");
 
-        addCentrelines();
-        addTextLabels();
+    addCentrelines();
+    addTextLabels();
+  }
+
+  // Add the centre lines to the runway strip
+  private void addCentrelines() {
+    // Create n centre lines and add them to list
+    for (int i = 0; i < numCentrelines; i++) {
+      Rectangle centreline = new Rectangle();
+      centreline.setFill(Color.WHITE);
+      this.getChildren().add(centreline);
+      centrelines.add(centreline);
     }
 
-    // Add the centre lines to the runway strip
-    private void addCentrelines() {
-        // Create n centre lines and add them to list
-        for (int i = 0; i < numCentrelines; i++) {
-            Rectangle centreline = new Rectangle();
-            centreline.setFill(Color.WHITE);
-            this.getChildren().add(centreline);
-            centrelines.add(centreline);
-        }
+    updateCentrelines();
+    this.layoutBoundsProperty()
+        .addListener((observable, oldValue, newValue) -> updateCentrelines());
+  }
 
-        updateCentrelines();
-        this.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> updateCentrelines());
+  // Add text labels at the ends of the centrelines
+  private void addTextLabels() {
+    if (leftNo != -1 || rightNo != -1) {
+      leftText = new Text(String.format("%02d", leftNo));
+      rightText = new Text(String.format("%02d", rightNo));
+    } else {
+      leftText = new Text(String.format("%02d", 0));
+      rightText = new Text(String.format("%02d", 0));
     }
 
-    // Add text labels at the ends of the centrelines
-    private void addTextLabels() {
-      if (leftNo != -1 || rightNo != -1) {
-        leftText = new Text(String.format("%02d", leftNo));
-        rightText = new Text(String.format("%02d", rightNo));
-      } else {
-        leftText = new Text(String.format("%02d", 0));
-        rightText = new Text(String.format("%02d", 0));
-      }
+    // Style the text to match runway numbering
+    leftText.setFill(Color.WHITE);
+    rightText.setFill(Color.WHITE);
 
-      // Style the text to match runway numbering
-        leftText.setFill(Color.WHITE);
-        rightText.setFill(Color.WHITE);
 
-        // Try to load a runway-appropriate font, fall back to system sans-serif
-        try {
-            Font runwayFont = Font.font("Eurostile", FontWeight.BOLD, 24);
-            leftText.setFont(runwayFont);
-            rightText.setFont(runwayFont);
-        } catch (Exception e) {
-            System.err.println("Not able to find Eurostile");
-            //if Eurostile isn't available
-            Font fallbackFont = Font.font(24);
-            leftText.setFont(fallbackFont);
-            rightText.setFont(fallbackFont);
-        }
+    leftText.setTextOrigin(VPos.CENTER);
+    rightText.setTextOrigin(VPos.CENTER);
 
-        // Add black background rectangle for better visibility (like real runways)
-        Rectangle leftBackground = new Rectangle();
-        Rectangle rightBackground = new Rectangle();
-        leftBackground.setFill(Color.BLACK);
-        rightBackground.setFill(Color.BLACK);
-
-        // These will be sized in updateCentrelines()
-        this.getChildren().addAll(leftBackground, rightBackground, leftText, rightText);
+    // Try to load a runway-appropriate font, fall back to system sans-serif
+    try {
+      Font runwayFont = Font.font("Eurostile", FontWeight.BOLD, 24);
+      leftText.setFont(runwayFont);
+      rightText.setFont(runwayFont);
+    } catch (Exception e) {
+      System.err.println("Not able to find Eurostile");
+      //if Eurostile isn't available
+      Font fallbackFont = Font.font(24);
+      leftText.setFont(fallbackFont);
+      rightText.setFont(fallbackFont);
     }
 
-    // Update the position and size of the centrelines and text labels
-    private void updateCentrelines() {
-        double paneWidth = this.getWidth();
-        double paneHeight = this.getHeight();
+    // Add black background rectangle for better visibility (like real runways)
+    Rectangle leftBackground = new Rectangle();
+    Rectangle rightBackground = new Rectangle();
+    leftBackground.setFill(Color.BLACK);
+    rightBackground.setFill(Color.BLACK);
 
-        double startPos = startCentrelines * paneWidth;
-        double endPos = endCentrelines * paneWidth;
+    // These will be sized in updateCentrelines()
+    this.getChildren().addAll(leftBackground, rightBackground, leftText, rightText);
+  }
 
-        double availableLength = endPos - startPos;
-        double lineLength = (3 * availableLength) / (4 * numCentrelines - 1);
-        double gapLength = lineLength / 3;
+  // Update the position and size of the centrelines and text labels
+  private void updateCentrelines() {
+    double paneWidth = this.getWidth();
+    double paneHeight = this.getHeight();
 
-        System.out.println("Available length: " + availableLength + " Line length: " + lineLength + " Gap length: " + gapLength);
+    double startPos = startCentrelines * paneWidth;
+    double endPos = endCentrelines * paneWidth;
 
-        double currentX = startPos;
+    double availableLength = endPos - startPos;
+    double lineLength = (3 * availableLength) / (4 * numCentrelines - 1);
+    double gapLength = lineLength / 3;
 
-        for (Rectangle centreline : centrelines) {
-            centreline.setWidth(lineLength);
-            centreline.setHeight(paneHeight / 10);
-            centreline.setLayoutX(currentX);
-            centreline.setLayoutY((paneHeight / 2) - (centreline.getHeight() / 2));
+    System.out.println(
+        "Available length: " + availableLength + " Line length: " + lineLength + " Gap length: "
+            + gapLength);
 
-            currentX += lineLength + gapLength;
-        }
+    double currentX = startPos;
 
-        // Update text positions
-        if (leftText != null && rightText != null) {
-            // Position left text at the start of the first centreline
-            leftText.setLayoutX(startPos - 90); // 90 is offset to place it before the line
-            leftText.setLayoutY((paneHeight / 2) + (leftText.getLayoutBounds().getWidth() / 2));
-            leftText.rotateProperty().setValue(90);
-
-            // Position right text at the end of the last centreline
-            double lastLineEndX = startPos + availableLength;
-            rightText.setLayoutX(lastLineEndX + 70); // 70 is offset to place it after the line
-            rightText.setLayoutY((paneHeight / 2) + (rightText.getLayoutBounds().getWidth() / 2));
-            rightText.rotateProperty().setValue(270);
-        }
+    for (Rectangle centreline : centrelines) {
+      centreline.setWidth(lineLength);
+      centreline.setHeight(paneHeight / 10);
+      centreline.setLayoutX(currentX);
+      centreline.setLayoutY((paneHeight / 2) - (centreline.getHeight() / 2));
+      currentX += lineLength + gapLength;
     }
+
+    if (!centrelines.isEmpty() && leftText != null && rightText != null) {
+      Rectangle firstDash = centrelines.get(0);
+      Rectangle lastDash = centrelines.get(centrelines.size() - 1);
+
+      double leftW = leftText.getLayoutBounds().getWidth();
+      double rightW = rightText.getLayoutBounds().getWidth();
+
+      double leftSpace = firstDash.getLayoutX();
+      double leftX = (leftSpace - leftW) / 2;
+      leftText.setLayoutX(leftX);
+
+      double lastDashEnd = lastDash.getLayoutX() + lastDash.getWidth();
+      double rightSpace = paneWidth - lastDashEnd;
+      double rightX = lastDashEnd + (rightSpace - rightW) / 2;
+      rightText.setLayoutX(rightX);
+
+      double centerY = paneHeight / 2;
+      leftText.setLayoutY(centerY);
+      rightText.setLayoutY(centerY);
+
+      leftText.setRotate(90);
+      rightText.setRotate(270);
+    }
+  }
 }
