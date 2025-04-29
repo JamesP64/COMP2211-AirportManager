@@ -28,6 +28,10 @@ public class CalculationOverlay {
     private TopView topView;
     private SideView sideView;
 
+    Boolean rotation = true;
+
+    int rotateValue;
+
     private List<Arrow> arrowList;
     private Map<Double, Guideline> guidelineMapAbove;
     private Map<Double, Guideline> guidelineMapBelow;
@@ -94,20 +98,23 @@ public class CalculationOverlay {
       Platform.runLater(() -> addGuidelines(calcRotateValue(runwayTop)));    }
 
   private int calcRotateValue(DirectedRunway runway) {
-      int runwayNo = runway.getRunwayNum();
-    if (runwayNo > 18){
-      runwayNo = runwayNo - 18;
-      return runwayNo*10-90;
-    } else {
-      return runwayNo*10-90;
-    }
-
+        if(rotation == true) {
+            int runwayNo = runway.getRunwayNum();
+            if (runwayNo > 18){
+                runwayNo = runwayNo - 18;
+                return runwayNo*10-90;
+            } else {
+                return runwayNo*10-90;
+            }
+        } else {
+            return 0;
+        }
   }
 
   // Do the overlay for one of the directed runways
     private void createArrows(DirectedRunway runway, boolean isTop) {
 
-        int rotateValue = calcRotateValue(runway);
+        rotateValue = calcRotateValue(runway);
         double toda = runway.getReducedToda();
         double asda = runway.getReducedAsda();
         double tora = runway.getReducedTora();
@@ -139,6 +146,22 @@ public class CalculationOverlay {
         arrowList.add(toraArrow);
         arrowList.add(ldaArrow);
     }
+
+    public void setRotation(Boolean _rotation) {
+        this.rotation = _rotation;
+
+        if (currentRunway != null) {
+            addOverlay(currentRunway);
+            addGuidelines(calcRotateValue(currentRunway.getLeftRunway()));
+        }
+
+        if (currentObstacle != null) {
+            addObstacle(currentObstacle);
+        }
+
+
+    }
+
 
     // Add the guidelines
     private void addGuidelines(int rotateValue) {
@@ -196,7 +219,7 @@ public class CalculationOverlay {
         guideline.setStartY(yStart);
         guideline.setEndY(yEnd);
 
-      if (topView != null && SettingsController.getRotateBool()) {
+      if (topView != null && rotation) {
         Rotate rotate = new Rotate(rotateValue); //FIXME put in rotateValue
         rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
         rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
@@ -256,7 +279,7 @@ public class CalculationOverlay {
 
             setObstaclePosition();
 
-          if (topView != null && SettingsController.getRotateBool()) {
+          if (topView != null && rotation) {
             Rotate rotate = new Rotate(calcRotateValue(topView.getRunway().getLeftRunway()));
             rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
             rotate.pivotYProperty().bind(pane.heightProperty().divide(2));

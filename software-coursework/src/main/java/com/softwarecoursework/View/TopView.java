@@ -42,6 +42,9 @@ public class TopView {
   private final double defaultWidth = 1000;
   private final double defaultHeight = 450;
 
+  private boolean rotateEnabled = false;
+  private Group runwayGroup;
+
   // Constructor for top view without reference runway (initial view)
   public TopView(Pane pane, double defaultPadding) {
     this.pane = pane;
@@ -83,7 +86,7 @@ public class TopView {
 
     pane.setStyle("-fx-background-color: green;");
 
-    Group runwayGroup = new Group(clearedArea, gradedArea, runwayStrip);
+    runwayGroup = new Group(clearedArea, gradedArea, runwayStrip);
 
     pane.getChildren().addAll(runwayGroup);
 
@@ -105,13 +108,27 @@ public class TopView {
     });
   }
 
-  private void applyRotation(Group runwayGroup) { //TODO rotation occurs here
+    public void setRotationEnabled(boolean enabled) {
+        this.rotateEnabled = enabled;
+        if (enabled == true) {
+            applyRotation(runwayGroup);
+        }else {
+            unApplyRotation(runwayGroup);
+        }
+
+    }
+
+  public void applyRotation(Group runwayGroup) { //TODO rotation occurs here
     if (leftNo == -1 || rightNo == -1) {
       runwayGroup.setRotate(0);
     } else {
       runwayGroup.setRotate((leftNo * 10) - 90);
     }
   }
+
+    public void unApplyRotation(Group runwayGroup) {
+      runwayGroup.setRotate(0);
+    }
 
   // Show runway
   private void showRunway() {

@@ -4,6 +4,7 @@ import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.View.Controllers.TopViewController;
+import com.softwarecoursework.View.TopView;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
@@ -173,7 +174,7 @@ public class SettingsController {
 
 
   @FXML
-  void rotateToggleClicked(Event event) {
+  void rotateToggleClicked() {
     System.out.println("Toggle Clicked");
     System.out.println(toggleImage.getImage().getUrl());
     System.out.println(rotateBool);

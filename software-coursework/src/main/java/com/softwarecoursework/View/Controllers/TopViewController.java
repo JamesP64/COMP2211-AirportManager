@@ -9,6 +9,7 @@ import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.*;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -85,6 +86,8 @@ public class TopViewController implements Initializable {
     @FXML
     private VBox reValsBox;
 
+    Boolean rotation = true;
+
     //Original Values Table
     @FXML
     private TableView<DirectedRunway> originalValuesTable;
@@ -131,6 +134,7 @@ public class TopViewController implements Initializable {
     @FXML private HBox runwayAreaBox;
     @FXML private HBox skyBox;
     @FXML private ScrollPane rootPane;
+    @FXML private ToggleButton toggle;
 
 
     @FXML
@@ -573,6 +577,9 @@ public class TopViewController implements Initializable {
     // Display the correct runway, obstacle and overlaid calculations
     private void showCalculation(Runway runway) {
 
+        topCalcOverlay.setRotation(rotation);
+        sideCalcOverlay.setRotation(rotation);
+
         // Set the view runway, if different from current, change it
         topView.setRunway(runway);
         sideView.setRunway(runway);
@@ -755,6 +762,14 @@ public class TopViewController implements Initializable {
         }
     }
 
+    @FXML
+    private void handleToggleRotation(ActionEvent event) {
+        System.out.println("Toggle Clicked");
+        rotation = !rotation;
+        topView.setRotationEnabled(rotation);
+        topCalcOverlay.setRotation(rotation);
+        sideCalcOverlay.setRotation(rotation);
+    }
 
 }
 

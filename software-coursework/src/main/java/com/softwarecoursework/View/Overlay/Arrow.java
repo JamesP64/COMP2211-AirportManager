@@ -81,7 +81,7 @@ public class Arrow extends Group {
         arrowHead.setFill(colour);
       Group arrowGroup = new Group(arrowLine, arrowHead,arrowLabel);
 
-      if (topView != null && SettingsController.getRotateBool()) {
+      if (topView != null) {
         Rotate rotate = new Rotate(rotateValue); //FIXME need to check toggleutton
         rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
         rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
