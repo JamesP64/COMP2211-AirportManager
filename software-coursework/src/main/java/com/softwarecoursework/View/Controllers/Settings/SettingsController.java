@@ -4,7 +4,6 @@ import com.softwarecoursework.Model.Airport;
 import com.softwarecoursework.Model.Obstacle;
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.View.Controllers.TopViewController;
-import com.softwarecoursework.View.TopView;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
@@ -53,13 +52,13 @@ public class SettingsController {
         );
 
         if (!rotateBool) {
-          String path = "/Images/togglableFalse.png";
-          URL imageUrl = getClass().getResource(path);
-          if (imageUrl == null) {
-            System.err.println("Could not load image: " + path);
-            return;
-          }
-          toggleImage.setImage(new Image(imageUrl.toExternalForm()));
+            String path = "/Images/togglableFalse.png";
+            URL imageUrl = getClass().getResource(path);
+            if (imageUrl == null) {
+                System.err.println("Could not load image: " + path);
+                return;
+            }
+            toggleImage.setImage(new Image(imageUrl.toExternalForm()));
         }
         toggleImage.fitWidthProperty().bind(rootContainer.widthProperty().divide(5));
         toggleImage.fitHeightProperty().bind(rootContainer.heightProperty().divide(10));
@@ -172,27 +171,23 @@ public class SettingsController {
         }
     }
 
-    public void setRotation (Boolean rotation) {
-        this.rotateBool = rotation;
-    }
 
+    @FXML
+    void rotateToggleClicked(Event event) {
+        System.out.println("Toggle Clicked");
+        System.out.println(toggleImage.getImage().getUrl());
+        System.out.println(rotateBool);
+        String path = rotateBool
+                ? "/Images/togglableFalse.png"
+                : "/Images/togglableTrue.png";
+        rotateBool = !rotateBool;
 
-  @FXML
-  void rotateToggleClicked() {
-    System.out.println("Toggle Clicked");
-    System.out.println(toggleImage.getImage().getUrl());
-    System.out.println(rotateBool);
-    String path = rotateBool
-        ? "/Images/togglableFalse.png"
-        : "/Images/togglableTrue.png";
-    rotateBool = !rotateBool;
-
-    URL imageUrl = getClass().getResource(path);
-    if (imageUrl == null) {
-      System.err.println("Could not load image: " + path);
-      return;
-    }
-    toggleImage.setImage(new Image(imageUrl.toExternalForm()));
+        URL imageUrl = getClass().getResource(path);
+        if (imageUrl == null) {
+            System.err.println("Could not load image: " + path);
+            return;
+        }
+        toggleImage.setImage(new Image(imageUrl.toExternalForm()));
     }
 
 //    @FXML
@@ -225,7 +220,7 @@ public class SettingsController {
     }
 
     public static boolean getRotateBool() {
-      return rotateBool;
+        return rotateBool;
     }
 
 }

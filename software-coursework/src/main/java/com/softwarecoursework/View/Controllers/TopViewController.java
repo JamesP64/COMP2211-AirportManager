@@ -86,7 +86,6 @@ public class TopViewController implements Initializable {
     @FXML
     private VBox reValsBox;
 
-    Boolean rotation = true;
 
     //Original Values Table
     @FXML
@@ -134,7 +133,6 @@ public class TopViewController implements Initializable {
     @FXML private HBox runwayAreaBox;
     @FXML private HBox skyBox;
     @FXML private ScrollPane rootPane;
-    @FXML private ToggleButton toggle;
 
 
     @FXML
@@ -499,7 +497,6 @@ public class TopViewController implements Initializable {
             alert.showAndWait();
         }
     }
-
     private void clearBreakdown() {
         breakdownTA.clear();
     }
@@ -526,7 +523,6 @@ public class TopViewController implements Initializable {
             settingsController.setSelectedAirport(selectedAirport);
             settingsController.setSelectedObstacle(selectedObstacle);
             settingsController.setSelectedRunway(selectedRunway);
-            settingsController.setRotation(rotation);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = stage.getScene();
@@ -578,16 +574,12 @@ public class TopViewController implements Initializable {
     // Display the correct runway, obstacle and overlaid calculations
     private void showCalculation(Runway runway) {
 
-        topCalcOverlay.setRotation(rotation);
-        sideCalcOverlay.setRotation(rotation);
-
         // Set the view runway, if different from current, change it
         topView.setRunway(runway);
         sideView.setRunway(runway);
 
         topCalcOverlay.addOverlay(runway);
         sideCalcOverlay.addOverlay(runway);
-
     }
 
     @FXML
