@@ -1,10 +1,14 @@
 package com.softwarecoursework;
 
+import java.awt.*;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.regex.Pattern;
 import com.itextpdf.text.*;
+import com.itextpdf.text.Font;
+import com.itextpdf.text.Image;
 import com.itextpdf.text.pdf.BaseFont;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
@@ -52,6 +56,8 @@ public class ReportPDF {
             addTablePage(document,originalValuesTable,recalcValuesTable, obstacle, airport);
 
             document.close();
+            File file = new File("report.pdf");
+            Desktop.getDesktop().open(file);
         } catch (Exception e) {
             e.printStackTrace();
         }
