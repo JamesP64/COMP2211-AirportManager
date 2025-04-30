@@ -49,6 +49,8 @@ public class CalculationOverlay {
     private double obstacleRightDist;
     private double distFromCentreline;
 
+    private double obstacleMetresWide;
+
     private Rectangle visualObstacle;
 
     // Constructor for the calculation overlay for a top view
@@ -64,7 +66,7 @@ public class CalculationOverlay {
     }
 
     // Add overlay for a runway
-    public void addOverlay(Runway runway) {
+    public void addOverlay(Runway runway, Boolean hasObstacle) {
 
         // Clear previous visual elements
         pane.getChildren().removeIf(node -> node instanceof Arrow || node instanceof Guideline);
@@ -87,8 +89,8 @@ public class CalculationOverlay {
         }
 
         arrowList = new ArrayList<>();
-        createArrows(runwayTop, true);
-        createArrows(runwayBottom, false);
+        createArrows(runwayTop, true, hasObstacle);
+        createArrows(runwayBottom, false, hasObstacle);
         pane.getChildren().addAll(arrowList);
 
       Platform.runLater(() -> addGuidelines(calcRotateValue(runwayTop)));    }
@@ -105,7 +107,7 @@ public class CalculationOverlay {
   }
 
   // Do the overlay for one of the directed runways
-    private void createArrows(DirectedRunway runway, boolean isTop) {
+    private void createArrows(DirectedRunway runway, boolean isTop, boolean hasObstacle) {
 
         int rotateValue = calcRotateValue(runway);
         double toda = runway.getReducedToda();
@@ -121,17 +123,73 @@ public class CalculationOverlay {
 
         // Top View is being used
         if (topView != null) {
-            todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.1,rotateValue);
-            asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.2,rotateValue);
-            toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.3,rotateValue);
-            ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.4,rotateValue);
+
+            if (runway.isTOTLT() && hasObstacle) {
+                todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.BLACK, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
+                asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.BLACK, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
+                toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.BLACK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
+                ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.BLACK, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.4, 1, rotateValue);
+                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.055, isTop, Color.BLACK, null, 60, (runway.getDisplacedThreshold() + lda) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
+                Arrow resaArrow = new Arrow(topView, pane, topMult * 0.01, isTop, Color.BLACK, "RESA", 240, (runway.getDisplacedThreshold() + lda + 60) / currentLength, 240 / currentLength, 0.1, 0.5, rotateValue);
+                arrowList.add(stripArrow);
+                arrowList.add(resaArrow);
+            }
+            else if (!runway.isTOTLT() && hasObstacle) {
+                double distFromFarEdge = Math.max(obstacleRightDist, obstacleLeftDist);
+                double distFromNearEdge = Math.min(obstacleRightDist, obstacleLeftDist);
+                double als = Math.max(240, currentObstacle.getSlopCalc());
+
+                todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
+                asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
+                toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
+                ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.YELLOW, "LDA", lda, (currentLength - distFromFarEdge + als + 60) / currentLength, lda / currentLength, 0.4, 1, rotateValue);
+                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.03, isTop, Color.BLACK, "h x 50", als, (currentLength - distFromFarEdge) / currentLength, als / currentLength, 0.1, 0.5, rotateValue);
+                Arrow resaArrow = new Arrow(topView, pane, topMult * 0.01, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 0.5, rotateValue);
+                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.055, isTop, Color.BLACK, null, 60, (currentLength - distFromFarEdge + als) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
+                arrowList.add(alsArrow);
+                arrowList.add(resaArrow);
+                arrowList.add(stripArrow);
+            }
+            else {
+                todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
+                asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
+                toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
+                ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.YELLOW, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.4, 1, rotateValue);
+            }
         }
         // Side view is being used
         else {
-            todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, toda / currentLength, 0.2);
-            asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, asda / currentLength, 0.4);
-            toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.GREEN, "TORA", tora, tora / currentLength, 0.6);
-            ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, lda / currentLength, 0.8);
+
+            if (runway.isTOTLT() && hasObstacle) {
+                todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.BLACK, "TODA", toda, 0, toda / currentLength, 0.2, 1);
+                asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.BLACK, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
+                toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.BLACK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
+                ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.BLACK, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.8, 1);
+                Arrow stripArrow = new Arrow(sideView, pane, topMult * 0.125, isTop, Color.BLACK, null, 60, (runway.getDisplacedThreshold() + lda) / currentLength, 60 / currentLength, 0.1, 0.7);
+                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.05, isTop, Color.BLACK, "RESA", 240, (runway.getDisplacedThreshold() + lda + 60) / currentLength, 240 / currentLength, 0.1, 0.7);
+                arrowList.add(stripArrow);
+                arrowList.add(resaArrow);
+            }
+            else if (!runway.isTOTLT() && hasObstacle) {
+                double distFromFarEdge = Math.max(obstacleRightDist, obstacleLeftDist);
+                todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.2, 1);
+                asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
+                toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
+                ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, (currentLength - distFromFarEdge + 300) / currentLength, lda / currentLength, 0.8, 1);
+                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.05, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 0.7);
+                Arrow stripArrow = new Arrow(sideView, pane, topMult * 0.125, isTop, Color.BLACK, null, 60, (currentLength - distFromFarEdge + 240) / currentLength, 60 / currentLength, 0.1, 0.7);
+                arrowList.add(resaArrow);
+                arrowList.add(stripArrow);
+            }
+            else {
+                todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.2, 1);
+                asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
+                toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
+                ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.8, 1);
+            }
+
+
+
         }
 
         arrowList.add(todaArrow);
@@ -139,6 +197,8 @@ public class CalculationOverlay {
         arrowList.add(toraArrow);
         arrowList.add(ldaArrow);
     }
+
+
 
     // Add the guidelines
     private void addGuidelines(int rotateValue) {
@@ -231,7 +291,7 @@ public class CalculationOverlay {
     }
 
     // Add obstacle to the overlay
-    public void addObstacle(Obstacle obstacle) {
+    public void addObstacle(Obstacle obstacle, Runway runway) {
 
         // Check not the same as existing
         if (currentObstacle != obstacle) {
@@ -241,8 +301,17 @@ public class CalculationOverlay {
             // Get values
             currentObstacle = obstacle;
             obstacleHeight = obstacle.getHeight();
-            obstacleLeftDist = obstacle.getLeftThresholdDistance();
-            obstacleRightDist = obstacle.getRightThresholdDistance();
+
+            if (runway.getLeftRunway().getRunwayNum() < runway.getRightRunway().getRunwayNum()) {
+                obstacleLeftDist = obstacle.getLeftThresholdDistance();
+                obstacleRightDist = obstacle.getRightThresholdDistance();
+            }
+            else {
+                obstacleLeftDist = obstacle.getRightThresholdDistance();
+                obstacleRightDist = obstacle.getLeftThresholdDistance();
+            }
+
+
             distFromCentreline = obstacle.getCentreLineDistance();
 
             // Initialise shapes
@@ -285,53 +354,60 @@ public class CalculationOverlay {
         if (topView != null) {
 
             // Relevant runway and view values in metres and pixels
-            double runwayLength = topView.getRunwayLength(); // Length in metres
-            double viewWidth = topView.getViewWidth();       // View width in metres
-            double viewHeight = topView.getViewHeight();     // View height in metres
-            double startRunway = topView.getStartRunway();   // Start of the runway in pixels
-            double centrelineY = topView.getCentreRunway();  // Centreline of the runway in pixels
+            double viewWidth = topView.getViewWidth(); // View width in metres
+            double viewHeight = topView.getViewHeight(); // View height in metres
+            double startRunway = topView.getStartRunway(); // Start of the runway in pixels
+            double endRunway = topView.getEndRunway(); // End of the runway in pixels
+            double centrelineY = topView.getCentreRunway(); // Centreline of the runway in pixels
+
+            // Obstacle x position
+            double leftDisplacedThreshold = currentRunway.getLeftRunway().getDisplacedThreshold();
+            double rightDisplacedThreshold = currentRunway.getRightRunway().getDisplacedThreshold();
+            double startX = startRunway + ((obstacleLeftDist + leftDisplacedThreshold) / viewWidth * paneWidth); // Get the start x position of the object
+            double endX = endRunway - ((obstacleRightDist + rightDisplacedThreshold) / viewWidth * paneWidth); // Get end x position of the object
 
             // Obstacle size
-            double obstacleMetresWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
-            double obstacleWidth = (obstacleMetresWide / viewWidth) * paneWidth; // Convert the width of the obstacle to pixels
+            double obstacleWidth = (Math.abs(startX - endX)); // Calculate the obstacle width using two points
             double obstacleHeightPixels = (25 / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
 
-            // Obstacle position
-            double xPosition = startRunway + (obstacleLeftDist / viewWidth) * paneWidth; // Get the x position of the object
+            // Obstacle y position
             double centrelineOffset = (distFromCentreline / viewHeight) * paneHeight; // Distance from centreline in pixels
             double yPosition = centrelineY - (obstacleHeightPixels / 2) - centrelineOffset; // Get the y position of the object
 
             // Set the values
             visualObstacle.setWidth(obstacleWidth);
             visualObstacle.setHeight(obstacleHeightPixels);
-            visualObstacle.setX(xPosition);
+            visualObstacle.setX(startX);
             visualObstacle.setY(yPosition);
-
         }
 
         // For the side view
         else if (sideView != null) {
 
             // Relevant runway and view values in metres and pixels
-            double runwayLength = sideView.getRunwayLength(); // Length in metres
-            double viewWidth = sideView.getViewWidth();       // View width in metres
-            double viewHeight = sideView.getViewHeight();     // View height in metres
-            double startRunway = sideView.getStartRunway();   // Start of the runway in pixels
-            double topRunway = sideView.getTopRunway();  // Centreline of the runway in pixels
+            double viewWidth = sideView.getViewWidth(); // View width in metres
+            double viewHeight = sideView.getViewHeight(); // View height in metres
+            double startRunway = sideView.getStartRunway(); // Start of the runway in pixels
+            double endRunway = sideView.getEndRunway(); // End of the runway in pixels
+            double topRunway = sideView.getTopRunway(); // Centreline of the runway in pixels
+
+            // Obstacle x position
+            double leftDisplacedThreshold = currentRunway.getLeftRunway().getDisplacedThreshold();
+            double rightDisplacedThreshold = currentRunway.getRightRunway().getDisplacedThreshold();
+            double startX = startRunway + ((obstacleLeftDist + leftDisplacedThreshold) / viewWidth * paneWidth); // Get the start x position of the object
+            double endX = endRunway - ((obstacleRightDist + rightDisplacedThreshold) / viewWidth * paneWidth); // Get end x position of the object
 
             // Obstacle size
-            double obstacleMetresWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
-            double obstacleWidth = (obstacleMetresWide / viewWidth) * paneWidth; // Convert the width of the obstacle to pixels
+            double obstacleWidth = (Math.abs(startX - endX)); // Calculate the obstacle width using two points
             double obstacleHeightPixels = (obstacleHeight / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
 
-            // Obstacle position
-            double xPosition = startRunway + (obstacleLeftDist / viewWidth) * paneWidth; // Get the x position of the object
+            // Obstacle y position
             double yPosition = topRunway - obstacleHeightPixels; // Get the y position of the object
 
             // Set the values
             visualObstacle.setWidth(obstacleWidth);
             visualObstacle.setHeight(obstacleHeightPixels);
-            visualObstacle.setX(xPosition);
+            visualObstacle.setX(startX);
             visualObstacle.setY(yPosition);
         }
 

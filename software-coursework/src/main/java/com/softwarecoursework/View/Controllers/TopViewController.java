@@ -546,8 +546,8 @@ public class TopViewController implements Initializable {
             displayBreakdown();
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
-            showCalculation(selectedRunway);
-            showObstacle(selectedObstacle);
+            showObstacle(selectedObstacle, selectedRunway);
+            showCalculation(selectedRunway, true);
         } else if (selectedRunway != null) { //If only the runway has been selected
             System.out.println("No Obstacle selected");
             calculator.resetValues(selectedRunway);
@@ -555,7 +555,7 @@ public class TopViewController implements Initializable {
             clearBreakdown();
             setupOriginalValuesTableAirport();
             setupRecalculatedValuesTableAirport();
-            showCalculation(selectedRunway);
+            showCalculation(selectedRunway, false);
             topCalcOverlay.removeObstacle();
             sideCalcOverlay.removeObstacle();
         } else {
@@ -564,20 +564,20 @@ public class TopViewController implements Initializable {
     }
 
     // Display the obstacle on the top and side views
-    private void showObstacle(Obstacle obstacle) {
-        topCalcOverlay.addObstacle(obstacle);
-        sideCalcOverlay.addObstacle(obstacle);
+    private void showObstacle(Obstacle obstacle, Runway runway) {
+        topCalcOverlay.addObstacle(obstacle, runway);
+        sideCalcOverlay.addObstacle(obstacle, runway);
     }
 
     // Display the correct runway, obstacle and overlaid calculations
-    private void showCalculation(Runway runway) {
+    private void showCalculation(Runway runway, Boolean hasObstacle) {
 
         // Set the view runway, if different from current, change it
         topView.setRunway(runway);
         sideView.setRunway(runway);
 
-        topCalcOverlay.addOverlay(runway);
-        sideCalcOverlay.addOverlay(runway);
+        topCalcOverlay.addOverlay(runway, hasObstacle);
+        sideCalcOverlay.addOverlay(runway, hasObstacle);
 
     }
 

@@ -58,9 +58,7 @@ public class Obstacle {
     }
 
     // Get the distance from the right threshold
-    public int getRightThresholdDistance() {
-        return rightThresholdDist;
-    }
+    public int getRightThresholdDistance() { return rightThresholdDist; }
 
     // Get the distance from the centre line
     public int getCentreLineDistance() {

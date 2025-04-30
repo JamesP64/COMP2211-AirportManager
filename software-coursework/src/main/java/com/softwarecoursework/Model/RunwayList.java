@@ -27,10 +27,10 @@ public class RunwayList {
         runway1L.setOtherRunway(runway1R);
         runway1R.setOtherRunway(runway1L);
 
-                DirectedRunway runway2R = new DirectedRunway(airportList.getAirport("Heathrow"), 9, "R", 3660, 3660, 3660, 3353);
-                DirectedRunway runway2L = new DirectedRunway(airportList.getAirport("Heathrow"), 27, "L", 3660, 3660, 3660, 3660);
-                runway2R.setOtherRunway(runway2L);
-                runway2L.setOtherRunway(runway2R);
+        DirectedRunway runway2R = new DirectedRunway(airportList.getAirport("Heathrow"), 9, "R", 3660, 3660, 3660, 3353);
+        DirectedRunway runway2L = new DirectedRunway(airportList.getAirport("Heathrow"), 27, "L", 3660, 3660, 3660, 3660);
+        runway2R.setOtherRunway(runway2L);
+        runway2L.setOtherRunway(runway2R);
 
         DirectedRunway runway3R = new DirectedRunway(airportList.getAirport("Gatwick"), 4, "R", 3660, 3660, 3660, 3353);
         DirectedRunway runway3L = new DirectedRunway(airportList.getAirport("Gatwick"), 22, "L", 3660, 3660, 3660, 3660);
@@ -44,9 +44,9 @@ public class RunwayList {
 
         instance = new RunwayList(new ArrayList<>(List.of(
             new Runway(runway1L, runway1R),
-            new Runway(runway2R, runway2L),
-            new Runway(runway3R, runway3L),
-            new Runway(runway4R, runway4L))));
+            new Runway(runway2L, runway2R),
+            new Runway(runway3L, runway3R),
+            new Runway(runway4L, runway4R))));
       } catch (Exception e) {
         throw new RuntimeException(e);
       }
