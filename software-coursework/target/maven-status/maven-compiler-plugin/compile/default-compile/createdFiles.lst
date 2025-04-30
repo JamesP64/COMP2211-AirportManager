@@ -1,5 +1,6 @@
 com\softwarecoursework\Model\Runway.class
 com\softwarecoursework\Model\AirportList.class
+com\softwarecoursework\View\User.class
 com\softwarecoursework\View\SideView.class
 com\softwarecoursework\InputForm.class
 com\softwarecoursework\View\Controllers\Settings\AddObstacleController$2.class
@@ -17,6 +18,7 @@ com\softwarecoursework\View\Overlay\Arrow.class
 com\softwarecoursework\View\TopView.class
 com\softwarecoursework\View\Controllers\Settings\EditAirportController.class
 com\softwarecoursework\Authenticator.class
+com\softwarecoursework\View\AuditLog.class
 com\softwarecoursework\View\Controllers\Settings\AddRunwayController.class
 com\softwarecoursework\View\Overlay\CalculationOverlay.class
 com\softwarecoursework\View\Controllers\TopViewController.class
@@ -32,9 +34,11 @@ com\softwarecoursework\Model\RunwayCalculator.class
 com\softwarecoursework\Utils\ImportExportUtils.class
 com\softwarecoursework\View1.class
 com\softwarecoursework\View\Controllers\Settings\AddAirportController.class
+com\softwarecoursework\View\AuditLogger.class
 com\softwarecoursework\View\Controllers\Settings\SettingsController.class
 com\softwarecoursework\Main.class
 com\softwarecoursework\View\Controllers\LoginController.class
 com\softwarecoursework\View\Controllers\Settings\AddObstacleController$1.class
 com\softwarecoursework\View\MainView.class
 com\softwarecoursework\View\Overlay\Guideline.class
+com\softwarecoursework\View\PermissionChecker.class
