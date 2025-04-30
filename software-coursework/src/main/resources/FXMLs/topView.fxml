@@ -22,7 +22,9 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.softwarecoursework.View.Controllers.TopViewController">
     <VBox  fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0"
-           style="-fx-background-color: #FFFFFF">
+           style="-fx-background-color: #FFFFFF"
+           minHeight="-Infinity"
+           maxHeight="Infinity">
         <children>
             <!-- Title -->
             <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
@@ -112,22 +114,25 @@
                     <!-- Box for breakdown and dropdowns -->
                     <VBox prefWidth="Infinity" spacing="10">
                         <!-- View breakdown -->
-                        <VBox fx:id="breakdownBox" style="-fx-background-color: #D9D9D9">
+                        <VBox fx:id="breakdownBox" style="-fx-background-color: #D9D9D9" minHeight="150">
                             <children>
-                                <Text text="View Breakdown" underline="true">
-                                    <font>
-                                        <Font size="13.0" />
-                                    </font>
-                                </Text>
-                                <MenuButton fx:id="parameterDropdown" text="Select Parameter">
-                                    <items>
-                                        <MenuItem fx:id="toraMI" onAction="#toraMIAction" text="TORA" />
-                                        <MenuItem fx:id="todaMI" onAction="#todaMIAction" text="TODA" />
-                                        <MenuItem fx:id="asdaMI" onAction="#asdaMIAction" text="ASDA" />
-                                        <MenuItem fx:id="ldaMI" onAction="#ldaMIAction" text="LDA" />
-                                    </items>
-                                </MenuButton>
-                                <TextArea fx:id="breakdownTA" editable="false" wrapText="true">
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Text text="View Breakdown" underline="true">
+                                        <font>
+                                            <Font size="13.0" />
+                                        </font>
+                                    </Text>
+                                    <MenuButton fx:id="parameterDropdown" text="Select Parameter"
+                                                maxWidth="200">
+                                        <items>
+                                            <MenuItem fx:id="toraMI" onAction="#toraMIAction" text="TORA" />
+                                            <MenuItem fx:id="todaMI" onAction="#todaMIAction" text="TODA" />
+                                            <MenuItem fx:id="asdaMI" onAction="#asdaMIAction" text="ASDA" />
+                                            <MenuItem fx:id="ldaMI" onAction="#ldaMIAction" text="LDA" />
+                                        </items>
+                                    </MenuButton>
+                                </HBox>
+                                <TextArea fx:id="breakdownTA" editable="false" wrapText="true" prefHeight="120">
                                     <font>
                                         <Font size="11.0" />
                                     </font>
@@ -139,8 +144,8 @@
                         </VBox>
 
                         <!-- Dropdowns -->
-                        <HBox spacing="10" style="-fx-background-color: #D9D9D9">
-                            <VBox fx:id="dropdownBox">
+                        <HBox spacing="10" style="-fx-background-color: #D9D9D9" prefWidth="Infinity">
+                            <VBox fx:id="dropdownBox" HBox.hgrow="ALWAYS" prefWidth="0.5">
                                 <Text text="Select View" underline="true">
                                     <font>
                                         <Font size="13.0" />
@@ -160,7 +165,7 @@
                                 <MenuButton fx:id="airportDropdown" prefWidth="Infinity" text="Select Airport" />
                             </VBox>
 
-                            <VBox fx:id="dropdownBox2">
+                            <VBox fx:id="dropdownBox2" HBox.hgrow="ALWAYS" prefWidth="0.5">
                                 <Text text="Select Runway" underline="true">
                                     <font>
                                         <Font size="13.0" />
@@ -186,7 +191,7 @@
                             </VBox>
 
                             <padding>
-                                <Insets bottom="5" top="5" />
+                                <Insets  bottom="5" top="5" left="5" right="5" />
                             </padding>
                         </HBox>
                     </VBox>
@@ -194,11 +199,11 @@
             </HBox>
 
             <!-- Tables -->
-            <HBox spacing="50">
+            <HBox spacing="10" VBox.vgrow="ALWAYS">
                 <!-- Original Values -->
-                <VBox fx:id="oValsBox">
+                <VBox fx:id="oValsBox"  HBox.hgrow="ALWAYS" prefWidth="0.0">
                     <Text text="Original Values" />
-                    <TableView fx:id="originalValuesTable">
+                    <TableView fx:id="originalValuesTable" maxHeight="1.7976931348623157E308">
                         <columns>
                             <TableColumn fx:id="colRunwayDesignator" text="Runway Designator" />
                             <TableColumn fx:id="colTORA" text="TORA (m)" />
@@ -211,9 +216,9 @@
                 </VBox>
 
                 <!-- Recalculated Values -->
-                <VBox fx:id="reValsBox">
+                <VBox fx:id="reValsBox" HBox.hgrow="ALWAYS" prefWidth="0.0">
                     <Text text="Recalculated Values" />
-                    <TableView fx:id="recalcValuesTable">
+                    <TableView fx:id="recalcValuesTable" maxHeight="1.7976931348623157E308">
                         <columns>
                             <TableColumn fx:id="rColRunwayDesignator" text="Runway Designator" />
                             <TableColumn fx:id="rColTORA" text="TORA (m)" />
@@ -226,7 +231,6 @@
                 </VBox>
             </HBox>
         </children>
-
         <padding>
             <Insets bottom="10" left="10.0" right="10.0" />
         </padding>
