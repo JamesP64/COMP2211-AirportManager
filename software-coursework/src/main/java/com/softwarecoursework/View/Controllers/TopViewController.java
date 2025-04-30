@@ -161,56 +161,59 @@ public class TopViewController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        double maxHeight = rootPane.getPrefViewportHeight() * 2;
+        // Root container binding
+        rootContainer.minHeightProperty().bind(rootPane.heightProperty());
+        rootContainer.prefHeightProperty().bind(rootPane.heightProperty());
 
+        rootPane.viewportBoundsProperty().addListener((obs, oldVal, newVal) -> {
+            double viewportHeight = newVal.getHeight();
+            double viewportWidth = newVal.getWidth();
+
+            double topSectionHeight = viewportHeight * 0.6;
+            topRightBox.setPrefHeight(topSectionHeight * 0.85);
+            runwayPane.setPrefHeight(topSectionHeight * 0.85);
+
+            double tableSectionHeight = viewportHeight * 0.4;
+            oValsBox.setPrefHeight(tableSectionHeight);
+            reValsBox.setPrefHeight(tableSectionHeight);
+        });
+
+        oValsBox.prefWidthProperty().bind(
+                rootContainer.widthProperty().subtract(20).divide(2)
+        );
+        reValsBox.prefWidthProperty().bind(
+                rootContainer.widthProperty().subtract(20).divide(2)
+        );
+
+        originalValuesTable.prefHeightProperty().bind(oValsBox.heightProperty().multiply(0.85));
+        recalcValuesTable.prefHeightProperty().bind(reValsBox.heightProperty().multiply(0.85));
+
+        parameterDropdown.prefWidthProperty().bind(breakdownBox.widthProperty().multiply(0.4));
+        breakdownTA.prefWidthProperty().bind(breakdownBox.widthProperty().subtract(25));
+
+        topViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
+        topViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
+        sideViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
+        sideViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
+
+        topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
+        runwayPane.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.55));
+        buttonsContainer.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.2));
+
+        // Initial setup
+        sideViewPane.setVisible(false);
         loadAirportDropdown();
         loadObstacleDropdown();
         loadAllRunwayDropdown();
         loadViewDropdown();
-
         setupRecalculatedValuesTableInitial();
         setupOriginalValuesTableInitial();
 
-        topRightBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.4));
-        topRightBox.prefHeight(maxHeight*0.65);
-
-        buttonsContainer.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.2));
-        buttonsContainer.prefHeight(maxHeight*0.2);
-
-        dropdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
-        dropdownBox.prefHeight(maxHeight*0.35);
-
-        dropdownBox2.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.15));
-        dropdownBox2.prefHeight(maxHeight*0.35);
-
-        breakdownBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.25));
-        breakdownBox.prefHeight(maxHeight*0.5);
-
-        runwayPane.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.55));
-        topRightBox.prefWidthProperty().bind(topHBox.widthProperty().multiply(0.25));
-        runwayPane.prefHeight(maxHeight*0.5);
-
-        topViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
-        topViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
-
-        sideViewPane.prefWidthProperty().bind(runwayPane.widthProperty());
-        sideViewPane.prefHeightProperty().bind(runwayPane.heightProperty());
-
-        // Hide side view pane to start
-        sideViewPane.setVisible(false);
-
-        // Instantiate views
+        // Initialize views
         topView = new TopView(topViewPane, 0.5);
         sideView = new SideView(sideViewPane, 0.1);
-
         topCalcOverlay = new CalculationOverlay(topViewPane, topView);
         sideCalcOverlay = new CalculationOverlay(sideViewPane, sideView);
-
-        oValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
-        oValsBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.3));
-
-        reValsBox.prefWidthProperty().bind(rootContainer.widthProperty().multiply(0.6));
-        reValsBox.prefHeightProperty().bind(rootContainer.heightProperty().multiply(0.3));
     }
 
     //--------------------------------------------------------------------------------------------------------------
