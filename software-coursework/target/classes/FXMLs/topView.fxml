@@ -50,53 +50,56 @@
                             <!-- Title -->
                             <Text text="Key:" underline="true">
                                 <font>
-                                    <Font size="26.0" />
+                                    <Font size="30.0" />
                                 </font>
                             </Text>
 
                             <!-- Keys -->
-                            <VBox spacing="2">
+                            <VBox spacing="3">
                                 <HBox>
-                                    <Rectangle fx:id="clearedAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#196523" height="11.0" width="11.0" />
+                                    <Rectangle fx:id="clearedAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#196523" height="19.0" width="19.0" />
                                     <Text text="Cleared and Graded Area">
                                         <font>
-                                            <Font size="12.0" />
+                                            <Font size="15.0" />
                                         </font>
                                     </Text>
                                 </HBox>
                                 <HBox>
-                                    <Rectangle fx:id="runwayKey" arcHeight="5.0" arcWidth="5.0" fill="#B7B7B7" height="11.0" width="11.0" />
+                                    <Rectangle fx:id="runwayKey" arcHeight="5.0" arcWidth="5.0" fill="#B7B7B7" height="19.0" width="19.0" />
                                     <Text text="Runway">
                                         <font>
-                                            <Font size="12.0" />
+                                            <Font size="15.0" />
                                         </font>
                                     </Text>
                                 </HBox>
                                 <HBox>
-                                    <Rectangle fx:id="obstacleKey" arcHeight="5.0" arcWidth="5.0" fill="#ff0000" height="11.0" width="11.0" />
+                                    <Rectangle fx:id="obstacleKey" arcHeight="5.0" arcWidth="5.0" fill="#ff0000" height="19.0" width="19.0" />
                                     <Text text="Obstacle">
                                         <font>
-                                            <Font size="12.0" />
+                                            <Font size="15.0" />
                                         </font>
                                     </Text>
                                 </HBox>
                                 <HBox fx:id="runwayAreaBox">
-                                    <Rectangle fx:id="runwayAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#870581" height="11.0" width="11.0" />
+                                    <Rectangle fx:id="runwayAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#870581" height="19.0" width="19.0" />
                                     <Text text="Runway Area">
                                         <font>
-                                            <Font size="12.0" />
+                                            <Font size="15.0" />
                                         </font>
                                     </Text>
                                 </HBox>
                                 <HBox fx:id="skyBox" visible="false" managed="false">
-                                    <Rectangle fx:id="skyKey" arcHeight="5.0" arcWidth="5.0" fill="#0000ff" height="11.0" width="11.0" />
+                                    <Rectangle fx:id="skyKey" arcHeight="5.0" arcWidth="5.0" fill="#0000ff" height="19.0" width="19.0" />
                                     <Text text="Sky">
                                         <font>
-                                            <Font size="10.0" />
+                                            <Font size="15.0" />
                                         </font>
                                     </Text>
                                 </HBox>
                             </VBox>
+                            <padding>
+                                <Insets right="8" />
+                            </padding>
                         </VBox>
 
                         <VBox fx:id="buttonsContainer" spacing="5">
@@ -229,6 +232,9 @@
                         </columns>
                     </TableView>
                 </VBox>
+                <padding>
+                    <Insets top="40" />
+                </padding>
             </HBox>
         </children>
         <padding>
