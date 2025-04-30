@@ -8,6 +8,10 @@ import java.sql.SQLException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.nio.charset.StandardCharsets;
+
+import com.mongodb.client.result.UpdateResult;
+import com.softwarecoursework.View.Role;
+import org.bson.conversions.Bson;
 import org.mindrot.jbcrypt.BCrypt;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
@@ -35,6 +39,46 @@ public class Authenticator {
         } catch (Exception e) {
             System.err.println("Database error: " + e.getMessage());
             e.printStackTrace();
+            return false;
+        }
+    }
+
+    public String getUserRole(String username) {
+        try (MongoClient mongoClient = MongoClients.create(URL)) {
+            MongoDatabase database = mongoClient.getDatabase("sample_mflix");
+            MongoCollection<Document> collection = database.getCollection("users");
+
+            Document user = collection.find(new Document("username", username)).first();
+            return user != null ? user.getString("user_type") : null;
+        } catch (Exception e) {
+            System.err.println("Database error: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public boolean changeUserRole(String adminUsername, String targetUsername, String newRole) {
+        // Verify admin privileges first
+        if (!Role.ADMIN.equals(getUserRole(adminUsername))) {
+            System.err.println("Only admins can change user roles");
+            return false;
+        }
+
+        if (!Role.USER.equals(newRole) && !Role.VIEWER.equals(newRole)) {
+            System.err.println("Admins can only change users to 'user' or 'viewer'");
+            return false;
+        }
+
+        try (MongoClient mongoClient = MongoClients.create(URL)) {
+            MongoDatabase database = mongoClient.getDatabase("sample_mflix");
+            MongoCollection<Document> collection = database.getCollection("users");
+
+            Bson filter = new Document("username", targetUsername);
+            Bson update = new Document("$set", new Document("user_type", newRole));
+            UpdateResult result = collection.updateOne(filter, update);
+
+            return result.getModifiedCount() > 0;
+        } catch (Exception e) {
+            System.err.println("Database error: " + e.getMessage());
             return false;
         }
     }
