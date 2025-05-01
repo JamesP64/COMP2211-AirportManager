@@ -48,6 +48,7 @@ public class CalculationOverlay {
     private double obstacleLeftDist;
     private double obstacleRightDist;
     private double distFromCentreline;
+    private double obstacleWidthMetres;
 
     private Rectangle visualObstacle;
 
@@ -136,18 +137,19 @@ public class CalculationOverlay {
                 double distFromFarEdge = Math.max(obstacleRightDist, obstacleLeftDist);
                 double distFromNearEdge = Math.min(obstacleRightDist, obstacleLeftDist);
                 double als = Math.max(240, currentObstacle.getSlopCalc());
-                double startObstacle = distFromNearEdge +
+                double startObstacle = distFromNearEdge + runway.getDisplacedThreshold();
+                double endObstacle = startObstacle + obstacleWidthMetres;
 
 
-                todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
-                asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
-                toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
-                ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.YELLOW, "LDA", lda, (currentLength - distFromFarEdge + als + 60) / currentLength, lda / currentLength, 0.4, 1, rotateValue);
-                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.03, isTop, Color.BLACK, "h x 50", als, distFromNearEdge / currentLength, als / currentLength, 0.1, 0.5, rotateValue);
-                //Arrow resaArrow = new Arrow(topView, pane, topMult * 0.01, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 0.5, rotateValue);
-                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.055, isTop, Color.BLACK, null, 60, (distFromNearEdge + als) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
+                todaArrow = new Arrow(topView, pane, topMult * 0.5, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
+                asdaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
+                toraArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
+                ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, (startObstacle + als + 60) / currentLength, lda / currentLength, 0.4, 1, rotateValue);
+                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.08, isTop, Color.YELLOW, "h x 50", als, startObstacle / currentLength, als / currentLength, 0.1, 0.8, rotateValue);
+                Arrow resaArrow = new Arrow(topView, pane, topMult * 0.02, isTop, Color.YELLOW, "RESA", als - obstacleWidthMetres, endObstacle / currentLength, (als - obstacleWidthMetres) / currentLength, 0.1, 0.5, rotateValue);
+                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.14, isTop, Color.YELLOW, null, 60, (startObstacle + als) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
                 arrowList.add(alsArrow);
-                //arrowList.add(resaArrow);
+                arrowList.add(resaArrow);
                 arrowList.add(stripArrow);
             }
             else {
@@ -176,7 +178,7 @@ public class CalculationOverlay {
                 asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
                 toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
                 ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, (currentLength - distFromFarEdge + 300) / currentLength, lda / currentLength, 0.8, 1);
-                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.05, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 0.7);
+                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.05, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 1);
                 Arrow stripArrow = new Arrow(sideView, pane, topMult * 0.125, isTop, Color.BLACK, null, 60, (currentLength - distFromFarEdge + 240) / currentLength, 60 / currentLength, 0.1, 0.7);
                 arrowList.add(resaArrow);
                 arrowList.add(stripArrow);
@@ -357,6 +359,7 @@ public class CalculationOverlay {
 
             // Obstacle size
             double obstacleWidth = (Math.abs(startX - endX)); // Calculate the obstacle width using two points
+            obstacleWidthMetres = obstacleWidth * viewWidth / paneWidth; // Save the obstacle width in metres to be used elsewhere
             double obstacleHeightPixels = (25 / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
 
             // Obstacle y position
