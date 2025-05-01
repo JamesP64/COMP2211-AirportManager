@@ -330,11 +330,10 @@ public class CalculationOverlay {
 
             // Obstacle size
             double obstacleWidth = (Math.abs(startX - endX)); // Calculate the obstacle width using two points
-            double obstacleHeightPixels = (25 / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
+            double obstacleHeightPixels = (obstacleHeight / viewHeight) * paneHeight; // Convert the height of the obstacle to pixels
 
             // Obstacle y position
-            double centrelineOffset = (distFromCentreline / viewHeight) * paneHeight; // Distance from centreline in pixels
-            double yPosition = topRunway - (obstacleHeightPixels / 2) - centrelineOffset; // Get the y position of the object
+            double yPosition = topRunway - obstacleHeightPixels; // Get the y position of the object
 
             // Set the values
             visualObstacle.setWidth(obstacleWidth);
