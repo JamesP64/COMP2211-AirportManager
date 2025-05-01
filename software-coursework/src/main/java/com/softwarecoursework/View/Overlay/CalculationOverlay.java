@@ -285,11 +285,13 @@ public class CalculationOverlay {
         if (topView != null) {
 
             // Relevant runway and view values in metres and pixels
-            double runwayLength = topView.getRunwayLength(); // Length in metres
+            double runwayLength = topView.getRunwayLengthMetres(); // Length in metres
             double viewWidth = topView.getViewWidth();       // View width in metres
             double viewHeight = topView.getViewHeight();     // View height in metres
             double startRunway = topView.getStartRunway();   // Start of the runway in pixels
             double centrelineY = topView.getCentreRunway();  // Centreline of the runway in pixels
+
+
 
             // Obstacle size
             double obstacleMetresWide = runwayLength - obstacleLeftDist - obstacleRightDist; // Get the width of the obstacle in metres
@@ -313,7 +315,7 @@ public class CalculationOverlay {
         else if (sideView != null) {
 
             // Relevant runway and view values in metres and pixels
-            double runwayLength = sideView.getRunwayLength(); // Length in metres
+            double runwayLength = sideView.getRunwayLengthMetres(); // Length in metres
             double viewWidth = sideView.getViewWidth();       // View width in metres
             double viewHeight = sideView.getViewHeight();     // View height in metres
             double startRunway = sideView.getStartRunway();   // Start of the runway in pixels
