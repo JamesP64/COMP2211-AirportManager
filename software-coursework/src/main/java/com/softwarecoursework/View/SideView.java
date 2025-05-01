@@ -2,163 +2,210 @@ package com.softwarecoursework.View;
 
 import com.softwarecoursework.Model.Runway;
 import com.softwarecoursework.View.Overlay.RunwayStrip;
+import javafx.geometry.Bounds;
+import javafx.geometry.VPos;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
 
 public class SideView {
 
-    private final Pane pane;
+  private final Pane pane;
 
-    private Runway runway; // The reference to the runway that the view is based on
-    private double runwayLength; // The length of the current runway
+  private Runway runway; // The reference to the runway that the view is based on
+  private double runwayLength; // The length of the current runway
 
-    private Rectangle runwayStrip;
-    private Rectangle ground; // The ground below the runway
-    private Rectangle sky; // The sky above the runway
+  private Rectangle runwayStrip;
+  private Rectangle ground; // The ground below the runway
+  private Rectangle sky; // The sky above the runway
+  private Text leftLabel; //labels to hold the runway numbers
+  private Text rightLabel;
 
-    // Height and width of the top view in metres (used to size things)
-    private double height;
-    private double width;
+  // Height and width of the top view in metres (used to size things)
+  private double height;
+  private double width;
+  private double padding;
 
-    private double padding;
+  // Strip end length as percentage of pane length
+  private double stripEnd;
+  private double runwayHeight;
+  private double runwayAndAreaLen;
+  private int leftNo = 0;
+  private int rightNo = 0;
 
-    // Strip end length as percentage of pane length
-    private double stripEnd;
-    private double runwayHeight;
-    private double runwayAndAreaLen;
+  private final double defaultWidth = 1000;
+  private final double defaultHeight = 300;
 
-    private final double defaultWidth = 1000;
-    private final double defaultHeight = 300;
+  // Constructor for side view without reference runway (initial view)
+  public SideView(Pane pane, double padding) {
+    this.pane = pane;
+    this.padding = padding;
 
-    // Constructor for side view without reference runway (initial view)
-    public SideView(Pane pane, double padding) {
-        this.pane = pane;
-        this.padding = padding;
+    runwayLength = defaultWidth;
 
-        runwayLength = defaultWidth;
+    // Set default value for height and width
+    this.width = runwayLength + 2 * 60 + runwayLength * padding;
+    this.height = defaultHeight + defaultHeight * padding;
 
-        // Set default value for height and width
-        this.width = runwayLength + 2 * 60 + runwayLength * padding;
-        this.height = defaultHeight + defaultHeight * padding;
+    initView();
+  }
 
-        initView();
+  // Initialise the view
+  private void initView() {
+
+    // Initialise various values based on there relative size to the arbitrary height and width in metres
+    stripEnd = 60 / width; // strip end is 60m
+    runwayHeight = 25 / height; // runway height is 25m for this (random but good for visuals)
+    runwayAndAreaLen = (runwayLength + 2 * 60) / width; // The length of the whole runway and area
+
+    // Initialise shapes
+    runwayStrip = new Rectangle();
+    ground = new Rectangle();
+    sky = new Rectangle();
+    leftLabel = new Text();
+    rightLabel = new Text();
+
+    // Try to load a runway-appropriate font, fall back to system sans-serif
+    try {
+      Font runwayFont = Font.font("Eurostile", FontWeight.BOLD, 24);
+      leftLabel.setFont(runwayFont);
+      rightLabel.setFont(runwayFont);
+      leftLabel.setTextOrigin(VPos.CENTER);
+      rightLabel.setTextOrigin(VPos.CENTER);
+      leftLabel.setFill(Color.WHITE);
+      rightLabel.setFill(Color.WHITE);
+    } catch (Exception e) {
+      System.err.println("Not able to find Eurostile");
+      //if Eurostile isn't available
+      Font fallbackFont = Font.font(24);
+      leftLabel.setFont(fallbackFont);
+      rightLabel.setFont(fallbackFont);
     }
 
-    // Initialise the view
-    private void initView() {
+    runwayStrip.setFill(Color.GREY);
+    ground.setFill(Color.GREEN);
+    sky.setFill(Color.BLUE);
 
-        // Initialise various values based on there relative size to the arbitrary height and width in metres
-        stripEnd = 60 / width; // strip end is 60m
-        runwayHeight = 25 / height; // runway height is 25m for this (random but good for visuals)
-        runwayAndAreaLen = (runwayLength + 2 * 60) / width; // The length of the whole runway and area
+    pane.setStyle("-fx-background-color: green;");
 
-        // Initialise shapes
-        runwayStrip = new Rectangle();
-        ground = new Rectangle();
-        sky = new Rectangle();
+    pane.getChildren().addAll(ground, sky, runwayStrip, leftLabel, rightLabel);
 
-        runwayStrip.setFill(Color.GREY);
-        ground.setFill(Color.GREEN);
-        sky.setFill(Color.BLUE);
+    setLayout();
 
-        pane.setStyle("-fx-background-color: green;");
+    pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> setLayout());
+  }
 
-        pane.getChildren().addAll(ground, sky, runwayStrip);
+  // Show runway
+  private void showRunway() {
 
-        setLayout();
+    pane.getChildren().clear();
 
-        pane.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> setLayout());
+    // Adjust the width and height using the runway length and padding
+    runwayLength = runway.getLeftRunway().getTORA();
+    this.width = runwayLength + 2 * 60 + runwayLength * padding; // the length of runway + the 2 strip ends
+    this.height = defaultHeight + defaultHeight * padding;
+
+    System.out.println("Set Runway with height of " + height + " and width of " + width);
+  }
+
+  // Set the runway that the top view is displaying
+  public void setRunway(Runway runway) {
+
+    // If runway is different then change it
+    if (this.runway != runway) {
+      this.runway = runway;
+      leftNo = runway.getLeftRunway().getRunwayNum();
+      rightNo = runway.getRightRunway().getRunwayNum();
+
+
+      showRunway();
+      initView();
     }
+  }
 
-    // Show runway
-    private void showRunway() {
+  // Set the layout of the top view
+  private void setLayout() {
 
-        pane.getChildren().clear();
+    double paneWidth = pane.getWidth();
+    double paneHeight = pane.getHeight();
 
-        // Adjust the width and height using the runway length and padding
-        runwayLength = runway.getLeftRunway().getTORA();
-        this.width = runwayLength + 2 * 60 + runwayLength * padding; // the length of runway + the 2 strip ends
-        this.height = defaultHeight + defaultHeight * padding;
+    double actualRunwayWidth = runwayAndAreaLen * paneWidth;
+    double xOffset = (paneWidth - actualRunwayWidth) / 2;
 
-        System.out.println("Set Runway with height of " + height + " and width of " + width);
+    // Sky
+    sky.setWidth(paneWidth);
+    sky.setHeight(paneHeight / 2);
+    sky.setX(0);
+    sky.setY(0);
+
+    // Ground
+    ground.setWidth(paneWidth);
+    ground.setHeight(paneHeight / 2);
+    ground.setX(0);
+    ground.setY(paneHeight / 2);
+
+    // Runway strip
+    runwayStrip.setWidth(actualRunwayWidth - 2 * stripEnd * actualRunwayWidth);
+    runwayStrip.setHeight(runwayHeight * paneHeight);
+    runwayStrip.setX(xOffset + stripEnd * actualRunwayWidth);
+    runwayStrip.setY((paneHeight - (runwayHeight * paneHeight)) / 2 + (runwayHeight * paneHeight) / 2);
+
+    //Labels
+    leftLabel.setText(String.format("%02d", leftNo));
+    rightLabel.setText(String.format("%02d", rightNo));
+
+    //Label Positioning
+    Bounds rb = rightLabel.getLayoutBounds();
+    double startX  = runwayStrip.getX();
+    double endX    = startX + runwayStrip.getWidth();
+    double stripY  = runwayStrip.getY();
+    double textY   = stripY + 12;
+
+    leftLabel .setX(startX + 5);
+    leftLabel .setY(textY);
+
+    rightLabel.setX(endX - rb.getWidth() - 5);
+    rightLabel.setY(textY);
+  }
+
+  // Get the runway which the view is constructed from
+  public Runway getRunway() { return runway; }
+
+  // Change the padding of the top view (for zooming purposes)
+  public void setPadding(double padding) {
+    if (padding >= 0 && padding <= 0.5) {
+      this.padding = padding;
+      showRunway();
+      initView();
     }
+    else throw new IllegalArgumentException("Padding must be between 0 and 0.5!");
+  }
 
-    // Set the runway that the top view is displaying
-    public void setRunway(Runway runway) {
+  // Get y pos of top of runway
+  public double getTopRunway() { return runwayStrip.getY(); }
 
-        // If runway is different then change it
-        if (this.runway != runway) {
-            this.runway = runway;
+  // Get y pos of bottom of runway
+  public double getBottomRunway() { return runwayStrip.getY() + runwayStrip.getHeight(); }
 
-            showRunway();
-            initView();
-        }
-    }
+  // Get x pos of start of runway
+  public double getStartRunway() { return runwayStrip.getX(); }
 
-    // Set the layout of the top view
-    private void setLayout() {
+  // Get x pos of end of runway
+  public double getEndRunway() { return runwayStrip.getX() + runwayStrip.getWidth(); }
 
-        double paneWidth = pane.getWidth();
-        double paneHeight = pane.getHeight();
+  // Get y pos of centre of runway
+  public double getCentreRunway() { return runwayStrip.getY() + runwayStrip.getHeight() / 2; }
 
-        double actualRunwayWidth = runwayAndAreaLen * paneWidth;
-        double xOffset = (paneWidth - actualRunwayWidth) / 2;
+  // Get the runway length in metres
+  public double getRunwayLength() { return runwayLength; }
 
-        // Sky
-        sky.setWidth(paneWidth);
-        sky.setHeight(paneHeight / 2);
-        sky.setX(0);
-        sky.setY(0);
+  // Get the view width in metres
+  public double getViewWidth() { return width; }
 
-        // Ground
-        ground.setWidth(paneWidth);
-        ground.setHeight(paneHeight / 2);
-        ground.setX(0);
-        ground.setY(paneHeight / 2);
-
-        // Runway strip
-        runwayStrip.setWidth(actualRunwayWidth - 2 * stripEnd * actualRunwayWidth);
-        runwayStrip.setHeight(runwayHeight * paneHeight);
-        runwayStrip.setX(xOffset + stripEnd * actualRunwayWidth);
-        runwayStrip.setY((paneHeight - (runwayHeight * paneHeight)) / 2 + (runwayHeight * paneHeight) / 2);
-    }
-
-    // Get the runway which the view is constructed from
-    public Runway getRunway() { return runway; }
-
-    // Change the padding of the top view (for zooming purposes)
-    public void setPadding(double padding) {
-        if (padding >= 0 && padding <= 0.5) {
-            this.padding = padding;
-            showRunway();
-            initView();
-        }
-        else throw new IllegalArgumentException("Padding must be between 0 and 0.5!");
-    }
-
-    // Get y pos of top of runway
-    public double getTopRunway() { return runwayStrip.getY(); }
-
-    // Get y pos of bottom of runway
-    public double getBottomRunway() { return runwayStrip.getY() + runwayStrip.getHeight(); }
-
-    // Get x pos of start of runway
-    public double getStartRunway() { return runwayStrip.getX(); }
-
-    // Get x pos of end of runway
-    public double getEndRunway() { return runwayStrip.getX() + runwayStrip.getWidth(); }
-
-    // Get y pos of centre of runway
-    public double getCentreRunway() { return runwayStrip.getY() + runwayStrip.getHeight() / 2; }
-
-    // Get the runway length in metres
-    public double getRunwayLength() { return runwayLength; }
-
-    // Get the view width in metres
-    public double getViewWidth() { return width; }
-
-    // Get the view height in metres
-    public double getViewHeight() { return height; }
+  // Get the view height in metres
+  public double getViewHeight() { return height; }
 }
