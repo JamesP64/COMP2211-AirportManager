@@ -169,10 +169,10 @@ public class CalculationOverlay {
                 arrowList.add(stripArrow);
             }
             else {
-                todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
-                asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
-                toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
-                ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.YELLOW, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.4, 1, rotateValue);
+                todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.BLACK, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
+                asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.BLACK, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
+                toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.BLACK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
+                ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.BLACK, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.4, 1, rotateValue);
             }
         }
         // Side view is being used
@@ -224,10 +224,10 @@ public class CalculationOverlay {
                 arrowList.add(stripArrow);
             }
             else {
-                todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.2, 1);
-                asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
-                toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
-                ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.8, 1);
+                todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.BLACK, "TODA", toda, 0, toda / currentLength, 0.2, 1);
+                asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.BLACK, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
+                toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.BLACK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
+                ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.BLACK, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.8, 1);
             }
 
 
