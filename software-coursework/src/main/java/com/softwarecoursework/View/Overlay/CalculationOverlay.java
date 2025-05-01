@@ -123,31 +123,47 @@ public class CalculationOverlay {
         // Top View is being used
         if (topView != null) {
 
+            // Top view if TOTLT
             if (runway.isTOTLT() && hasObstacle) {
+                double als = Math.max(240, currentObstacle.getSlopCalc());
+
+                // Taking off towards the obstacle
                 todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.BLACK, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
                 asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.BLACK, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
                 toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.BLACK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
+                Arrow stripArrow2 = new Arrow(topView, pane, topMult * 0.4, isTop, Color.BLACK, null, 60, toda / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
+                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.BLACK, "h x 50", als, (toda + 60) / currentLength, als / currentLength, 0.1, 0.8, rotateValue);
+
+                // Landing towards the obstacle
                 ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.BLACK, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.4, 1, rotateValue);
                 Arrow stripArrow = new Arrow(topView, pane, topMult * 0.055, isTop, Color.BLACK, null, 60, (runway.getDisplacedThreshold() + lda) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
                 Arrow resaArrow = new Arrow(topView, pane, topMult * 0.01, isTop, Color.BLACK, "RESA", 240, (runway.getDisplacedThreshold() + lda + 60) / currentLength, 240 / currentLength, 0.1, 0.5, rotateValue);
+
+                arrowList.add(stripArrow2);
+                arrowList.add(alsArrow);
                 arrowList.add(stripArrow);
                 arrowList.add(resaArrow);
             }
+            // Top view if TOALO
             else if (!runway.isTOTLT() && hasObstacle) {
-                double distFromFarEdge = Math.max(obstacleRightDist, obstacleLeftDist);
                 double distFromNearEdge = Math.min(obstacleRightDist, obstacleLeftDist);
                 double als = Math.max(240, currentObstacle.getSlopCalc());
                 double startObstacle = distFromNearEdge + runway.getDisplacedThreshold();
                 double endObstacle = startObstacle + obstacleWidthMetres;
 
+                // Taking off away from the obstacle
+                Arrow blastArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.BLACK, "Blast Protection", 300, startObstacle / currentLength, 300 / currentLength, 0.1, 0.6, rotateValue);
+                todaArrow = new Arrow(topView, pane, topMult * 0.6, isTop, Color.BLACK, "TODA", toda, (startObstacle + 300) / currentLength, toda / currentLength, 0.1, 1, rotateValue);
+                asdaArrow = new Arrow(topView, pane, topMult * 0.5, isTop, Color.BLACK, "ASDA", asda, (startObstacle + 300) / currentLength, asda / currentLength, 0.2, 1, rotateValue);
+                toraArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.BLACK, "TORA", tora, (startObstacle + 300) / currentLength, tora / currentLength, 0.3, 1, rotateValue);
 
-                todaArrow = new Arrow(topView, pane, topMult * 0.5, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
-                asdaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
-                toraArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
-                ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, (startObstacle + als + 60) / currentLength, lda / currentLength, 0.4, 1, rotateValue);
-                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.08, isTop, Color.YELLOW, "h x 50", als, startObstacle / currentLength, als / currentLength, 0.1, 0.8, rotateValue);
-                Arrow resaArrow = new Arrow(topView, pane, topMult * 0.02, isTop, Color.YELLOW, "RESA", als - obstacleWidthMetres, endObstacle / currentLength, (als - obstacleWidthMetres) / currentLength, 0.1, 0.5, rotateValue);
-                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.14, isTop, Color.YELLOW, null, 60, (startObstacle + als) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
+                // Landing over the obstacle
+                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.BLACK, "h x 50", als, startObstacle / currentLength, als / currentLength, 0.1, 0.8, rotateValue);
+                Arrow resaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.BLACK, "RESA", als - obstacleWidthMetres, endObstacle / currentLength, (als - obstacleWidthMetres) / currentLength, 0.1, 0.5, rotateValue);
+                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.BLACK, null, 60, (startObstacle + als) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
+                ldaArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.BLACK, "LDA", lda, (startObstacle + als + 60) / currentLength, lda / currentLength, 0.4, 1, rotateValue);
+
+                arrowList.add(blastArrow);
                 arrowList.add(alsArrow);
                 arrowList.add(resaArrow);
                 arrowList.add(stripArrow);
@@ -162,24 +178,48 @@ public class CalculationOverlay {
         // Side view is being used
         else {
 
+            // Side view if TOTLT
             if (runway.isTOTLT() && hasObstacle) {
+                double als = Math.max(240, currentObstacle.getSlopCalc());
+
+                // Taking off towards the obstacle
                 todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.BLACK, "TODA", toda, 0, toda / currentLength, 0.2, 1);
                 asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.BLACK, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
                 toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.BLACK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
+                Arrow stripArrow2 = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.BLACK, null, 60, toda / currentLength, 60 / currentLength, 0.1, 0.5);
+                Arrow alsArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.BLACK, "h x 50", als, (toda + 60) / currentLength, als / currentLength, 0.1, 0.8);
+
+                // Landing towards the obstacle
                 ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.BLACK, "LDA", lda, runway.getDisplacedThreshold() / currentLength, lda / currentLength, 0.8, 1);
-                Arrow stripArrow = new Arrow(sideView, pane, topMult * 0.125, isTop, Color.BLACK, null, 60, (runway.getDisplacedThreshold() + lda) / currentLength, 60 / currentLength, 0.1, 0.7);
-                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.05, isTop, Color.BLACK, "RESA", 240, (runway.getDisplacedThreshold() + lda + 60) / currentLength, 240 / currentLength, 0.1, 0.7);
+                Arrow stripArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.BLACK, null, 60, (runway.getDisplacedThreshold() + lda) / currentLength, 60 / currentLength, 0.1, 0.5);
+                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.1, isTop, Color.BLACK, "RESA", 240, (runway.getDisplacedThreshold() + lda + 60) / currentLength, 240 / currentLength, 0.1, 0.5);
+
+                arrowList.add(stripArrow2);
+                arrowList.add(alsArrow);
                 arrowList.add(stripArrow);
                 arrowList.add(resaArrow);
             }
+            // Side view if TOALO
             else if (!runway.isTOTLT() && hasObstacle) {
-                double distFromFarEdge = Math.max(obstacleRightDist, obstacleLeftDist);
-                todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.2, 1);
-                asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.4, 1);
-                toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.6, 1);
-                ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.YELLOW, "LDA", lda, (currentLength - distFromFarEdge + 300) / currentLength, lda / currentLength, 0.8, 1);
-                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.05, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 1);
-                Arrow stripArrow = new Arrow(sideView, pane, topMult * 0.125, isTop, Color.BLACK, null, 60, (currentLength - distFromFarEdge + 240) / currentLength, 60 / currentLength, 0.1, 0.7);
+                double distFromNearEdge = Math.min(obstacleRightDist, obstacleLeftDist);
+                double als = Math.max(240, currentObstacle.getSlopCalc());
+                double startObstacle = distFromNearEdge + runway.getDisplacedThreshold();
+                double endObstacle = startObstacle + obstacleWidthMetres;
+
+                // Taking off away from the obstacle
+                Arrow blastArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.BLACK, "Blast Protection", 300, startObstacle / currentLength, 300 / currentLength, 0.1, 0.6);
+                todaArrow = new Arrow(sideView, pane, topMult * 0.8, isTop, Color.BLACK, "TODA", toda, (startObstacle + 300) / currentLength, toda / currentLength, 0.2, 1);
+                asdaArrow = new Arrow(sideView, pane, topMult * 0.6, isTop, Color.BLACK, "ASDA", asda, (startObstacle + 300) / currentLength, asda / currentLength, 0.4, 1);
+                toraArrow = new Arrow(sideView, pane, topMult * 0.4, isTop, Color.BLACK, "TORA", tora, (startObstacle + 300) / currentLength, tora / currentLength, 0.6, 1);
+
+                // Landing over the obstacle
+                Arrow alsArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.BLACK, "h x 50", als, startObstacle / currentLength, als / currentLength, 0.1, 0.8);
+                Arrow resaArrow = new Arrow(sideView, pane, topMult * 0.1, isTop, Color.BLACK, "RESA", als - obstacleWidthMetres, endObstacle / currentLength, (als - obstacleWidthMetres) / currentLength, 0.1, 0.5);
+                Arrow stripArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.BLACK, null, 60, (startObstacle + als) / currentLength, 60 / currentLength, 0.1, 0.5);
+                ldaArrow = new Arrow(sideView, pane, topMult * 0.2, isTop, Color.BLACK, "LDA", lda, (startObstacle + als + 60) / currentLength, lda / currentLength, 0.8, 1);
+
+                arrowList.add(blastArrow);
+                arrowList.add(alsArrow);
                 arrowList.add(resaArrow);
                 arrowList.add(stripArrow);
             }
