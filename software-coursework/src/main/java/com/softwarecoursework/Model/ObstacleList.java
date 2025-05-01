@@ -23,10 +23,10 @@ public class ObstacleList {
         if (instance == null) {
             try {
                 instance = new ObstacleList(new ArrayList<>(List.of(
-                        new Obstacle("o1", 12, -50, 3646, 0, runwayList.getRunway("Heathrow 9L / 27R")),
-                        new Obstacle("o2", 25, 500, 2803, -20, runwayList.getRunway("Heathrow 9R / 27L")),
-                        new Obstacle("o3", 15, 3203, 50, 60, runwayList.getRunway("Heathrow 9R / 27L")),
-                        new Obstacle("o4", 20, 3546, 0, 20, runwayList.getRunway("Heathrow 9L / 27R")))));
+                        new Obstacle("o1", 12, -50, 3596, 0, runwayList.getRunway("Heathrow 9L / 27R")),
+                        new Obstacle("o2", 25, 500, 2753, -20, runwayList.getRunway("Heathrow 9R / 27L")),
+                        new Obstacle("o3", 15, 3153, 50, 60, runwayList.getRunway("Heathrow 9R / 27L")),
+                        new Obstacle("o4", 20, 3500, 0, 20, runwayList.getRunway("Heathrow 9L / 27R")))));
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }

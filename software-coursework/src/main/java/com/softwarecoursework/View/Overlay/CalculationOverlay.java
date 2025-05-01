@@ -64,7 +64,7 @@ public class CalculationOverlay {
     }
 
     // Add overlay for a runway
-    public void addOverlay(Runway runway) {
+    public void addOverlay(Runway runway, Boolean hasObstacle) {
 
         // Clear previous visual elements
         pane.getChildren().removeIf(node -> node instanceof Arrow || node instanceof Guideline);
@@ -87,8 +87,8 @@ public class CalculationOverlay {
         }
 
         arrowList = new ArrayList<>();
-        createArrows(runwayTop, true);
-        createArrows(runwayBottom, false);
+        createArrows(runwayTop, true, hasObstacle);
+        createArrows(runwayBottom, false, hasObstacle);
         pane.getChildren().addAll(arrowList);
 
         Platform.runLater(() -> addGuidelines(calcRotateValue(runwayTop)));    }
@@ -136,16 +136,18 @@ public class CalculationOverlay {
                 double distFromFarEdge = Math.max(obstacleRightDist, obstacleLeftDist);
                 double distFromNearEdge = Math.min(obstacleRightDist, obstacleLeftDist);
                 double als = Math.max(240, currentObstacle.getSlopCalc());
+                double startObstacle = distFromNearEdge +
+
 
                 todaArrow = new Arrow(topView, pane, topMult * 0.4, isTop, Color.LIGHTBLUE, "TODA", toda, 0, toda / currentLength, 0.1, 1, rotateValue);
                 asdaArrow = new Arrow(topView, pane, topMult * 0.3, isTop, Color.ORANGE, "ASDA", asda, 0, asda / currentLength, 0.2, 1, rotateValue);
                 toraArrow = new Arrow(topView, pane, topMult * 0.2, isTop, Color.HOTPINK, "TORA", tora, 0, tora / currentLength, 0.3, 1, rotateValue);
                 ldaArrow = new Arrow(topView, pane, topMult * 0.1, isTop, Color.YELLOW, "LDA", lda, (currentLength - distFromFarEdge + als + 60) / currentLength, lda / currentLength, 0.4, 1, rotateValue);
-                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.03, isTop, Color.BLACK, "h x 50", als, (currentLength - distFromFarEdge) / currentLength, als / currentLength, 0.1, 0.5, rotateValue);
-                Arrow resaArrow = new Arrow(topView, pane, topMult * 0.01, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 0.5, rotateValue);
-                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.055, isTop, Color.BLACK, null, 60, (currentLength - distFromFarEdge + als) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
+                Arrow alsArrow = new Arrow(topView, pane, topMult * 0.03, isTop, Color.BLACK, "h x 50", als, distFromNearEdge / currentLength, als / currentLength, 0.1, 0.5, rotateValue);
+                //Arrow resaArrow = new Arrow(topView, pane, topMult * 0.01, isTop, Color.BLACK, "RESA", 240, (currentLength - distFromFarEdge) / currentLength, 240 / currentLength, 0.1, 0.5, rotateValue);
+                Arrow stripArrow = new Arrow(topView, pane, topMult * 0.055, isTop, Color.BLACK, null, 60, (distFromNearEdge + als) / currentLength, 60 / currentLength, 0.1, 0.5, rotateValue);
                 arrowList.add(alsArrow);
-                arrowList.add(resaArrow);
+                //arrowList.add(resaArrow);
                 arrowList.add(stripArrow);
             }
             else {

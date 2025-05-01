@@ -118,7 +118,7 @@ public class Arrow extends Group {
         double runLengthPix = topView != null ? topView.getEndRunway() - topView.getStartRunway() : sideView.getEndRunway() - sideView.getStartRunway();
 
         // Arrow size relative to image
-        arrowSize = paneHeight  * 0.01;
+        arrowSize = paneHeight  * 0.04;
 
         // Set line position
         if (isRight) {
