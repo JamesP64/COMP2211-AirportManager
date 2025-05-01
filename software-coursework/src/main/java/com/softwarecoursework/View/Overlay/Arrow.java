@@ -29,36 +29,42 @@ public class Arrow extends Group {
     private boolean isRight; // Is the arrow pointing left or right
     private Color colour;
     private double value;
+    private double xPos;
     private double length;
     private double labelPos;
+    private double fontSize;
     private double arrowSize;
     private int rotateValue;
 
     // Constructor for the arrow given a top view
-    public Arrow(TopView topView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double length, double labelPos,int rotateValue) {
+    public Arrow(TopView topView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double xPos, double length, double labelPos, double fontSize, int rotateValue) {
         this.topView = topView;
         this.pane = pane;
         this.yPos = yPos;
         this.isRight = isRight;
         this.colour = colour;
         this.value = value;
+        this.xPos = xPos;
         this.length = length;
         this.labelPos = labelPos;
+        this.fontSize = fontSize;
         this.rotateValue = rotateValue;
 
         initArrow(label);
     }
 
     // Constructor for the arrow given a side view
-    public Arrow(SideView sideView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double length, double labelPos) {
+    public Arrow(SideView sideView, Pane pane, double yPos, boolean isRight, Color colour, String label, double value, double xPos, double length, double labelPos, double fontSize) {
         this.sideView = sideView;
         this.pane = pane;
         this.yPos = yPos;
         this.isRight = isRight;
         this.colour = colour;
         this.value = value;
+        this.xPos = xPos;
         this.length = length;
         this.labelPos = labelPos;
+        this.fontSize = fontSize;
 
         initArrow(label);
     }
@@ -69,7 +75,9 @@ public class Arrow extends Group {
         // Initialise shapes
         arrowLine = new Line();
         arrowHead = new Polygon();
-        arrowLabel = new Text(label + ": " + value);
+
+        if (label == null) arrowLabel = new Text(String.valueOf((int) value) + "m");
+        else arrowLabel = new Text(label + ": " + (int) value + "m");
 
         // Set line properties
         arrowLine.setStroke(colour);
@@ -79,15 +87,15 @@ public class Arrow extends Group {
         arrowLabel.setFill(Color.WHITE);
 
         arrowHead.setFill(colour);
-      Group arrowGroup = new Group(arrowLine, arrowHead,arrowLabel);
+        Group arrowGroup = new Group(arrowLine, arrowHead,arrowLabel);
 
-      if (topView != null && SettingsController.getRotateBool()) {
-        Rotate rotate = new Rotate(rotateValue); //FIXME need to check toggleutton
-        rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
-        rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
-        arrowGroup.getTransforms().add(rotate);
-      }
-      this.getChildren().addAll(arrowGroup);
+        if (topView != null && SettingsController.getRotateBool()) {
+            Rotate rotate = new Rotate(rotateValue); //FIXME need to check toggleutton
+            rotate.pivotXProperty().bind(pane.widthProperty().divide(2));
+            rotate.pivotYProperty().bind(pane.heightProperty().divide(2));
+            arrowGroup.getTransforms().add(rotate);
+        }
+        this.getChildren().addAll(arrowGroup);
 
 
         setArrowLayout();
@@ -106,12 +114,16 @@ public class Arrow extends Group {
         double startX = topView != null ? topView.getStartRunway() : sideView.getStartRunway();
         double endX = topView != null ? topView.getEndRunway() : sideView.getEndRunway();
 
+        // Get length of the runway in pixels
+        double runLengthPix = topView != null ? topView.getEndRunway() - topView.getStartRunway() : sideView.getEndRunway() - sideView.getStartRunway();
+
         // Arrow size relative to image
-        arrowSize = paneHeight * 0.05;
+        arrowSize = length > 0.05 ? paneHeight * 0.04 : paneHeight * 0.01;
 
         // Set line position
         if (isRight) {
-           endX += topView != null ? (length - 1) * (topView.getEndRunway() - topView.getStartRunway()) : (length - 1) * (sideView.getEndRunway() - sideView.getStartRunway());
+            startX += xPos * runLengthPix;
+            endX = startX + length * runLengthPix;
 
             // Set line x pos
             arrowLine.setStartX(startX);
@@ -128,7 +140,8 @@ public class Arrow extends Group {
             arrowHead.setLayoutX(endX);
         }
         else {
-            startX += topView != null ? (length - 1) * (topView.getStartRunway() - topView.getEndRunway()) : (length - 1) * (sideView.getStartRunway() - sideView.getEndRunway());
+            endX += -xPos * runLengthPix;
+            startX = endX - length * runLengthPix;
 
             // Set line x pos
             arrowLine.setStartX(startX + arrowSize);
@@ -163,7 +176,7 @@ public class Arrow extends Group {
         arrowLabel.setLayoutY(yPosToUse - 5);
 
         // Adjust font size
-        arrowLabel.setFont(Font.font((paneWidth + paneHeight) / 100));
+        arrowLabel.setFont(Font.font(fontSize * (paneWidth + paneHeight) / 100));
         // Ensure arrow is visible
         arrowHead.toFront();
         arrowLabel.toFront(); // Position label to the left of the arrowhead

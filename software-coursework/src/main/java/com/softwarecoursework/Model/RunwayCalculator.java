@@ -141,7 +141,7 @@ public class RunwayCalculator extends Observable {
         calcTakeOffAway(runway, distFromThreshold, obstacle);
         calcLandingOver(runway, distFromThreshold, obstacle);
 
-
+        runway.setIsTOTLT(false);
     }
 
     // Calculates reduced values for Take-Off Towards and Landing Towards
@@ -151,6 +151,7 @@ public class RunwayCalculator extends Observable {
         calcTakeOffTowards(runway, distFromThreshold, obstacle);
         calcLandingTowards(runway, distFromThreshold, obstacle);
 
+        runway.setIsTOTLT(true);
     }
 
 

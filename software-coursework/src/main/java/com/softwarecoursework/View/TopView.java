@@ -122,8 +122,7 @@ public class TopView {
 
         // Adjust the width and height using the runway length and padding
         runwayLength = runway.getLeftRunway().getTORA();
-        this.width =
-                runwayLength + 2 * 60 + runwayLength * padding; // the length of runway + the 2 strip ends
+        this.width = runwayLength + 2 * 60 + runwayLength * padding; // the length of runway + the 2 strip ends
         this.height = defaultHeight + defaultHeight * padding;
         //height = width / 16; // set height to 1/16 of width
 
@@ -152,6 +151,8 @@ public class TopView {
         double paneHeight = pane.getHeight();
 
         double actualRunwayWidth = runwayAndAreaLen * paneWidth;
+        double actualRunStripWidth = runwayLength / width * paneWidth;
+        double runStripOffset = (paneWidth - actualRunStripWidth) / 2;
         double xOffset = (paneWidth - actualRunwayWidth) / 2;
 
         // Cleared area
@@ -182,10 +183,12 @@ public class TopView {
                 xOffset + 0.0, paneHeight / 2 + cgEdgeNearHeight * paneHeight
         );
 
+        System.out.println("Top View Runway Length: " + runwayLength + " Actual Length: " + (actualRunStripWidth / paneWidth * width));
+
         // Runway strip
-        runwayStrip.setPrefWidth(actualRunwayWidth - 2 * stripEnd * actualRunwayWidth);
+        runwayStrip.setPrefWidth(actualRunStripWidth);
         runwayStrip.setPrefHeight(runwayWidth * paneHeight);
-        runwayStrip.setLayoutX(xOffset + stripEnd * actualRunwayWidth);
+        runwayStrip.setLayoutX(runStripOffset);
         runwayStrip.setLayoutY((paneHeight - (runwayWidth * paneHeight)) / 2);
     }
 
@@ -220,9 +223,12 @@ public class TopView {
     }
 
     // Get the runway length in metres
-    public double getRunwayLength() {
+    public double getRunwayLengthMetres() {
         return runwayLength;
     }
+
+    // Get the runway length in pixels
+    public double getRunwayLengthPixels() { return runwayLength / width * pane.getWidth(); }
 
     // Get the runway width
     public double getRunwayWidth() {

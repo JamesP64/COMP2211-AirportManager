@@ -134,6 +134,8 @@ public class SideView {
     double paneHeight = pane.getHeight();
 
     double actualRunwayWidth = runwayAndAreaLen * paneWidth;
+    double actualRunStripWidth = runwayLength / width * paneWidth;
+    double runStripOffset = (paneWidth - actualRunStripWidth) / 2;
     double xOffset = (paneWidth - actualRunwayWidth) / 2;
 
     // Sky
@@ -148,10 +150,12 @@ public class SideView {
     ground.setX(0);
     ground.setY(paneHeight / 2);
 
+    System.out.println("Side View Runway Length: " + runwayLength + " Actual Length: " + (actualRunStripWidth / paneWidth * width));
+
     // Runway strip
-    runwayStrip.setWidth(actualRunwayWidth - 2 * stripEnd * actualRunwayWidth);
+    runwayStrip.setWidth(actualRunStripWidth);
     runwayStrip.setHeight(runwayHeight * paneHeight);
-    runwayStrip.setX(xOffset + stripEnd * actualRunwayWidth);
+    runwayStrip.setX(runStripOffset);
     runwayStrip.setY((paneHeight - (runwayHeight * paneHeight)) / 2 + (runwayHeight * paneHeight) / 2);
 
     //Labels
@@ -200,8 +204,11 @@ public class SideView {
   // Get y pos of centre of runway
   public double getCentreRunway() { return runwayStrip.getY() + runwayStrip.getHeight() / 2; }
 
-  // Get the runway length in metres
-  public double getRunwayLength() { return runwayLength; }
+    // Get the runway length in metres
+    public double getRunwayLengthMetres() { return runwayLength; }
+
+    // Get the runway length in pixels
+    public double getRunwayLengthPixels() { return runwayLength / width * pane.getWidth(); }
 
   // Get the view width in metres
   public double getViewWidth() { return width; }
