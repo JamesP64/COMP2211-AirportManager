@@ -17,17 +17,16 @@
 <!-- Main VBox -->
 
 <?import javafx.scene.control.ScrollPane?>
-<ScrollPane fx:id="rootPane" fitToWidth="true" stylesheets="/styles.css"
-            xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.softwarecoursework.View.Controllers.TopViewController">
-    <VBox  fx:id="rootContainer" alignment="TOP_CENTER" spacing="10.0"
-           style="-fx-background-color: #FFFFFF"
-           minHeight="-Infinity"
-           maxHeight="Infinity">
-        <children>
-            <!-- Title -->
-            <HBox maxWidth="1.7976931348623157E308" style="-fx-background-color: #D3D3D3; -fx-alignment: center; -fx-padding: 10;">
+
+<VBox fx:id="rootContainer" stylesheets="/styles.css"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.softwarecoursework.View.Controllers.TopViewController"
+      prefWidth="Infinity"
+      prefHeight="Infinity" >
+    <children>
+        <!-- Title -->
+        <HBox maxWidth="1.7976931348623157E308" style="-fx-background-color: #D3D3D3; -fx-alignment: center; -fx-padding: 10;">
             <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Runway Re-declaration Tool" textAlignment="CENTER">
                 <font>
                     <Font name="Inter Regular" size="30.0" />
@@ -35,229 +34,231 @@
             </Text>
         </HBox>
 
-            <HBox fx:id="topHBox" minHeight="50.0" minWidth="50.0">
-                <Pane fx:id="runwayPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
-                    <children>
-                        <Pane fx:id="topViewPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
-                        <Pane fx:id="sideViewPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
-                    </children>
-                </Pane>
+        <HBox fx:id="topHBox" minHeight="50.0" minWidth="50.0">
+            <Pane fx:id="runwayPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
+                <children>
+                    <Pane fx:id="topViewPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                    <Pane fx:id="sideViewPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                </children>
+            </Pane>
 
-                <!-- Stuff on the right side -->
-                <VBox fx:id="topRightBox" spacing="10" HBox.hgrow="ALWAYS">
-                    <!-- Buttons and Key -->
-                    <HBox prefWidth="Infinity" spacing="5">
-                        <!-- Key -->
-                        <VBox>
-                            <!-- Title -->
-                            <Text text="Key:" underline="true">
+            <!-- Stuff on the right side -->
+            <VBox fx:id="topRightBox" spacing="10" HBox.hgrow="ALWAYS">
+                <!-- Buttons and Key -->
+                <HBox prefWidth="Infinity" spacing="5">
+                    <!-- Key -->
+                    <VBox>
+                        <!-- Title -->
+                        <Text text="Key:" underline="true">
+                            <font>
+                                <Font size="30.0" />
+                            </font>
+                        </Text>
+
+                        <!-- Keys -->
+                        <VBox spacing="3">
+                            <HBox>
+                                <Rectangle fx:id="clearedAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#196523" height="19.0" width="19.0" />
+                                <Text text="Cleared and Graded Area">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Text>
+                                <padding>
+                                    <Insets right="2" />
+                                </padding>
+                            </HBox>
+                            <HBox>
+                                <Rectangle fx:id="runwayKey" arcHeight="5.0" arcWidth="5.0" fill="#B7B7B7" height="19.0" width="19.0" />
+                                <Text text="Runway">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Text>
+                                <padding>
+                                    <Insets right="2" />
+                                </padding>
+                            </HBox>
+                            <HBox>
+                                <Rectangle fx:id="obstacleKey" arcHeight="5.0" arcWidth="5.0" fill="#ff0000" height="19.0" width="19.0" />
+                                <Text text="Obstacle">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Text>
+                                <padding>
+                                    <Insets right="2" />
+                                </padding>
+                            </HBox>
+                            <HBox fx:id="runwayAreaBox">
+                                <Rectangle fx:id="runwayAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#870581" height="19.0" width="19.0" />
+                                <Text text="Runway Area">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Text>
+                                <padding>
+                                    <Insets right="2" />
+                                </padding>
+                            </HBox>
+                            <HBox fx:id="skyBox" visible="false" managed="false">
+                                <Rectangle fx:id="skyKey" arcHeight="5.0" arcWidth="5.0" fill="#0000ff" height="19.0" width="19.0" />
+                                <Text text="Sky">
+                                    <font>
+                                        <Font size="15.0" />
+                                    </font>
+                                </Text>
+                                <padding>
+                                    <Insets right="2" />
+                                </padding>
+                            </HBox>
+                        </VBox>
+                        <padding>
+                            <Insets right="8" />
+                        </padding>
+                    </VBox>
+
+                    <VBox fx:id="buttonsContainer" spacing="5">
+                        <!-- Settings button -->
+                        <Button id="button" onAction="#settingsButtonClicked" prefWidth="Infinity" text="Settings" />
+
+                        <!-- Help button -->
+                        <Button id="button" onAction="#helpButtonClicked" prefWidth="Infinity" text="Help" />
+
+                        <!-- Export button -->
+                        <Button id="button" onAction="#exportButtonClicked" prefWidth="Infinity" text="Export" />
+                    </VBox>
+                </HBox>
+
+                <!-- Box for breakdown and dropdowns -->
+                <VBox prefWidth="Infinity" spacing="10">
+                    <!-- View breakdown -->
+                    <VBox fx:id="breakdownBox" style="-fx-background-color: #D9D9D9" minHeight="150">
+                        <children>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Text text="View Breakdown" underline="true">
+                                    <font>
+                                        <Font size="13.0" />
+                                    </font>
+                                </Text>
+                                <MenuButton fx:id="parameterDropdown" text="Select Parameter"
+                                            maxWidth="200">
+                                    <items>
+                                        <MenuItem fx:id="toraMI" onAction="#toraMIAction" text="TORA" />
+                                        <MenuItem fx:id="todaMI" onAction="#todaMIAction" text="TODA" />
+                                        <MenuItem fx:id="asdaMI" onAction="#asdaMIAction" text="ASDA" />
+                                        <MenuItem fx:id="ldaMI" onAction="#ldaMIAction" text="LDA" />
+                                    </items>
+                                </MenuButton>
+                            </HBox>
+                            <TextArea fx:id="breakdownTA" editable="false" wrapText="true" prefHeight="120">
                                 <font>
-                                    <Font size="30.0" />
+                                    <Font size="11.0" />
+                                </font>
+                            </TextArea>
+                        </children>
+                        <padding>
+                            <Insets left="10.0" right="10.0" />
+                        </padding>
+                    </VBox>
+
+                    <!-- Dropdowns -->
+                    <HBox spacing="10" style="-fx-background-color: #D9D9D9" prefWidth="Infinity">
+                        <VBox fx:id="dropdownBox" HBox.hgrow="ALWAYS" prefWidth="0.5">
+                            <Text text="Select View" underline="true">
+                                <font>
+                                    <Font size="13.0" />
                                 </font>
                             </Text>
-
-                            <!-- Keys -->
-                            <VBox spacing="3">
-                                <HBox>
-                                    <Rectangle fx:id="clearedAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#196523" height="19.0" width="19.0" />
-                                    <Text text="Cleared and Graded Area">
-                                        <font>
-                                            <Font size="15.0" />
-                                        </font>
-                                    </Text>
-                                    <padding>
-                                        <Insets right="2" />
-                                    </padding>
-                                </HBox>
-                                <HBox>
-                                    <Rectangle fx:id="runwayKey" arcHeight="5.0" arcWidth="5.0" fill="#B7B7B7" height="19.0" width="19.0" />
-                                    <Text text="Runway">
-                                        <font>
-                                            <Font size="15.0" />
-                                        </font>
-                                    </Text>
-                                    <padding>
-                                        <Insets right="2" />
-                                    </padding>
-                                </HBox>
-                                <HBox>
-                                    <Rectangle fx:id="obstacleKey" arcHeight="5.0" arcWidth="5.0" fill="#ff0000" height="19.0" width="19.0" />
-                                    <Text text="Obstacle">
-                                        <font>
-                                            <Font size="15.0" />
-                                        </font>
-                                    </Text>
-                                    <padding>
-                                        <Insets right="2" />
-                                    </padding>
-                                </HBox>
-                                <HBox fx:id="runwayAreaBox">
-                                    <Rectangle fx:id="runwayAreaKey" arcHeight="5.0" arcWidth="5.0" fill="#870581" height="19.0" width="19.0" />
-                                    <Text text="Runway Area">
-                                        <font>
-                                            <Font size="15.0" />
-                                        </font>
-                                    </Text>
-                                    <padding>
-                                        <Insets right="2" />
-                                    </padding>
-                                </HBox>
-                                <HBox fx:id="skyBox" visible="false" managed="false">
-                                    <Rectangle fx:id="skyKey" arcHeight="5.0" arcWidth="5.0" fill="#0000ff" height="19.0" width="19.0" />
-                                    <Text text="Sky">
-                                        <font>
-                                            <Font size="15.0" />
-                                        </font>
-                                    </Text>
-                                    <padding>
-                                        <Insets right="2" />
-                                    </padding>
-                                </HBox>
-                            </VBox>
-                            <padding>
-                                <Insets right="8" />
-                            </padding>
+                            <MenuButton fx:id="viewDropdown" prefWidth="Infinity" text="Select View" underline="true">
+                                <items>
+                                    <MenuItem text="Top-Down View" />
+                                    <MenuItem text="Side View" />
+                                </items>
+                            </MenuButton>
+                            <Text text="Select Airport">
+                                <font>
+                                    <Font size="13.0" />
+                                </font>
+                            </Text>
+                            <MenuButton fx:id="airportDropdown" prefWidth="Infinity" text="Select Airport" />
                         </VBox>
 
-                        <VBox fx:id="buttonsContainer" spacing="5">
-                            <!-- Settings button -->
-                            <Button id="button" onAction="#settingsButtonClicked" prefWidth="Infinity" text="Settings" />
-
-                            <!-- Help button -->
-                            <Button id="button" onAction="#helpButtonClicked" prefWidth="Infinity" text="Help" />
-
-                            <!-- Export button -->
-                            <Button id="button" onAction="#exportButtonClicked" prefWidth="Infinity" text="Export" />
+                        <VBox fx:id="dropdownBox2" HBox.hgrow="ALWAYS" prefWidth="0.5">
+                            <Text text="Select Runway" underline="true">
+                                <font>
+                                    <Font size="13.0" />
+                                </font>
+                            </Text>
+                            <MenuButton fx:id="runwayDropdown" prefWidth="Infinity" text="Select Runway">
+                                <items>
+                                    <MenuItem text="Runway 1" />
+                                    <MenuItem text="Runway 2" />
+                                </items>
+                            </MenuButton>
+                            <Text text="Select Obstacle" underline="true">
+                                <font>
+                                    <Font size="13.0" />
+                                </font>
+                            </Text>
+                            <MenuButton fx:id="obstacleDropdown" prefWidth="Infinity" text="Select Obstacle">
+                                <items>
+                                    <MenuItem text="Obstacle 1" />
+                                    <MenuItem text="Obstacle 2" />
+                                </items>
+                            </MenuButton>
                         </VBox>
+
+                        <padding>
+                            <Insets  bottom="5" top="5" left="5" right="5" />
+                        </padding>
                     </HBox>
-
-                    <!-- Box for breakdown and dropdowns -->
-                    <VBox prefWidth="Infinity" spacing="10">
-                        <!-- View breakdown -->
-                        <VBox fx:id="breakdownBox" style="-fx-background-color: #D9D9D9" minHeight="150">
-                            <children>
-                                <HBox alignment="CENTER_LEFT" spacing="10">
-                                    <Text text="View Breakdown" underline="true">
-                                        <font>
-                                            <Font size="13.0" />
-                                        </font>
-                                    </Text>
-                                    <MenuButton fx:id="parameterDropdown" text="Select Parameter"
-                                                maxWidth="200">
-                                        <items>
-                                            <MenuItem fx:id="toraMI" onAction="#toraMIAction" text="TORA" />
-                                            <MenuItem fx:id="todaMI" onAction="#todaMIAction" text="TODA" />
-                                            <MenuItem fx:id="asdaMI" onAction="#asdaMIAction" text="ASDA" />
-                                            <MenuItem fx:id="ldaMI" onAction="#ldaMIAction" text="LDA" />
-                                        </items>
-                                    </MenuButton>
-                                </HBox>
-                                <TextArea fx:id="breakdownTA" editable="false" wrapText="true" prefHeight="120">
-                                    <font>
-                                        <Font size="11.0" />
-                                    </font>
-                                </TextArea>
-                            </children>
-                            <padding>
-                                <Insets bottom="10" left="10.0" right="10.0" />
-                            </padding>
-                        </VBox>
-
-                        <!-- Dropdowns -->
-                        <HBox spacing="10" style="-fx-background-color: #D9D9D9" prefWidth="Infinity">
-                            <VBox fx:id="dropdownBox" HBox.hgrow="ALWAYS" prefWidth="0.5">
-                                <Text text="Select View" underline="true">
-                                    <font>
-                                        <Font size="13.0" />
-                                    </font>
-                                </Text>
-                                <MenuButton fx:id="viewDropdown" prefWidth="Infinity" text="Select View" underline="true">
-                                    <items>
-                                        <MenuItem text="Top-Down View" />
-                                        <MenuItem text="Side View" />
-                                    </items>
-                                </MenuButton>
-                                <Text text="Select Airport">
-                                    <font>
-                                        <Font size="13.0" />
-                                    </font>
-                                </Text>
-                                <MenuButton fx:id="airportDropdown" prefWidth="Infinity" text="Select Airport" />
-                            </VBox>
-
-                            <VBox fx:id="dropdownBox2" HBox.hgrow="ALWAYS" prefWidth="0.5">
-                                <Text text="Select Runway" underline="true">
-                                    <font>
-                                        <Font size="13.0" />
-                                    </font>
-                                </Text>
-                                <MenuButton fx:id="runwayDropdown" prefWidth="Infinity" text="Select Runway">
-                                    <items>
-                                        <MenuItem text="Runway 1" />
-                                        <MenuItem text="Runway 2" />
-                                    </items>
-                                </MenuButton>
-                                <Text text="Select Obstacle" underline="true">
-                                    <font>
-                                        <Font size="13.0" />
-                                    </font>
-                                </Text>
-                                <MenuButton fx:id="obstacleDropdown" prefWidth="Infinity" text="Select Obstacle">
-                                    <items>
-                                        <MenuItem text="Obstacle 1" />
-                                        <MenuItem text="Obstacle 2" />
-                                    </items>
-                                </MenuButton>
-                            </VBox>
-
-                            <padding>
-                                <Insets  bottom="5" top="5" left="5" right="5" />
-                            </padding>
-                        </HBox>
-                    </VBox>
                 </VBox>
-            </HBox>
+            </VBox>
+        </HBox>
 
-            <!-- Tables -->
-            <HBox spacing="10" VBox.vgrow="ALWAYS">
-                <!-- Original Values -->
-                <VBox fx:id="oValsBox"  HBox.hgrow="ALWAYS" prefWidth="0.0">
-                    <Text text="Original Values" />
-                    <TableView fx:id="originalValuesTable" maxHeight="1.7976931348623157E308">
-                        <columns>
-                            <TableColumn fx:id="colRunwayDesignator" text="Runway Designator" />
-                            <TableColumn fx:id="colTORA" text="TORA (m)" />
-                            <TableColumn fx:id="colTODA" text="TODA (m)" />
-                            <TableColumn fx:id="colASDA" text="ASDA (m)" />
-                            <TableColumn fx:id="colLDA" text="LDA (m)" />
-                            <TableColumn fx:id="colDisplacedThreshold" text="Displaced Threshold (m)" />
-                        </columns>
-                    </TableView>
-                </VBox>
+        <!-- Tables -->
+        <HBox spacing="10" VBox.vgrow="ALWAYS">
+            <!-- Original Values -->
+            <VBox fx:id="oValsBox"  HBox.hgrow="ALWAYS" prefWidth="0.0">
+                <Text text="Original Values" />
+                <TableView fx:id="originalValuesTable" maxHeight="1.7976931348623157E308">
+                    <columns>
+                        <TableColumn fx:id="colRunwayDesignator" text="Runway Designator" />
+                        <TableColumn fx:id="colTORA" text="TORA (m)" />
+                        <TableColumn fx:id="colTODA" text="TODA (m)" />
+                        <TableColumn fx:id="colASDA" text="ASDA (m)" />
+                        <TableColumn fx:id="colLDA" text="LDA (m)" />
+                        <TableColumn fx:id="colDisplacedThreshold" text="Displaced Threshold (m)" />
+                    </columns>
+                </TableView>
+            </VBox>
 
-                <!-- Recalculated Values -->
-                <VBox fx:id="reValsBox" HBox.hgrow="ALWAYS" prefWidth="0.0">
-                    <Text text="Recalculated Values" />
-                    <TableView fx:id="recalcValuesTable" maxHeight="1.7976931348623157E308">
-                        <columns>
-                            <TableColumn fx:id="rColRunwayDesignator" text="Runway Designator" />
-                            <TableColumn fx:id="rColTORA" text="TORA (m)" />
-                            <TableColumn fx:id="rColTODA" text="TODA (m)" />
-                            <TableColumn fx:id="rColASDA" text="ASDA (m)" />
-                            <TableColumn fx:id="rColLDA" text="LDA (m)" />
-                            <TableColumn fx:id="rColDisplacedThreshold" text="Displaced Threshold (m)" />
-                        </columns>
-                    </TableView>
-                </VBox>
-                <padding>
-                    <Insets top="40" />
-                </padding>
-            </HBox>
-        </children>
-        <padding>
-            <Insets left="10.0" right="10.0" />
-        </padding>
-    </VBox>
-</ScrollPane>
+            <!-- Recalculated Values -->
+            <VBox fx:id="reValsBox" HBox.hgrow="ALWAYS" prefWidth="0.0">
+                <Text text="Recalculated Values" />
+                <TableView fx:id="recalcValuesTable" maxHeight="1.7976931348623157E308">
+                    <columns>
+                        <TableColumn fx:id="rColRunwayDesignator" text="Runway Designator" />
+                        <TableColumn fx:id="rColTORA" text="TORA (m)" />
+                        <TableColumn fx:id="rColTODA" text="TODA (m)" />
+                        <TableColumn fx:id="rColASDA" text="ASDA (m)" />
+                        <TableColumn fx:id="rColLDA" text="LDA (m)" />
+                        <TableColumn fx:id="rColDisplacedThreshold" text="Displaced Threshold (m)" />
+                    </columns>
+                </TableView>
+            </VBox>
+            <padding>
+                <Insets top="10" />
+            </padding>
+        </HBox>
+    </children>
+    <padding>
+        <Insets left="10.0" right="10.0" />
+    </padding>
+</VBox>
+
+
+
 
 
