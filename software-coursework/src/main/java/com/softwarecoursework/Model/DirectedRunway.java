@@ -24,6 +24,8 @@ public class DirectedRunway {
     private int stopway; // The area beyond end of TORA, may be used in case of abandoned take-off so aircraft can stop safely
     private int clearway; // The area beyond end of TORA, may be used during aircraft's initial climb to specified height
 
+    private boolean isTOTLT; // Determines whether the calculation being done here is TOTLT or not
+
     private DirectedRunway otherRunway; // The other directed runway from other heading direction
 
     // Constructor for the directed runway class
@@ -154,6 +156,9 @@ public class DirectedRunway {
         return redLda;
     }
 
+    // Get the is TOTLT
+    public boolean isTOTLT() { return isTOTLT; }
+
     //--------------------------------------------------------------------------------------------------------------
     // Setters
 
@@ -196,6 +201,9 @@ public class DirectedRunway {
         }
         this.otherRunway = otherRunway;
     }
+
+    // Set the is TOTLT
+    public void setIsTOTLT(boolean isTOTLT) { this.isTOTLT = isTOTLT; }
 
     //--------------------------------------------------------------------------------------------------------------
     // Properties
