@@ -1,6 +1,5 @@
 package com.softwarecoursework.View.Controllers;
 
-import com.softwarecoursework.GeneratePNG;
 import com.softwarecoursework.Model.*;
 import com.softwarecoursework.View.Controllers.Settings.SettingsController;
 import com.softwarecoursework.View.Overlay.CalculationOverlay;
@@ -9,7 +8,6 @@ import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.*;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextArea;
-import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -244,7 +242,7 @@ public class TopViewController implements Initializable {
 
         originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
-        for (Runway runway : runwayList.getRunways()) {
+        for (Runway runway : runwayList.getRunwayList()) {
             originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
         }
 
@@ -287,7 +285,7 @@ public class TopViewController implements Initializable {
         System.out.println("Changing the Original Values for: " + selectedAirport);
         originalValuesTable.getItems().clear(); // Clear the table before adding new items
 
-        for (Runway runway : runwayList.getRunways()) {
+        for (Runway runway : runwayList.getRunwayList()) {
             if (runway.getLeftRunway().getAirport().equals(selectedAirport)) {
                 originalValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
             }
@@ -298,7 +296,7 @@ public class TopViewController implements Initializable {
         System.out.println("Changing the Recalculated Values for: " + selectedAirport);
         recalcValuesTable.getItems().clear(); // Clear the table before adding new items
 
-        for (Runway runway : runwayList.getRunways()) {
+        for (Runway runway : runwayList.getRunwayList()) {
             if (runway.getLeftRunway().getAirport().equals(selectedAirport)) {
                 recalcValuesTable.getItems().addAll(runway.getLeftRunway(), runway.getRightRunway());
             }
@@ -311,7 +309,7 @@ public class TopViewController implements Initializable {
     private void loadAirportRunwaysDropdown(Airport airport) {
         runwayDropdown.getItems().clear();
 
-        for (Runway runway : runwayList.getRunways()) {
+        for (Runway runway : runwayList.getRunwayList()) {
             if (runway.getLeftRunway().getAirport().equals(airport)) {
                 createRunwayMenuItems(runway);
             }
@@ -395,7 +393,7 @@ public class TopViewController implements Initializable {
     private void loadAllRunwayDropdown() {
         runwayDropdown.getItems().clear();
 
-        for (Runway runway : runwayList.getRunways()) {
+        for (Runway runway : runwayList.getRunwayList()) {
             createRunwayMenuItems(runway);
         }
 

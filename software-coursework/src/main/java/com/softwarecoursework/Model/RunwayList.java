@@ -6,7 +6,6 @@ import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.Alert;
 
 // This class stores the runways into a List so that users are able to select different runways
 public class RunwayList {
@@ -65,7 +64,7 @@ public class RunwayList {
     runwayList.add(runway);
   }
 
-  public ObservableList<Runway> getRunways() {
+  public ObservableList<Runway> getRunwayList() {
     return runwayList;
   }
 
@@ -112,18 +111,8 @@ public class RunwayList {
     }
   }
 
-  public ArrayList<String> getAirportList() {
-    ArrayList<String> airportList = new ArrayList<>();
-    for (Runway runway : runwayList) {
-      String airportName = (runway.getLeftRunway().getAirport().getName());
-      if (!airportList.contains(airportName)) {
-        airportList.add(airportName);
-      }
-    }
-    return airportList;
-  }
-
-  public void clear() {
+  public void removeAll() {
     runwayList.clear();
   }
+
 }

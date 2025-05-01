@@ -279,25 +279,13 @@ public class AirportConfigController implements Initializable {
         if (selectedFile != null) {
             importFilePathField.setText(selectedFile.getAbsolutePath());
             try {
-                // Clear old data and import new data
-                List<Airport> importedAirports = new ArrayList<>();
-                ImportExportUtils.importEverything(
-                        selectedFile,
-                        new ArrayList<>(), // Pass an empty list if obstacles are not being imported
-                        new ArrayList<>(),
-                        importedAirports
-                );
+                ImportExportUtils.importXML(selectedFile);
 
-                // Update the AirportList instance
-                airportList.getAirports().clear();
-                for (Airport ap : importedAirports) {
-                    airportList.addAirport(ap);
-                }
                 // Force refresh the table
                 loadAirportData();
                 airportTV.refresh(); // Explicitly refresh the table view
 
-                showSuccessAlert("Successfully imported " + importedAirports.size() + " airport records!");
+                showSuccessAlert("Successfully imported " + airportList.getAirportList().size() + " airport records!");
             } catch (Exception e) {
                 System.out.println("Failed Import");
                 showErrorAlert("Import failed: " + e.getMessage());
@@ -326,7 +314,7 @@ public class AirportConfigController implements Initializable {
     private void handleExport(ActionEvent event) {
         try {
             // Call a utility class to export data
-            ImportExportUtils.exportAirports(airportList.getAirports());
+            ImportExportUtils.exportXML();
             showSuccessAlert("Export completed successfully!");
         } catch (Exception e) {
             showErrorAlert("Export failed: " + e.getMessage());

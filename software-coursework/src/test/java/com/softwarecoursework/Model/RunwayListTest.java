@@ -24,7 +24,7 @@ class RunwayListTest {
         runwayList.addRunway(runway);
 
         System.out.println("\nTesting runway was added to the list");
-        List<Runway> runways = runwayList.getRunways();
+        List<Runway> runways = runwayList.getRunwayList();
         assertNotNull(runways);
         System.out.println("Runway list is not null");
 
@@ -47,7 +47,7 @@ class RunwayListTest {
         System.out.println("\n----- getRunway Tests -----");
 
         RunwayList runwayList = new RunwayList(new ArrayList<>());
-        runwayList.clear();
+        runwayList.removeAll();
 
         // --- Setup: Add a known runway ---
         System.out.println("\n--- Setting up known runway for further tests ---");
@@ -81,7 +81,7 @@ class RunwayListTest {
         System.out.println("\n----- removeRunway Tests -----");
 
         RunwayList runwayList = new RunwayList(new ArrayList<>());
-        runwayList.clear();
+        runwayList.removeAll();
 
         System.out.println("Setting up tests and populating runway list...");
         DirectedRunway leftRunway = new DirectedRunway("test", 9, "L", 1000, 1200, 1100, 900);
@@ -91,7 +91,7 @@ class RunwayListTest {
 
         System.out.println("Removing runway with directed runway");
         runwayList.removeRunwaywithDirected(leftRunway);
-        assertEquals(0, runwayList.getRunways().size());
+        assertEquals(0, runwayList.getRunwayList().size());
         System.out.println("Succesfully removed runway");
 
         System.out.println("Removing runway with empty list");

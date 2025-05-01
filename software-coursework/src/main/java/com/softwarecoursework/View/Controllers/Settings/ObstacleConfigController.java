@@ -290,19 +290,11 @@ public class ObstacleConfigController implements Initializable {
         if (selectedFile != null) {
             importFilePathField.setText(selectedFile.getAbsolutePath());
             try {
-                List<Obstacle> importedObstacles = new ArrayList<>();
-                List<Runway> dummyRunways = new ArrayList<>(); // Do not import runway data
-                ImportExportUtils.importObstaclesAndRunways(selectedFile, importedObstacles, dummyRunways);
-
-                // Update obstacle list
-                obstacleLst.getObstacleList().clear();
-                for (Obstacle ob : importedObstacles){
-                    obstacleLst.addObstacle(ob);
-                }
+                ImportExportUtils.importXML(selectedFile);
 
                 // Refresh table
                 loadObstacleData();
-                showSuccessAlert("Successfully imported " + importedObstacles.size() + " obstacle records!");
+                showSuccessAlert("Successfully imported " + obstacleLst.getObstacleList().size() + " obstacle records!");
                 obstacleTable.refresh();
             } catch (Exception e) {
                 showErrorAlert("Import failed: " + e.getMessage());
@@ -329,7 +321,7 @@ public class ObstacleConfigController implements Initializable {
     @FXML
     private void handleExport(ActionEvent event) {
         try {
-            ImportExportUtils.exportObstacles(obstacleLst.getObstacleList());
+            ImportExportUtils.exportXML();
             showSuccessAlert("Successfully exported obstacle data!");
         } catch (Exception e) {
             showErrorAlert("Export failed: " + e.getMessage());

@@ -38,7 +38,7 @@ public class AddObstacleController extends InputForm {
     public void initialize() {
 
         // Add all runways to the combo box
-        ObservableList<Runway> runways = runwayList.getRunways();
+        ObservableList<Runway> runways = runwayList.getRunwayList();
         runwayComboBox.getItems().addAll(runways);
 
         // Update the items in the dropdown to show the runway name rather than object id

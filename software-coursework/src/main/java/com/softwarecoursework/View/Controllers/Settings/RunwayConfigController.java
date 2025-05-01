@@ -282,7 +282,7 @@ public class RunwayConfigController implements Initializable {
         System.out.println("Loading runway data");
         flattenedData.clear();
 
-        for (Runway runway : runwayLst.getRunways()) {
+        for (Runway runway : runwayLst.getRunwayList()) {
             // Check if LeftRunway and RightRunway are null
             if (runway.getLeftRunway() == null || runway.getRightRunway() == null) {
                 showAlert("Error: Imported runway data is incomplete!");
@@ -327,7 +327,7 @@ public class RunwayConfigController implements Initializable {
         System.out.println("Editing " + oldRunway.getName() + " to " + newRunway.getName());
         Runway runway = runwayLst.getRunway(oldRunway.getName());
         System.out.println(runway.getName());
-        for (Runway runwayElement : runwayLst.getRunways()) {
+        for (Runway runwayElement : runwayLst.getRunwayList()) {
             if (!(runwayElement.getName().equals(oldRunway.getName()) || runwayElement.getReverseName().equals(oldRunway.getName()))) {
                 if (runwayElement.getName().equals(newRunway.getName()) || runwayElement.getReverseName().equals(newRunway.getName())) {
                     System.out.println(runwayElement.getName() + "  " + newRunway.getName());
@@ -366,34 +366,23 @@ public class RunwayConfigController implements Initializable {
         fileChooser.setTitle("Select XML File to Import");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML Files", "*.xml"));
         File selectedFile = fileChooser.showOpenDialog(null);
-        ObservableList<Runway> oldList = FXCollections.observableArrayList(runwayLst.getRunways());
+        ObservableList<Runway> oldList = FXCollections.observableArrayList(runwayLst.getRunwayList());
 
         if (selectedFile != null) {
             importFilePathField.setText(selectedFile.getAbsolutePath());
             try {
-                // Clear old data and import new data
-                List<Runway> importedRunways = new ArrayList<>();
-                ImportExportUtils.importObstaclesAndRunways(
-                        selectedFile,
-                        new ArrayList<>(), // Pass an empty list if obstacles are not being imported
-                        importedRunways
-                );
+                ImportExportUtils.importXML(selectedFile);
 
-                // Update the RunwayList instance
-                runwayLst.getRunways().clear();
-                for (Runway rw : importedRunways) {
-                    runwayLst.addRunway(rw);
-                }
                 // Force refresh the table
                 loadRunwayData();
                 runwayTV.refresh(); // Explicitly refresh the table view
 
-                showSuccessAlert("Successfully imported " + importedRunways.size() + " runway records!");
+                showSuccessAlert("Successfully imported " + runwayLst.getRunwayList().size() + " runway records!");
             } catch (Exception e) {
                 System.out.println("Failed Import");
                 showErrorAlert("Import failed: " + e.getMessage());
-                runwayLst.getRunways().clear();
-                runwayLst.getRunways().setAll(oldList);
+                runwayLst.getRunwayList().clear();
+                runwayLst.getRunwayList().setAll(oldList);
                 loadRunwayData();
                 runwayTV.refresh();
             }
@@ -417,7 +406,7 @@ public class RunwayConfigController implements Initializable {
     private void handleExport(ActionEvent event) {
         try {
             // Call a utility class to export data
-            ImportExportUtils.exportRunways(runwayLst.getRunways());
+            ImportExportUtils.exportXML();
             showSuccessAlert("Export completed successfully!");
         } catch (Exception e) {
             showErrorAlert("Export failed: " + e.getMessage());
