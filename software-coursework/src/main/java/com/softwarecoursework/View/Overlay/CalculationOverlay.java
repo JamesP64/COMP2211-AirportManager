@@ -105,7 +105,7 @@ public class CalculationOverlay {
     }
 
     // Do the overlay for one of the directed runways
-    private void createArrows(DirectedRunway runway, boolean isTop) {
+    private void createArrows(DirectedRunway runway, boolean isTop, boolean hasObstacle) {
 
         int rotateValue = calcRotateValue(runway);
         double toda = runway.getReducedToda();
